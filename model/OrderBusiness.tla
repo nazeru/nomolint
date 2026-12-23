@@ -111,6 +111,13 @@ TypeOK ==
     /\ charges \in [Orders -> Nat]
     /\ refunds \in [Orders -> Nat]
 
+PhaseConsistency ==
+    \A o \in Orders :
+        /\ (phase[o] \in {"charge", "confirm", "refund", "release"} =>
+            o \in reserved)
+        /\ (phase[o] \in {"confirm", "refund"} =>
+            charges[o] = 1 /\ refunds[o] = 0)
+
 PaymentConsistency == \* INV-01
     \A o \in Orders : phase[o] = "CONFIRMED" => charges[o] > refunds[o]
 
