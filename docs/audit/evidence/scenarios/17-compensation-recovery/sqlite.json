@@ -1,0 +1,164 @@
+{
+  "order/order": {
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"outbox.dispatch.before_done\", \"delay_seconds\": null, \"occurrence\": 3, \"type\": \"crash\"}], \"scenario\": \"17-compensation-recovery\", \"variant\": \"V8\"}"
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "5e76a0de-1b8c-41d2-8f91-6792db9f0e73",
+        "saga_id": "f01eba62-0e44-4c5f-a7fc-47612df5c23f",
+        "sku": "book",
+        "quantity": 2,
+        "account_id": "alice",
+        "amount": 1000,
+        "reject_confirmation": 1,
+        "status": "CANCELLED",
+        "phase": "done",
+        "dispatches": 0,
+        "reason": "confirmation_rejected"
+      }
+    ],
+    "outbox": [
+      {
+        "operation_id": "f01eba62-0e44-4c5f-a7fc-47612df5c23f:reserve",
+        "order_id": "5e76a0de-1b8c-41d2-8f91-6792db9f0e73",
+        "step": "reserve",
+        "status": "DONE"
+      },
+      {
+        "operation_id": "f01eba62-0e44-4c5f-a7fc-47612df5c23f:charge",
+        "order_id": "5e76a0de-1b8c-41d2-8f91-6792db9f0e73",
+        "step": "charge",
+        "status": "DONE"
+      },
+      {
+        "operation_id": "f01eba62-0e44-4c5f-a7fc-47612df5c23f:refund",
+        "order_id": "5e76a0de-1b8c-41d2-8f91-6792db9f0e73",
+        "step": "refund",
+        "status": "DONE"
+      },
+      {
+        "operation_id": "f01eba62-0e44-4c5f-a7fc-47612df5c23f:release",
+        "order_id": "5e76a0de-1b8c-41d2-8f91-6792db9f0e73",
+        "step": "release",
+        "status": "DONE"
+      }
+    ]
+  },
+  "order/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 2
+      },
+      {
+        "action": "outbox.dispatch.before_done",
+        "count": 5
+      }
+    ]
+  },
+  "inventory/inventory": {
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"outbox.dispatch.before_done\", \"delay_seconds\": null, \"occurrence\": 3, \"type\": \"crash\"}], \"scenario\": \"17-compensation-recovery\", \"variant\": \"V8\"}"
+      }
+    ],
+    "receipts": [
+      {
+        "operation_id": "f01eba62-0e44-4c5f-a7fc-47612df5c23f:reserve",
+        "payload": "{\"account_id\": \"alice\", \"amount\": 1000, \"operation_id\": \"f01eba62-0e44-4c5f-a7fc-47612df5c23f:reserve\", \"order_id\": \"5e76a0de-1b8c-41d2-8f91-6792db9f0e73\", \"quantity\": 2, \"reject_confirmation\": true, \"saga_id\": \"f01eba62-0e44-4c5f-a7fc-47612df5c23f\", \"sku\": \"book\"}",
+        "outcome": "{\"operation_id\":\"f01eba62-0e44-4c5f-a7fc-47612df5c23f:reserve\",\"accepted\":true,\"reason\":null}"
+      },
+      {
+        "operation_id": "f01eba62-0e44-4c5f-a7fc-47612df5c23f:release",
+        "payload": "{\"account_id\": \"alice\", \"amount\": 1000, \"operation_id\": \"f01eba62-0e44-4c5f-a7fc-47612df5c23f:release\", \"order_id\": \"5e76a0de-1b8c-41d2-8f91-6792db9f0e73\", \"quantity\": 2, \"reject_confirmation\": true, \"saga_id\": \"f01eba62-0e44-4c5f-a7fc-47612df5c23f\", \"sku\": \"book\"}",
+        "outcome": "{\"operation_id\":\"f01eba62-0e44-4c5f-a7fc-47612df5c23f:release\",\"accepted\":true,\"reason\":null}"
+      }
+    ],
+    "reservations": [
+      {
+        "effect_id": 1,
+        "saga_id": "f01eba62-0e44-4c5f-a7fc-47612df5c23f",
+        "order_id": "5e76a0de-1b8c-41d2-8f91-6792db9f0e73",
+        "operation_id": "f01eba62-0e44-4c5f-a7fc-47612df5c23f:reserve",
+        "sku": "book",
+        "quantity": 2,
+        "status": "RELEASED",
+        "release_operation_id": "f01eba62-0e44-4c5f-a7fc-47612df5c23f:release"
+      }
+    ],
+    "stock": [
+      {
+        "sku": "book",
+        "available": 10
+      }
+    ]
+  },
+  "inventory/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 1
+      }
+    ]
+  },
+  "payment/payment": {
+    "accounts": [
+      {
+        "account_id": "alice",
+        "balance": 10000
+      }
+    ],
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"outbox.dispatch.before_done\", \"delay_seconds\": null, \"occurrence\": 3, \"type\": \"crash\"}], \"scenario\": \"17-compensation-recovery\", \"variant\": \"V8\"}"
+      }
+    ],
+    "charges": [
+      {
+        "effect_id": 1,
+        "saga_id": "f01eba62-0e44-4c5f-a7fc-47612df5c23f",
+        "order_id": "5e76a0de-1b8c-41d2-8f91-6792db9f0e73",
+        "operation_id": "f01eba62-0e44-4c5f-a7fc-47612df5c23f:charge",
+        "account_id": "alice",
+        "amount": 1000
+      }
+    ],
+    "receipts": [
+      {
+        "operation_id": "f01eba62-0e44-4c5f-a7fc-47612df5c23f:charge",
+        "payload": "{\"account_id\": \"alice\", \"amount\": 1000, \"operation_id\": \"f01eba62-0e44-4c5f-a7fc-47612df5c23f:charge\", \"order_id\": \"5e76a0de-1b8c-41d2-8f91-6792db9f0e73\", \"quantity\": 2, \"reject_confirmation\": true, \"saga_id\": \"f01eba62-0e44-4c5f-a7fc-47612df5c23f\", \"sku\": \"book\"}",
+        "outcome": "{\"operation_id\":\"f01eba62-0e44-4c5f-a7fc-47612df5c23f:charge\",\"accepted\":true,\"reason\":null}"
+      },
+      {
+        "operation_id": "f01eba62-0e44-4c5f-a7fc-47612df5c23f:refund",
+        "payload": "{\"account_id\": \"alice\", \"amount\": 1000, \"operation_id\": \"f01eba62-0e44-4c5f-a7fc-47612df5c23f:refund\", \"order_id\": \"5e76a0de-1b8c-41d2-8f91-6792db9f0e73\", \"quantity\": 2, \"reject_confirmation\": true, \"saga_id\": \"f01eba62-0e44-4c5f-a7fc-47612df5c23f\", \"sku\": \"book\"}",
+        "outcome": "{\"operation_id\":\"f01eba62-0e44-4c5f-a7fc-47612df5c23f:refund\",\"accepted\":true,\"reason\":null}"
+      }
+    ],
+    "refunds": [
+      {
+        "effect_id": 1,
+        "saga_id": "f01eba62-0e44-4c5f-a7fc-47612df5c23f",
+        "order_id": "5e76a0de-1b8c-41d2-8f91-6792db9f0e73",
+        "operation_id": "f01eba62-0e44-4c5f-a7fc-47612df5c23f:refund",
+        "charge_effect_id": 1,
+        "account_id": "alice",
+        "amount": 1000
+      }
+    ]
+  },
+  "payment/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 1
+      }
+    ]
+  }
+}

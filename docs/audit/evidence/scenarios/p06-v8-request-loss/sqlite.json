@@ -1,0 +1,132 @@
+{
+  "order/order": {
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"order.inventory.send\", \"delay_seconds\": null, \"occurrence\": 1, \"type\": \"drop_request\"}], \"scenario\": \"p06-v8-request-loss\", \"variant\": \"V8\"}"
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "02c28d8d-2664-491f-807f-e1b28404feaf",
+        "saga_id": "a6b44bf4-73f7-4230-8348-50cd63dc2e40",
+        "sku": "book",
+        "quantity": 2,
+        "account_id": "alice",
+        "amount": 1000,
+        "reject_confirmation": 0,
+        "status": "CONFIRMED",
+        "phase": "done",
+        "dispatches": 0,
+        "reason": null
+      }
+    ],
+    "outbox": [
+      {
+        "operation_id": "a6b44bf4-73f7-4230-8348-50cd63dc2e40:reserve",
+        "order_id": "02c28d8d-2664-491f-807f-e1b28404feaf",
+        "step": "reserve",
+        "status": "DONE"
+      },
+      {
+        "operation_id": "a6b44bf4-73f7-4230-8348-50cd63dc2e40:charge",
+        "order_id": "02c28d8d-2664-491f-807f-e1b28404feaf",
+        "step": "charge",
+        "status": "DONE"
+      }
+    ]
+  },
+  "order/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 1
+      },
+      {
+        "action": "order.inventory.send",
+        "count": 2
+      }
+    ]
+  },
+  "inventory/inventory": {
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"order.inventory.send\", \"delay_seconds\": null, \"occurrence\": 1, \"type\": \"drop_request\"}], \"scenario\": \"p06-v8-request-loss\", \"variant\": \"V8\"}"
+      }
+    ],
+    "receipts": [
+      {
+        "operation_id": "a6b44bf4-73f7-4230-8348-50cd63dc2e40:reserve",
+        "payload": "{\"account_id\": \"alice\", \"amount\": 1000, \"operation_id\": \"a6b44bf4-73f7-4230-8348-50cd63dc2e40:reserve\", \"order_id\": \"02c28d8d-2664-491f-807f-e1b28404feaf\", \"quantity\": 2, \"reject_confirmation\": false, \"saga_id\": \"a6b44bf4-73f7-4230-8348-50cd63dc2e40\", \"sku\": \"book\"}",
+        "outcome": "{\"operation_id\":\"a6b44bf4-73f7-4230-8348-50cd63dc2e40:reserve\",\"accepted\":true,\"reason\":null}"
+      }
+    ],
+    "reservations": [
+      {
+        "effect_id": 1,
+        "saga_id": "a6b44bf4-73f7-4230-8348-50cd63dc2e40",
+        "order_id": "02c28d8d-2664-491f-807f-e1b28404feaf",
+        "operation_id": "a6b44bf4-73f7-4230-8348-50cd63dc2e40:reserve",
+        "sku": "book",
+        "quantity": 2,
+        "status": "ACTIVE",
+        "release_operation_id": null
+      }
+    ],
+    "stock": [
+      {
+        "sku": "book",
+        "available": 8
+      }
+    ]
+  },
+  "inventory/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 1
+      }
+    ]
+  },
+  "payment/payment": {
+    "accounts": [
+      {
+        "account_id": "alice",
+        "balance": 9000
+      }
+    ],
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"order.inventory.send\", \"delay_seconds\": null, \"occurrence\": 1, \"type\": \"drop_request\"}], \"scenario\": \"p06-v8-request-loss\", \"variant\": \"V8\"}"
+      }
+    ],
+    "charges": [
+      {
+        "effect_id": 1,
+        "saga_id": "a6b44bf4-73f7-4230-8348-50cd63dc2e40",
+        "order_id": "02c28d8d-2664-491f-807f-e1b28404feaf",
+        "operation_id": "a6b44bf4-73f7-4230-8348-50cd63dc2e40:charge",
+        "account_id": "alice",
+        "amount": 1000
+      }
+    ],
+    "receipts": [
+      {
+        "operation_id": "a6b44bf4-73f7-4230-8348-50cd63dc2e40:charge",
+        "payload": "{\"account_id\": \"alice\", \"amount\": 1000, \"operation_id\": \"a6b44bf4-73f7-4230-8348-50cd63dc2e40:charge\", \"order_id\": \"02c28d8d-2664-491f-807f-e1b28404feaf\", \"quantity\": 2, \"reject_confirmation\": false, \"saga_id\": \"a6b44bf4-73f7-4230-8348-50cd63dc2e40\", \"sku\": \"book\"}",
+        "outcome": "{\"operation_id\":\"a6b44bf4-73f7-4230-8348-50cd63dc2e40:charge\",\"accepted\":true,\"reason\":null}"
+      }
+    ],
+    "refunds": []
+  },
+  "payment/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 1
+      }
+    ]
+  }
+}

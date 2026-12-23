@@ -1,0 +1,11 @@
+{
+  "scenario": "16-crash-before-commit",
+  "variant": "V8",
+  "faults": [
+    {
+      "action": "inventory.reserve.commit.before_commit",
+      "occurrence": 1,
+      "type": "crash"
+    }
+  ]
+}

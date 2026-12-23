@@ -1,0 +1,5332 @@
+{
+  "description": "Каталог реализованных идентификаторов. source_lines — включительный диапазон. Каталог описывает Python и SQL как материал аудита.",
+  "actions": [
+    {
+      "action_id": "order.create.commit",
+      "service": "order",
+      "source_file": "services/order/repository.py",
+      "source_function": "Orders.create",
+      "source_lines": [
+        31,
+        50
+      ],
+      "action_type": "local_commit",
+      "preconditions": [
+        "Валидные входные данные и новые UUID",
+        "Экспериментальный отказ подтверждения снят в обычном режиме"
+      ],
+      "read_set": [
+        "вход заказа",
+        "политика"
+      ],
+      "write_set": [
+        "orders",
+        "outbox при atomic_creation"
+      ],
+      "business_effects": [
+        "PENDING/reserve, dispatches=0"
+      ],
+      "atomic_group": "O-create",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "commit заказа и намерения при атомарном Outbox",
+        "commit только заказа в V4, V1 и V9",
+        "rollback при исключении в локальной группе"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.create.response",
+        "order.create.between_order_and_outbox",
+        "outbox.pending.read"
+      ],
+      "failure_points": [
+        "order.create.commit.begin",
+        "order.create.commit.before_commit",
+        "order.create.commit.after_commit",
+        "order.create.commit.rollback",
+        "outbox.intent.persist"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.create.commit.begin",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        135,
+        139
+      ],
+      "action_type": "local_begin",
+      "preconditions": [
+        "BEGIN IMMEDIATE успешно"
+      ],
+      "read_set": [
+        "O-create: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-create",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "order.create.commit.begin"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.create.commit.before_commit",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        139,
+        141
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQL операции завершились"
+      ],
+      "read_set": [
+        "O-create: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-create",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.create.commit"
+      ],
+      "failure_points": [
+        "order.create.commit.before_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.create.commit.after_commit",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        141,
+        148
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQLite commit завершился"
+      ],
+      "read_set": [
+        "O-create: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-create",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.create.commit"
+      ],
+      "failure_points": [
+        "order.create.commit.after_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.create.commit.rollback",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        142,
+        146
+      ],
+      "action_type": "local_rollback",
+      "preconditions": [
+        "исключение в активной группе, процесс жив"
+      ],
+      "read_set": [
+        "O-create: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [
+        "Отменяет незакоммиченные SQL изменения"
+      ],
+      "atomic_group": "O-create",
+      "durability": "Изменений бизнеса нет",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "order.create.commit.rollback"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.create.between_order_and_outbox",
+      "service": "order",
+      "source_file": "services/order/repository.py",
+      "source_function": "Orders.create",
+      "source_lines": [
+        45,
+        50
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "V4 и Order уже committed"
+      ],
+      "read_set": [
+        "политика",
+        "orders"
+      ],
+      "write_set": [],
+      "business_effects": [
+        "Доступен устойчивый заказ без намерения"
+      ],
+      "atomic_group": null,
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "перейти к отдельной записи",
+        "crash"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "outbox.intent.commit"
+      ],
+      "failure_points": [
+        "order.create.between_order_and_outbox"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "outbox.intent.commit",
+      "service": "order",
+      "source_file": "services/order/repository.py",
+      "source_function": "Orders.create",
+      "source_lines": [
+        45,
+        50
+      ],
+      "action_type": "local_commit",
+      "preconditions": [
+        "V4, заказ устойчив"
+      ],
+      "read_set": [
+        "orders"
+      ],
+      "write_set": [
+        "outbox"
+      ],
+      "business_effects": [
+        "READY для reserve"
+      ],
+      "atomic_group": "O-intent",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "commit",
+        "rollback"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.create.response",
+        "outbox.pending.read"
+      ],
+      "failure_points": [
+        "outbox.intent.commit.begin",
+        "outbox.intent.commit.before_commit",
+        "outbox.intent.commit.after_commit",
+        "outbox.intent.commit.rollback",
+        "outbox.intent.persist"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "outbox.intent.commit.begin",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        135,
+        139
+      ],
+      "action_type": "local_begin",
+      "preconditions": [
+        "BEGIN IMMEDIATE успешно"
+      ],
+      "read_set": [
+        "O-intent: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-intent",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "outbox.intent.commit.begin"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "outbox.intent.commit.before_commit",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        139,
+        141
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQL операции завершились"
+      ],
+      "read_set": [
+        "O-intent: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-intent",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "outbox.intent.commit"
+      ],
+      "failure_points": [
+        "outbox.intent.commit.before_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "outbox.intent.commit.after_commit",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        141,
+        148
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQLite commit завершился"
+      ],
+      "read_set": [
+        "O-intent: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-intent",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "outbox.intent.commit"
+      ],
+      "failure_points": [
+        "outbox.intent.commit.after_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "outbox.intent.commit.rollback",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        142,
+        146
+      ],
+      "action_type": "local_rollback",
+      "preconditions": [
+        "исключение в активной группе, процесс жив"
+      ],
+      "read_set": [
+        "O-intent: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [
+        "Отменяет незакоммиченные SQL изменения"
+      ],
+      "atomic_group": "O-intent",
+      "durability": "Изменений бизнеса нет",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "outbox.intent.commit.rollback"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.dispatch.commit",
+      "service": "order",
+      "source_file": "services/order/repository.py",
+      "source_function": "Orders.prepare_dispatch",
+      "source_lines": [
+        64,
+        78
+      ],
+      "action_type": "local_commit",
+      "preconditions": [
+        "Удалённая фаза, совпадение phase"
+      ],
+      "read_set": [
+        "orders.phase",
+        "policy.dispatch",
+        "outbox.status"
+      ],
+      "write_set": [
+        "orders.dispatches",
+        "outbox.status в V2/V5"
+      ],
+      "business_effects": [
+        "Счётчик +1, в V2 CLAIMED, в V5 DONE"
+      ],
+      "atomic_group": "O-dispatch",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "commit",
+        "guard failure"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "outbox.dispatch.send",
+        "order.inventory.send",
+        "order.payment.send"
+      ],
+      "failure_points": [
+        "order.dispatch.commit.begin",
+        "order.dispatch.commit.before_commit",
+        "order.dispatch.commit.after_commit",
+        "order.dispatch.commit.rollback",
+        "outbox.dispatch.before_done"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.dispatch.commit.begin",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        135,
+        139
+      ],
+      "action_type": "local_begin",
+      "preconditions": [
+        "BEGIN IMMEDIATE успешно"
+      ],
+      "read_set": [
+        "O-dispatch: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-dispatch",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "order.dispatch.commit.begin"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.dispatch.commit.before_commit",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        139,
+        141
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQL операции завершились"
+      ],
+      "read_set": [
+        "O-dispatch: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-dispatch",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.dispatch.commit"
+      ],
+      "failure_points": [
+        "order.dispatch.commit.before_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.dispatch.commit.after_commit",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        141,
+        148
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQLite commit завершился"
+      ],
+      "read_set": [
+        "O-dispatch: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-dispatch",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.dispatch.commit"
+      ],
+      "failure_points": [
+        "order.dispatch.commit.after_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.dispatch.commit.rollback",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        142,
+        146
+      ],
+      "action_type": "local_rollback",
+      "preconditions": [
+        "исключение в активной группе, процесс жив"
+      ],
+      "read_set": [
+        "O-dispatch: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [
+        "Отменяет незакоммиченные SQL изменения"
+      ],
+      "atomic_group": "O-dispatch",
+      "durability": "Изменений бизнеса нет",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "order.dispatch.commit.rollback"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.reserve.result.commit",
+      "service": "order",
+      "source_file": "services/order/saga.py",
+      "source_function": "Saga.settle",
+      "source_lines": [
+        71,
+        86
+      ],
+      "action_type": "local_commit",
+      "preconditions": [
+        "Текущая фаза reserve; Outcome HTTP, lookup или синтетический reserve/charge в V6"
+      ],
+      "read_set": [
+        "orders.phase/reason",
+        "outcome",
+        "policy"
+      ],
+      "write_set": [
+        "orders.status/phase/reason/dispatches",
+        "outbox при его использовании"
+      ],
+      "business_effects": [
+        "accepted→charge/PENDING; rejected→cancel/COMPENSATING; предыдущая команда DONE и новая READY для remote-фазы"
+      ],
+      "atomic_group": "O-result-reserve",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "commit",
+        "rollback",
+        "stale phase"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.dispatch.commit",
+        "order.cancel.commit"
+      ],
+      "failure_points": [
+        "order.reserve.result.commit.begin",
+        "order.reserve.result.commit.before_commit",
+        "order.reserve.result.commit.after_commit",
+        "order.reserve.result.commit.rollback",
+        "outbox.dispatch.before_done",
+        "outbox.intent.persist"
+      ],
+      "related_sources": [
+        {
+          "file": "services/order/repository.py",
+          "function": "Orders.transition",
+          "lines": [
+            80,
+            95
+          ]
+        }
+      ]
+    },
+    {
+      "action_id": "order.reserve.result.commit.begin",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        135,
+        139
+      ],
+      "action_type": "local_begin",
+      "preconditions": [
+        "BEGIN IMMEDIATE успешно"
+      ],
+      "read_set": [
+        "O-result-reserve: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-result-reserve",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "order.reserve.result.commit.begin"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.reserve.result.commit.before_commit",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        139,
+        141
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQL операции завершились"
+      ],
+      "read_set": [
+        "O-result-reserve: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-result-reserve",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.reserve.result.commit"
+      ],
+      "failure_points": [
+        "order.reserve.result.commit.before_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.reserve.result.commit.after_commit",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        141,
+        148
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQLite commit завершился"
+      ],
+      "read_set": [
+        "O-result-reserve: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-result-reserve",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.reserve.result.commit"
+      ],
+      "failure_points": [
+        "order.reserve.result.commit.after_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.reserve.result.commit.rollback",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        142,
+        146
+      ],
+      "action_type": "local_rollback",
+      "preconditions": [
+        "исключение в активной группе, процесс жив"
+      ],
+      "read_set": [
+        "O-result-reserve: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [
+        "Отменяет незакоммиченные SQL изменения"
+      ],
+      "atomic_group": "O-result-reserve",
+      "durability": "Изменений бизнеса нет",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "order.reserve.result.commit.rollback"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.charge.result.commit",
+      "service": "order",
+      "source_file": "services/order/saga.py",
+      "source_function": "Saga.settle",
+      "source_lines": [
+        71,
+        86
+      ],
+      "action_type": "local_commit",
+      "preconditions": [
+        "Текущая фаза charge; Outcome HTTP, lookup или синтетический reserve/charge в V6"
+      ],
+      "read_set": [
+        "orders.phase/reason",
+        "outcome",
+        "policy"
+      ],
+      "write_set": [
+        "orders.status/phase/reason/dispatches",
+        "outbox при его использовании"
+      ],
+      "business_effects": [
+        "accepted→confirm/PENDING; rejected→release/COMPENSATING; предыдущая команда DONE и новая READY для remote-фазы"
+      ],
+      "atomic_group": "O-result-charge",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "commit",
+        "rollback",
+        "stale phase"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.confirm.commit",
+        "order.confirm.reject.commit",
+        "order.compensation.start"
+      ],
+      "failure_points": [
+        "order.charge.result.commit.begin",
+        "order.charge.result.commit.before_commit",
+        "order.charge.result.commit.after_commit",
+        "order.charge.result.commit.rollback",
+        "outbox.dispatch.before_done",
+        "outbox.intent.persist"
+      ],
+      "related_sources": [
+        {
+          "file": "services/order/repository.py",
+          "function": "Orders.transition",
+          "lines": [
+            80,
+            95
+          ]
+        }
+      ]
+    },
+    {
+      "action_id": "order.charge.result.commit.begin",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        135,
+        139
+      ],
+      "action_type": "local_begin",
+      "preconditions": [
+        "BEGIN IMMEDIATE успешно"
+      ],
+      "read_set": [
+        "O-result-charge: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-result-charge",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "order.charge.result.commit.begin"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.charge.result.commit.before_commit",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        139,
+        141
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQL операции завершились"
+      ],
+      "read_set": [
+        "O-result-charge: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-result-charge",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.charge.result.commit"
+      ],
+      "failure_points": [
+        "order.charge.result.commit.before_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.charge.result.commit.after_commit",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        141,
+        148
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQLite commit завершился"
+      ],
+      "read_set": [
+        "O-result-charge: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-result-charge",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.charge.result.commit"
+      ],
+      "failure_points": [
+        "order.charge.result.commit.after_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.charge.result.commit.rollback",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        142,
+        146
+      ],
+      "action_type": "local_rollback",
+      "preconditions": [
+        "исключение в активной группе, процесс жив"
+      ],
+      "read_set": [
+        "O-result-charge: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [
+        "Отменяет незакоммиченные SQL изменения"
+      ],
+      "atomic_group": "O-result-charge",
+      "durability": "Изменений бизнеса нет",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "order.charge.result.commit.rollback"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.refund.result.commit",
+      "service": "order",
+      "source_file": "services/order/saga.py",
+      "source_function": "Saga.settle",
+      "source_lines": [
+        71,
+        86
+      ],
+      "action_type": "local_commit",
+      "preconditions": [
+        "Текущая фаза refund; Outcome HTTP, lookup или синтетический reserve/charge в V6"
+      ],
+      "read_set": [
+        "orders.phase/reason",
+        "outcome",
+        "policy"
+      ],
+      "write_set": [
+        "orders.status/phase/reason/dispatches",
+        "outbox при его использовании"
+      ],
+      "business_effects": [
+        "accepted→release/COMPENSATING; rejected→RuntimeError; предыдущая команда DONE и новая READY для remote-фазы"
+      ],
+      "atomic_group": "O-result-refund",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "commit",
+        "rollback",
+        "stale phase"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.compensation.start"
+      ],
+      "failure_points": [
+        "order.refund.result.commit.begin",
+        "order.refund.result.commit.before_commit",
+        "order.refund.result.commit.after_commit",
+        "order.refund.result.commit.rollback",
+        "outbox.dispatch.before_done",
+        "outbox.intent.persist"
+      ],
+      "related_sources": [
+        {
+          "file": "services/order/repository.py",
+          "function": "Orders.transition",
+          "lines": [
+            80,
+            95
+          ]
+        }
+      ]
+    },
+    {
+      "action_id": "order.refund.result.commit.begin",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        135,
+        139
+      ],
+      "action_type": "local_begin",
+      "preconditions": [
+        "BEGIN IMMEDIATE успешно"
+      ],
+      "read_set": [
+        "O-result-refund: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-result-refund",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "order.refund.result.commit.begin"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.refund.result.commit.before_commit",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        139,
+        141
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQL операции завершились"
+      ],
+      "read_set": [
+        "O-result-refund: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-result-refund",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.refund.result.commit"
+      ],
+      "failure_points": [
+        "order.refund.result.commit.before_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.refund.result.commit.after_commit",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        141,
+        148
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQLite commit завершился"
+      ],
+      "read_set": [
+        "O-result-refund: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-result-refund",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.refund.result.commit"
+      ],
+      "failure_points": [
+        "order.refund.result.commit.after_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.refund.result.commit.rollback",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        142,
+        146
+      ],
+      "action_type": "local_rollback",
+      "preconditions": [
+        "исключение в активной группе, процесс жив"
+      ],
+      "read_set": [
+        "O-result-refund: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [
+        "Отменяет незакоммиченные SQL изменения"
+      ],
+      "atomic_group": "O-result-refund",
+      "durability": "Изменений бизнеса нет",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "order.refund.result.commit.rollback"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.release.result.commit",
+      "service": "order",
+      "source_file": "services/order/saga.py",
+      "source_function": "Saga.settle",
+      "source_lines": [
+        71,
+        86
+      ],
+      "action_type": "local_commit",
+      "preconditions": [
+        "Текущая фаза release; Outcome HTTP, lookup или синтетический reserve/charge в V6"
+      ],
+      "read_set": [
+        "orders.phase/reason",
+        "outcome",
+        "policy"
+      ],
+      "write_set": [
+        "orders.status/phase/reason/dispatches",
+        "outbox при его использовании"
+      ],
+      "business_effects": [
+        "accepted→cancel/COMPENSATING; rejected→RuntimeError; предыдущая команда DONE и новая READY для remote-фазы"
+      ],
+      "atomic_group": "O-result-release",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "commit",
+        "rollback",
+        "stale phase"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.cancel.commit"
+      ],
+      "failure_points": [
+        "order.release.result.commit.begin",
+        "order.release.result.commit.before_commit",
+        "order.release.result.commit.after_commit",
+        "order.release.result.commit.rollback",
+        "outbox.dispatch.before_done",
+        "outbox.intent.persist"
+      ],
+      "related_sources": [
+        {
+          "file": "services/order/repository.py",
+          "function": "Orders.transition",
+          "lines": [
+            80,
+            95
+          ]
+        }
+      ]
+    },
+    {
+      "action_id": "order.release.result.commit.begin",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        135,
+        139
+      ],
+      "action_type": "local_begin",
+      "preconditions": [
+        "BEGIN IMMEDIATE успешно"
+      ],
+      "read_set": [
+        "O-result-release: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-result-release",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "order.release.result.commit.begin"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.release.result.commit.before_commit",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        139,
+        141
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQL операции завершились"
+      ],
+      "read_set": [
+        "O-result-release: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-result-release",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.release.result.commit"
+      ],
+      "failure_points": [
+        "order.release.result.commit.before_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.release.result.commit.after_commit",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        141,
+        148
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQLite commit завершился"
+      ],
+      "read_set": [
+        "O-result-release: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-result-release",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.release.result.commit"
+      ],
+      "failure_points": [
+        "order.release.result.commit.after_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.release.result.commit.rollback",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        142,
+        146
+      ],
+      "action_type": "local_rollback",
+      "preconditions": [
+        "исключение в активной группе, процесс жив"
+      ],
+      "read_set": [
+        "O-result-release: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [
+        "Отменяет незакоммиченные SQL изменения"
+      ],
+      "atomic_group": "O-result-release",
+      "durability": "Изменений бизнеса нет",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "order.release.result.commit.rollback"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.confirm.commit",
+      "service": "order",
+      "source_file": "services/order/saga.py",
+      "source_function": "Saga.confirm",
+      "source_lines": [
+        62,
+        66
+      ],
+      "action_type": "local_commit",
+      "preconditions": [
+        "confirm и reject_confirmation=false"
+      ],
+      "read_set": [
+        "orders.phase/reason/reject_confirmation",
+        "policy"
+      ],
+      "write_set": [
+        "orders.status/phase/reason/dispatches",
+        "outbox при переходе к remote"
+      ],
+      "business_effects": [
+        "CONFIRMED/done"
+      ],
+      "atomic_group": "O-confirm",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "commit",
+        "stale phase"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.state.read"
+      ],
+      "failure_points": [
+        "order.confirm.commit.begin",
+        "order.confirm.commit.before_commit",
+        "order.confirm.commit.after_commit",
+        "order.confirm.commit.rollback"
+      ],
+      "related_sources": [
+        {
+          "file": "services/order/repository.py",
+          "function": "Orders.transition",
+          "lines": [
+            80,
+            95
+          ]
+        }
+      ]
+    },
+    {
+      "action_id": "order.confirm.commit.begin",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        135,
+        139
+      ],
+      "action_type": "local_begin",
+      "preconditions": [
+        "BEGIN IMMEDIATE успешно"
+      ],
+      "read_set": [
+        "O-confirm: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-confirm",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "order.confirm.commit.begin"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.confirm.commit.before_commit",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        139,
+        141
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQL операции завершились"
+      ],
+      "read_set": [
+        "O-confirm: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-confirm",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.confirm.commit"
+      ],
+      "failure_points": [
+        "order.confirm.commit.before_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.confirm.commit.after_commit",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        141,
+        148
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQLite commit завершился"
+      ],
+      "read_set": [
+        "O-confirm: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-confirm",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.confirm.commit"
+      ],
+      "failure_points": [
+        "order.confirm.commit.after_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.confirm.commit.rollback",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        142,
+        146
+      ],
+      "action_type": "local_rollback",
+      "preconditions": [
+        "исключение в активной группе, процесс жив"
+      ],
+      "read_set": [
+        "O-confirm: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [
+        "Отменяет незакоммиченные SQL изменения"
+      ],
+      "atomic_group": "O-confirm",
+      "durability": "Изменений бизнеса нет",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "order.confirm.commit.rollback"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.confirm.reject.commit",
+      "service": "order",
+      "source_file": "services/order/saga.py",
+      "source_function": "Saga.confirm",
+      "source_lines": [
+        62,
+        69
+      ],
+      "action_type": "local_commit",
+      "preconditions": [
+        "confirm и reject_confirmation=true"
+      ],
+      "read_set": [
+        "orders.phase/reason/reject_confirmation",
+        "policy"
+      ],
+      "write_set": [
+        "orders.status/phase/reason/dispatches",
+        "outbox при переходе к remote"
+      ],
+      "business_effects": [
+        "COMPENSATING/refund, в V7 COMPENSATING/release"
+      ],
+      "atomic_group": "O-confirm-reject",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "commit",
+        "stale phase"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.compensation.start"
+      ],
+      "failure_points": [
+        "order.confirm.reject.commit.begin",
+        "order.confirm.reject.commit.before_commit",
+        "order.confirm.reject.commit.after_commit",
+        "order.confirm.reject.commit.rollback",
+        "outbox.intent.persist"
+      ],
+      "related_sources": [
+        {
+          "file": "services/order/repository.py",
+          "function": "Orders.transition",
+          "lines": [
+            80,
+            95
+          ]
+        }
+      ]
+    },
+    {
+      "action_id": "order.confirm.reject.commit.begin",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        135,
+        139
+      ],
+      "action_type": "local_begin",
+      "preconditions": [
+        "BEGIN IMMEDIATE успешно"
+      ],
+      "read_set": [
+        "O-confirm-reject: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-confirm-reject",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "order.confirm.reject.commit.begin"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.confirm.reject.commit.before_commit",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        139,
+        141
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQL операции завершились"
+      ],
+      "read_set": [
+        "O-confirm-reject: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-confirm-reject",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.confirm.reject.commit"
+      ],
+      "failure_points": [
+        "order.confirm.reject.commit.before_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.confirm.reject.commit.after_commit",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        141,
+        148
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQLite commit завершился"
+      ],
+      "read_set": [
+        "O-confirm-reject: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-confirm-reject",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.confirm.reject.commit"
+      ],
+      "failure_points": [
+        "order.confirm.reject.commit.after_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.confirm.reject.commit.rollback",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        142,
+        146
+      ],
+      "action_type": "local_rollback",
+      "preconditions": [
+        "исключение в активной группе, процесс жив"
+      ],
+      "read_set": [
+        "O-confirm-reject: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [
+        "Отменяет незакоммиченные SQL изменения"
+      ],
+      "atomic_group": "O-confirm-reject",
+      "durability": "Изменений бизнеса нет",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "order.confirm.reject.commit.rollback"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.cancel.commit",
+      "service": "order",
+      "source_file": "services/order/saga.py",
+      "source_function": "Saga.advance",
+      "source_lines": [
+        14,
+        23
+      ],
+      "action_type": "local_commit",
+      "preconditions": [
+        "cancel"
+      ],
+      "read_set": [
+        "orders.phase/reason/reject_confirmation",
+        "policy"
+      ],
+      "write_set": [
+        "orders.status/phase/reason/dispatches",
+        "outbox при переходе к remote"
+      ],
+      "business_effects": [
+        "CANCELLED/done, причина сохраняется"
+      ],
+      "atomic_group": "O-cancel",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "commit",
+        "stale phase"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.state.read"
+      ],
+      "failure_points": [
+        "order.cancel.commit.begin",
+        "order.cancel.commit.before_commit",
+        "order.cancel.commit.after_commit",
+        "order.cancel.commit.rollback"
+      ],
+      "related_sources": [
+        {
+          "file": "services/order/repository.py",
+          "function": "Orders.transition",
+          "lines": [
+            80,
+            95
+          ]
+        }
+      ]
+    },
+    {
+      "action_id": "order.cancel.commit.begin",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        135,
+        139
+      ],
+      "action_type": "local_begin",
+      "preconditions": [
+        "BEGIN IMMEDIATE успешно"
+      ],
+      "read_set": [
+        "O-cancel: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-cancel",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "order.cancel.commit.begin"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.cancel.commit.before_commit",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        139,
+        141
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQL операции завершились"
+      ],
+      "read_set": [
+        "O-cancel: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-cancel",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.cancel.commit"
+      ],
+      "failure_points": [
+        "order.cancel.commit.before_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.cancel.commit.after_commit",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        141,
+        148
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQLite commit завершился"
+      ],
+      "read_set": [
+        "O-cancel: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "O-cancel",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.cancel.commit"
+      ],
+      "failure_points": [
+        "order.cancel.commit.after_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.cancel.commit.rollback",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        142,
+        146
+      ],
+      "action_type": "local_rollback",
+      "preconditions": [
+        "исключение в активной группе, процесс жив"
+      ],
+      "read_set": [
+        "O-cancel: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [
+        "Отменяет незакоммиченные SQL изменения"
+      ],
+      "atomic_group": "O-cancel",
+      "durability": "Изменений бизнеса нет",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "order.cancel.commit.rollback"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "inventory.reserve.commit",
+      "service": "inventory",
+      "source_file": "services/inventory/repository.py",
+      "source_function": "Inventory.apply",
+      "source_lines": [
+        47,
+        64
+      ],
+      "action_type": "local_commit",
+      "preconditions": [
+        "Получена подходящая команда; проверка и SQL в BEGIN IMMEDIATE"
+      ],
+      "read_set": [
+        "stock",
+        "receipts"
+      ],
+      "write_set": [
+        "stock",
+        "reservations",
+        "receipts"
+      ],
+      "business_effects": [
+        "available -= quantity и ACTIVE или только отрицательная квитанция"
+      ],
+      "atomic_group": "R-reserve",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "accepted",
+        "insufficient_stock",
+        "replay",
+        "conflict",
+        "rollback"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "inventory.reserve.before_response"
+      ],
+      "failure_points": [
+        "inventory.reserve.commit.begin",
+        "inventory.reserve.commit.before_commit",
+        "inventory.reserve.commit.after_commit",
+        "inventory.reserve.commit.rollback",
+        "inventory.reserve.effect",
+        "inventory.reserve.commit",
+        "inventory.reserve.before_response"
+      ],
+      "related_sources": [
+        {
+          "file": "services/inventory/repository.py",
+          "function": "Inventory.reserve",
+          "lines": [
+            66,
+            82
+          ]
+        },
+        {
+          "file": "common/receipts.py",
+          "function": "get_receipt/check_replay/record",
+          "lines": [
+            18,
+            37
+          ]
+        },
+        {
+          "file": "common/receiver.py",
+          "function": "add_remote_routes.command",
+          "lines": [
+            36,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "action_id": "inventory.reserve.commit.begin",
+      "service": "inventory",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        135,
+        139
+      ],
+      "action_type": "local_begin",
+      "preconditions": [
+        "BEGIN IMMEDIATE успешно"
+      ],
+      "read_set": [
+        "R-reserve: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "R-reserve",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "inventory.reserve.commit.begin"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "inventory.reserve.commit.before_commit",
+      "service": "inventory",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        139,
+        141
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQL операции завершились"
+      ],
+      "read_set": [
+        "R-reserve: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "R-reserve",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "inventory.reserve.commit"
+      ],
+      "failure_points": [
+        "inventory.reserve.commit.before_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "inventory.reserve.commit.after_commit",
+      "service": "inventory",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        141,
+        148
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQLite commit завершился"
+      ],
+      "read_set": [
+        "R-reserve: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "R-reserve",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "inventory.reserve.commit"
+      ],
+      "failure_points": [
+        "inventory.reserve.commit.after_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "inventory.reserve.commit.rollback",
+      "service": "inventory",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        142,
+        146
+      ],
+      "action_type": "local_rollback",
+      "preconditions": [
+        "исключение в активной группе, процесс жив"
+      ],
+      "read_set": [
+        "R-reserve: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [
+        "Отменяет незакоммиченные SQL изменения"
+      ],
+      "atomic_group": "R-reserve",
+      "durability": "Изменений бизнеса нет",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "inventory.reserve.commit.rollback"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "inventory.reserve.effect",
+      "service": "inventory",
+      "source_file": "services/inventory/repository.py",
+      "source_function": "Inventory.apply",
+      "source_lines": [
+        47,
+        64
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "Вызов доменной функции изменил бизнес-строки"
+      ],
+      "read_set": [
+        "stock",
+        "receipts"
+      ],
+      "write_set": [
+        "stock",
+        "reservations"
+      ],
+      "business_effects": [
+        "available -= quantity и ACTIVE или только отрицательная квитанция"
+      ],
+      "atomic_group": "R-reserve",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "вставка receipt при включённой защите",
+        "crash"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "inventory.reserve.commit.before_commit"
+      ],
+      "failure_points": [
+        "inventory.reserve.effect"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "inventory.reserve.receive",
+      "service": "inventory",
+      "source_file": "common/receiver.py",
+      "source_function": "add_remote_routes.command",
+      "source_lines": [
+        36,
+        46
+      ],
+      "action_type": "http_receive",
+      "preconditions": [
+        "Валидный Command, Step соответствует сервису, logical ID совпадает"
+      ],
+      "read_set": [
+        "request.body/headers"
+      ],
+      "write_set": [
+        "context"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "apply",
+        "HTTP 404/422 до логирования"
+      ],
+      "external_interactions": [
+        "POST /commands/reserve"
+      ],
+      "successor_actions": [
+        "inventory.reserve.commit.begin"
+      ],
+      "failure_points": [
+        "inventory.reserve.receive"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "inventory.reserve.before_response",
+      "service": "inventory",
+      "source_file": "common/receiver.py",
+      "source_function": "send_outcome",
+      "source_lines": [
+        17,
+        24
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "apply вернул Outcome, транзакция завершилась"
+      ],
+      "read_set": [
+        "outcome",
+        "две потенциальные fault-точки"
+      ],
+      "write_set": [
+        "response_id"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "ответ",
+        "drop",
+        "delay",
+        "crash"
+      ],
+      "external_interactions": [
+        "ASGI response"
+      ],
+      "successor_actions": [
+        "inventory.reserve.response"
+      ],
+      "failure_points": [
+        "inventory.reserve.before_response",
+        "inventory.reserve.commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "inventory.reserve.response",
+      "service": "inventory",
+      "source_file": "common/receiver.py",
+      "source_function": "send_outcome",
+      "source_lines": [
+        25,
+        30
+      ],
+      "action_type": "http_send",
+      "preconditions": [
+        "Ответ не подавлен, ожидание delay завершено"
+      ],
+      "read_set": [
+        "outcome",
+        "context"
+      ],
+      "write_set": [
+        "HTTP response"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "попытка ответа",
+        "crash",
+        "клиент уже ушёл"
+      ],
+      "external_interactions": [
+        "HTTP JSON + correlation headers"
+      ],
+      "successor_actions": [
+        "order.inventory.response"
+      ],
+      "failure_points": [
+        "inventory.reserve.response"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "inventory.release.commit",
+      "service": "inventory",
+      "source_file": "services/inventory/repository.py",
+      "source_function": "Inventory.apply",
+      "source_lines": [
+        47,
+        64
+      ],
+      "action_type": "local_commit",
+      "preconditions": [
+        "Получена подходящая команда; проверка и SQL в BEGIN IMMEDIATE"
+      ],
+      "read_set": [
+        "reservations",
+        "stock",
+        "receipts"
+      ],
+      "write_set": [
+        "reservations",
+        "stock",
+        "receipts"
+      ],
+      "business_effects": [
+        "RELEASED для подходящих ACTIVE, +quantity по каждой; возможен no-op"
+      ],
+      "atomic_group": "R-release",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "accepted",
+        "no-op",
+        "replay",
+        "conflict",
+        "rollback"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "inventory.release.before_response"
+      ],
+      "failure_points": [
+        "inventory.release.commit.begin",
+        "inventory.release.commit.before_commit",
+        "inventory.release.commit.after_commit",
+        "inventory.release.commit.rollback",
+        "inventory.release.effect",
+        "inventory.release.commit",
+        "inventory.release.before_response"
+      ],
+      "related_sources": [
+        {
+          "file": "services/inventory/repository.py",
+          "function": "Inventory.release",
+          "lines": [
+            84,
+            102
+          ]
+        },
+        {
+          "file": "common/receipts.py",
+          "function": "get_receipt/check_replay/record",
+          "lines": [
+            18,
+            37
+          ]
+        },
+        {
+          "file": "common/receiver.py",
+          "function": "add_remote_routes.command",
+          "lines": [
+            36,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "action_id": "inventory.release.commit.begin",
+      "service": "inventory",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        135,
+        139
+      ],
+      "action_type": "local_begin",
+      "preconditions": [
+        "BEGIN IMMEDIATE успешно"
+      ],
+      "read_set": [
+        "R-release: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "R-release",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "inventory.release.commit.begin"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "inventory.release.commit.before_commit",
+      "service": "inventory",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        139,
+        141
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQL операции завершились"
+      ],
+      "read_set": [
+        "R-release: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "R-release",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "inventory.release.commit"
+      ],
+      "failure_points": [
+        "inventory.release.commit.before_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "inventory.release.commit.after_commit",
+      "service": "inventory",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        141,
+        148
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQLite commit завершился"
+      ],
+      "read_set": [
+        "R-release: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "R-release",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "inventory.release.commit"
+      ],
+      "failure_points": [
+        "inventory.release.commit.after_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "inventory.release.commit.rollback",
+      "service": "inventory",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        142,
+        146
+      ],
+      "action_type": "local_rollback",
+      "preconditions": [
+        "исключение в активной группе, процесс жив"
+      ],
+      "read_set": [
+        "R-release: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [
+        "Отменяет незакоммиченные SQL изменения"
+      ],
+      "atomic_group": "R-release",
+      "durability": "Изменений бизнеса нет",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "inventory.release.commit.rollback"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "inventory.release.effect",
+      "service": "inventory",
+      "source_file": "services/inventory/repository.py",
+      "source_function": "Inventory.apply",
+      "source_lines": [
+        47,
+        64
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "Вызов доменной функции изменил бизнес-строки"
+      ],
+      "read_set": [
+        "reservations",
+        "stock",
+        "receipts"
+      ],
+      "write_set": [
+        "reservations",
+        "stock"
+      ],
+      "business_effects": [
+        "RELEASED для подходящих ACTIVE, +quantity по каждой; возможен no-op"
+      ],
+      "atomic_group": "R-release",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "вставка receipt при включённой защите",
+        "crash"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "inventory.release.commit.before_commit"
+      ],
+      "failure_points": [
+        "inventory.release.effect"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "inventory.release.receive",
+      "service": "inventory",
+      "source_file": "common/receiver.py",
+      "source_function": "add_remote_routes.command",
+      "source_lines": [
+        36,
+        46
+      ],
+      "action_type": "http_receive",
+      "preconditions": [
+        "Валидный Command, Step соответствует сервису, logical ID совпадает"
+      ],
+      "read_set": [
+        "request.body/headers"
+      ],
+      "write_set": [
+        "context"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "apply",
+        "HTTP 404/422 до логирования"
+      ],
+      "external_interactions": [
+        "POST /commands/release"
+      ],
+      "successor_actions": [
+        "inventory.release.commit.begin"
+      ],
+      "failure_points": [
+        "inventory.release.receive"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "inventory.release.before_response",
+      "service": "inventory",
+      "source_file": "common/receiver.py",
+      "source_function": "send_outcome",
+      "source_lines": [
+        17,
+        24
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "apply вернул Outcome, транзакция завершилась"
+      ],
+      "read_set": [
+        "outcome",
+        "две потенциальные fault-точки"
+      ],
+      "write_set": [
+        "response_id"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "ответ",
+        "drop",
+        "delay",
+        "crash"
+      ],
+      "external_interactions": [
+        "ASGI response"
+      ],
+      "successor_actions": [
+        "inventory.release.response"
+      ],
+      "failure_points": [
+        "inventory.release.before_response",
+        "inventory.release.commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "inventory.release.response",
+      "service": "inventory",
+      "source_file": "common/receiver.py",
+      "source_function": "send_outcome",
+      "source_lines": [
+        25,
+        30
+      ],
+      "action_type": "http_send",
+      "preconditions": [
+        "Ответ не подавлен, ожидание delay завершено"
+      ],
+      "read_set": [
+        "outcome",
+        "context"
+      ],
+      "write_set": [
+        "HTTP response"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "попытка ответа",
+        "crash",
+        "клиент уже ушёл"
+      ],
+      "external_interactions": [
+        "HTTP JSON + correlation headers"
+      ],
+      "successor_actions": [
+        "order.inventory.response"
+      ],
+      "failure_points": [
+        "inventory.release.response"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "payment.charge.commit",
+      "service": "payment",
+      "source_file": "services/payment/repository.py",
+      "source_function": "Payment.apply",
+      "source_lines": [
+        56,
+        76
+      ],
+      "action_type": "local_commit",
+      "preconditions": [
+        "Получена команда charge",
+        "Текущая транзакция BEGIN IMMEDIATE",
+        "V3 пропускает receipt, иначе проверяет совместимость payload или выполняет новое решение"
+      ],
+      "read_set": [
+        "accounts",
+        "receipts кроме V3"
+      ],
+      "write_set": [
+        "accounts",
+        "charges",
+        "receipts кроме V3"
+      ],
+      "business_effects": [
+        "balance -= amount и строка charge или недостаток средств"
+      ],
+      "atomic_group": "R-charge",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "accepted",
+        "insufficient_funds",
+        "replay кроме V3",
+        "conflict при receipt",
+        "rollback"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "payment.charge.before_response"
+      ],
+      "failure_points": [
+        "payment.charge.commit.begin",
+        "payment.charge.commit.before_commit",
+        "payment.charge.commit.after_commit",
+        "payment.charge.commit.rollback",
+        "payment.charge.effect",
+        "payment.charge.commit",
+        "payment.charge.before_response"
+      ],
+      "related_sources": [
+        {
+          "file": "services/payment/repository.py",
+          "function": "Payment.charge",
+          "lines": [
+            78,
+            96
+          ]
+        },
+        {
+          "file": "common/receipts.py",
+          "function": "get_receipt/check_replay/record",
+          "lines": [
+            18,
+            37
+          ]
+        },
+        {
+          "file": "common/receiver.py",
+          "function": "add_remote_routes.command",
+          "lines": [
+            36,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "action_id": "payment.charge.commit.begin",
+      "service": "payment",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        135,
+        139
+      ],
+      "action_type": "local_begin",
+      "preconditions": [
+        "BEGIN IMMEDIATE успешно"
+      ],
+      "read_set": [
+        "R-charge: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "R-charge",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "payment.charge.commit.begin"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "payment.charge.commit.before_commit",
+      "service": "payment",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        139,
+        141
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQL операции завершились"
+      ],
+      "read_set": [
+        "R-charge: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "R-charge",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "payment.charge.commit"
+      ],
+      "failure_points": [
+        "payment.charge.commit.before_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "payment.charge.commit.after_commit",
+      "service": "payment",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        141,
+        148
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQLite commit завершился"
+      ],
+      "read_set": [
+        "R-charge: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "R-charge",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "payment.charge.commit"
+      ],
+      "failure_points": [
+        "payment.charge.commit.after_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "payment.charge.commit.rollback",
+      "service": "payment",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        142,
+        146
+      ],
+      "action_type": "local_rollback",
+      "preconditions": [
+        "исключение в активной группе, процесс жив"
+      ],
+      "read_set": [
+        "R-charge: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [
+        "Отменяет незакоммиченные SQL изменения"
+      ],
+      "atomic_group": "R-charge",
+      "durability": "Изменений бизнеса нет",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "payment.charge.commit.rollback"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "payment.charge.effect",
+      "service": "payment",
+      "source_file": "services/payment/repository.py",
+      "source_function": "Payment.apply",
+      "source_lines": [
+        56,
+        76
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "Вызов доменной функции изменил бизнес-строки"
+      ],
+      "read_set": [
+        "accounts",
+        "receipts кроме V3"
+      ],
+      "write_set": [
+        "accounts",
+        "charges"
+      ],
+      "business_effects": [
+        "balance -= amount и строка charge или недостаток средств"
+      ],
+      "atomic_group": "R-charge",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "вставка receipt при включённой защите",
+        "crash"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "payment.charge.commit.before_commit"
+      ],
+      "failure_points": [
+        "payment.charge.effect"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "payment.charge.receive",
+      "service": "payment",
+      "source_file": "common/receiver.py",
+      "source_function": "add_remote_routes.command",
+      "source_lines": [
+        36,
+        46
+      ],
+      "action_type": "http_receive",
+      "preconditions": [
+        "Валидный Command, Step соответствует сервису, logical ID совпадает"
+      ],
+      "read_set": [
+        "request.body/headers"
+      ],
+      "write_set": [
+        "context"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "apply",
+        "HTTP 404/422 до логирования"
+      ],
+      "external_interactions": [
+        "POST /commands/charge"
+      ],
+      "successor_actions": [
+        "payment.charge.commit.begin"
+      ],
+      "failure_points": [
+        "payment.charge.receive"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "payment.charge.before_response",
+      "service": "payment",
+      "source_file": "common/receiver.py",
+      "source_function": "send_outcome",
+      "source_lines": [
+        17,
+        24
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "apply вернул Outcome, транзакция завершилась"
+      ],
+      "read_set": [
+        "outcome",
+        "две потенциальные fault-точки"
+      ],
+      "write_set": [
+        "response_id"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "ответ",
+        "drop",
+        "delay",
+        "crash"
+      ],
+      "external_interactions": [
+        "ASGI response"
+      ],
+      "successor_actions": [
+        "payment.charge.response"
+      ],
+      "failure_points": [
+        "payment.charge.before_response",
+        "payment.charge.commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "payment.charge.response",
+      "service": "payment",
+      "source_file": "common/receiver.py",
+      "source_function": "send_outcome",
+      "source_lines": [
+        25,
+        30
+      ],
+      "action_type": "http_send",
+      "preconditions": [
+        "Ответ не подавлен, ожидание delay завершено"
+      ],
+      "read_set": [
+        "outcome",
+        "context"
+      ],
+      "write_set": [
+        "HTTP response"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "попытка ответа",
+        "crash",
+        "клиент уже ушёл"
+      ],
+      "external_interactions": [
+        "HTTP JSON + correlation headers"
+      ],
+      "successor_actions": [
+        "order.payment.response"
+      ],
+      "failure_points": [
+        "payment.charge.response"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "payment.refund.commit",
+      "service": "payment",
+      "source_file": "services/payment/repository.py",
+      "source_function": "Payment.apply",
+      "source_lines": [
+        56,
+        76
+      ],
+      "action_type": "local_commit",
+      "preconditions": [
+        "Получена подходящая команда; проверка и SQL в BEGIN IMMEDIATE"
+      ],
+      "read_set": [
+        "accounts",
+        "charges",
+        "refunds",
+        "receipts"
+      ],
+      "write_set": [
+        "accounts",
+        "refunds",
+        "receipts"
+      ],
+      "business_effects": [
+        "balance += amount за каждый ещё не возвращённый charge; возможен no-op"
+      ],
+      "atomic_group": "R-refund",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "accepted",
+        "no-op",
+        "replay",
+        "conflict",
+        "rollback"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "payment.refund.before_response"
+      ],
+      "failure_points": [
+        "payment.refund.commit.begin",
+        "payment.refund.commit.before_commit",
+        "payment.refund.commit.after_commit",
+        "payment.refund.commit.rollback",
+        "payment.refund.effect",
+        "payment.refund.commit",
+        "payment.refund.before_response"
+      ],
+      "related_sources": [
+        {
+          "file": "services/payment/repository.py",
+          "function": "Payment.refund",
+          "lines": [
+            98,
+            123
+          ]
+        },
+        {
+          "file": "common/receipts.py",
+          "function": "get_receipt/check_replay/record",
+          "lines": [
+            18,
+            37
+          ]
+        },
+        {
+          "file": "common/receiver.py",
+          "function": "add_remote_routes.command",
+          "lines": [
+            36,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "action_id": "payment.refund.commit.begin",
+      "service": "payment",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        135,
+        139
+      ],
+      "action_type": "local_begin",
+      "preconditions": [
+        "BEGIN IMMEDIATE успешно"
+      ],
+      "read_set": [
+        "R-refund: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "R-refund",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "payment.refund.commit.begin"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "payment.refund.commit.before_commit",
+      "service": "payment",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        139,
+        141
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQL операции завершились"
+      ],
+      "read_set": [
+        "R-refund: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "R-refund",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "payment.refund.commit"
+      ],
+      "failure_points": [
+        "payment.refund.commit.before_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "payment.refund.commit.after_commit",
+      "service": "payment",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        141,
+        148
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQLite commit завершился"
+      ],
+      "read_set": [
+        "R-refund: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "R-refund",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "payment.refund.commit"
+      ],
+      "failure_points": [
+        "payment.refund.commit.after_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "payment.refund.commit.rollback",
+      "service": "payment",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        142,
+        146
+      ],
+      "action_type": "local_rollback",
+      "preconditions": [
+        "исключение в активной группе, процесс жив"
+      ],
+      "read_set": [
+        "R-refund: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [
+        "Отменяет незакоммиченные SQL изменения"
+      ],
+      "atomic_group": "R-refund",
+      "durability": "Изменений бизнеса нет",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "payment.refund.commit.rollback"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "payment.refund.effect",
+      "service": "payment",
+      "source_file": "services/payment/repository.py",
+      "source_function": "Payment.apply",
+      "source_lines": [
+        56,
+        76
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "Вызов доменной функции изменил бизнес-строки"
+      ],
+      "read_set": [
+        "accounts",
+        "charges",
+        "refunds",
+        "receipts"
+      ],
+      "write_set": [
+        "accounts",
+        "refunds"
+      ],
+      "business_effects": [
+        "balance += amount за каждый ещё не возвращённый charge; возможен no-op"
+      ],
+      "atomic_group": "R-refund",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "вставка receipt при включённой защите",
+        "crash"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "payment.refund.commit.before_commit"
+      ],
+      "failure_points": [
+        "payment.refund.effect"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "payment.refund.receive",
+      "service": "payment",
+      "source_file": "common/receiver.py",
+      "source_function": "add_remote_routes.command",
+      "source_lines": [
+        36,
+        46
+      ],
+      "action_type": "http_receive",
+      "preconditions": [
+        "Валидный Command, Step соответствует сервису, logical ID совпадает"
+      ],
+      "read_set": [
+        "request.body/headers"
+      ],
+      "write_set": [
+        "context"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "apply",
+        "HTTP 404/422 до логирования"
+      ],
+      "external_interactions": [
+        "POST /commands/refund"
+      ],
+      "successor_actions": [
+        "payment.refund.commit.begin"
+      ],
+      "failure_points": [
+        "payment.refund.receive"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "payment.refund.before_response",
+      "service": "payment",
+      "source_file": "common/receiver.py",
+      "source_function": "send_outcome",
+      "source_lines": [
+        17,
+        24
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "apply вернул Outcome, транзакция завершилась"
+      ],
+      "read_set": [
+        "outcome",
+        "две потенциальные fault-точки"
+      ],
+      "write_set": [
+        "response_id"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "ответ",
+        "drop",
+        "delay",
+        "crash"
+      ],
+      "external_interactions": [
+        "ASGI response"
+      ],
+      "successor_actions": [
+        "payment.refund.response"
+      ],
+      "failure_points": [
+        "payment.refund.before_response",
+        "payment.refund.commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "payment.refund.response",
+      "service": "payment",
+      "source_file": "common/receiver.py",
+      "source_function": "send_outcome",
+      "source_lines": [
+        25,
+        30
+      ],
+      "action_type": "http_send",
+      "preconditions": [
+        "Ответ не подавлен, ожидание delay завершено"
+      ],
+      "read_set": [
+        "outcome",
+        "context"
+      ],
+      "write_set": [
+        "HTTP response"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "попытка ответа",
+        "crash",
+        "клиент уже ушёл"
+      ],
+      "external_interactions": [
+        "HTTP JSON + correlation headers"
+      ],
+      "successor_actions": [
+        "order.payment.response"
+      ],
+      "failure_points": [
+        "payment.refund.response"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "inventory.stock.seed.commit",
+      "service": "inventory",
+      "source_file": "services/inventory/repository.py",
+      "source_function": "Inventory.seed",
+      "source_lines": [
+        36,
+        42
+      ],
+      "action_type": "local_commit",
+      "preconditions": [
+        "Закрытая условием experimental lab route, неотрицательный остаток"
+      ],
+      "read_set": [
+        "input",
+        "stock.sku"
+      ],
+      "write_set": [
+        "stock"
+      ],
+      "business_effects": [
+        "Создаёт stock"
+      ],
+      "atomic_group": "I-seed",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "201",
+        "конфликт 409"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "inventory.stock.seed.commit.begin",
+        "inventory.stock.seed.commit.before_commit",
+        "inventory.stock.seed.commit.after_commit",
+        "inventory.stock.seed.commit.rollback"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "inventory.stock.seed.commit.begin",
+      "service": "inventory",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        135,
+        139
+      ],
+      "action_type": "local_begin",
+      "preconditions": [
+        "BEGIN IMMEDIATE успешно"
+      ],
+      "read_set": [
+        "I-seed: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "I-seed",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "inventory.stock.seed.commit.begin"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "inventory.stock.seed.commit.before_commit",
+      "service": "inventory",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        139,
+        141
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQL операции завершились"
+      ],
+      "read_set": [
+        "I-seed: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "I-seed",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "inventory.stock.seed.commit"
+      ],
+      "failure_points": [
+        "inventory.stock.seed.commit.before_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "inventory.stock.seed.commit.after_commit",
+      "service": "inventory",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        141,
+        148
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQLite commit завершился"
+      ],
+      "read_set": [
+        "I-seed: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "I-seed",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "inventory.stock.seed.commit"
+      ],
+      "failure_points": [
+        "inventory.stock.seed.commit.after_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "inventory.stock.seed.commit.rollback",
+      "service": "inventory",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        142,
+        146
+      ],
+      "action_type": "local_rollback",
+      "preconditions": [
+        "исключение в активной группе, процесс жив"
+      ],
+      "read_set": [
+        "I-seed: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [
+        "Отменяет незакоммиченные SQL изменения"
+      ],
+      "atomic_group": "I-seed",
+      "durability": "Изменений бизнеса нет",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "inventory.stock.seed.commit.rollback"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "payment.account.seed.commit",
+      "service": "payment",
+      "source_file": "services/payment/repository.py",
+      "source_function": "Payment.seed",
+      "source_lines": [
+        45,
+        51
+      ],
+      "action_type": "local_commit",
+      "preconditions": [
+        "Закрытая условием experimental lab route, неотрицательный баланс"
+      ],
+      "read_set": [
+        "input",
+        "accounts.account_id"
+      ],
+      "write_set": [
+        "accounts"
+      ],
+      "business_effects": [
+        "Создаёт счёт"
+      ],
+      "atomic_group": "P-seed",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "201",
+        "конфликт 409"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "payment.account.seed.commit.begin",
+        "payment.account.seed.commit.before_commit",
+        "payment.account.seed.commit.after_commit",
+        "payment.account.seed.commit.rollback"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "payment.account.seed.commit.begin",
+      "service": "payment",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        135,
+        139
+      ],
+      "action_type": "local_begin",
+      "preconditions": [
+        "BEGIN IMMEDIATE успешно"
+      ],
+      "read_set": [
+        "P-seed: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "P-seed",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "payment.account.seed.commit.begin"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "payment.account.seed.commit.before_commit",
+      "service": "payment",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        139,
+        141
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQL операции завершились"
+      ],
+      "read_set": [
+        "P-seed: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "P-seed",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "payment.account.seed.commit"
+      ],
+      "failure_points": [
+        "payment.account.seed.commit.before_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "payment.account.seed.commit.after_commit",
+      "service": "payment",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        141,
+        148
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "SQLite commit завершился"
+      ],
+      "read_set": [
+        "P-seed: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "P-seed",
+      "durability": "SQLite, устойчиво после commit",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "payment.account.seed.commit"
+      ],
+      "failure_points": [
+        "payment.account.seed.commit.after_commit"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "payment.account.seed.commit.rollback",
+      "service": "payment",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.transaction",
+      "source_lines": [
+        142,
+        146
+      ],
+      "action_type": "local_rollback",
+      "preconditions": [
+        "исключение в активной группе, процесс жив"
+      ],
+      "read_set": [
+        "P-seed: транзакция"
+      ],
+      "write_set": [],
+      "business_effects": [
+        "Отменяет незакоммиченные SQL изменения"
+      ],
+      "atomic_group": "P-seed",
+      "durability": "Изменений бизнеса нет",
+      "possible_outcomes": [
+        "продолжение",
+        "crash (при настройке)"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "payment.account.seed.commit.rollback"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "outbox.intent.persist",
+      "service": "order",
+      "source_file": "services/order/outbox.py",
+      "source_function": "persist",
+      "source_lines": [
+        17,
+        26
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "Фаза remote, политика Outbox, нет строки с этим PK"
+      ],
+      "read_set": [
+        "order_id",
+        "saga_id",
+        "step"
+      ],
+      "write_set": [
+        "outbox READY"
+      ],
+      "business_effects": [
+        "Вставка локального намерения"
+      ],
+      "atomic_group": "O-create / O-intent / O-result / O-confirm-reject",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "вставлено",
+        "конфликт",
+        "crash"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.create.commit.before_commit",
+        "outbox.intent.commit.before_commit",
+        "order.reserve.result.commit.before_commit",
+        "order.charge.result.commit.before_commit",
+        "order.refund.result.commit.before_commit",
+        "order.release.result.commit.before_commit",
+        "order.confirm.reject.commit.before_commit"
+      ],
+      "failure_points": [
+        "outbox.intent.persist"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "outbox.dispatch.before_done",
+      "service": "order",
+      "source_file": "services/order/outbox.py",
+      "source_function": "mark",
+      "source_lines": [
+        39,
+        46
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "Предстоит UPDATE status=DONE"
+      ],
+      "read_set": [
+        "operation_id"
+      ],
+      "write_set": [],
+      "business_effects": [
+        "Граница непосредственно перед UPDATE"
+      ],
+      "atomic_group": "O-dispatch (V5) / O-result",
+      "durability": "Внутри локальной транзакции до commit",
+      "possible_outcomes": [
+        "UPDATE одной строки",
+        "ошибка",
+        "crash"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.dispatch.commit.before_commit",
+        "order.reserve.result.commit.before_commit",
+        "order.charge.result.commit.before_commit",
+        "order.refund.result.commit.before_commit",
+        "order.release.result.commit.before_commit"
+      ],
+      "failure_points": [
+        "outbox.dispatch.before_done"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "outbox.dispatch.send",
+      "service": "order",
+      "source_file": "services/order/saga.py",
+      "source_function": "Saga.advance",
+      "source_lines": [
+        40,
+        48
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "Политика Outbox, подготовка уже committed"
+      ],
+      "read_set": [
+        "orders.phase",
+        "context"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "переход к отправке",
+        "crash"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.inventory.send",
+        "order.payment.send"
+      ],
+      "failure_points": [
+        "outbox.dispatch.send"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.create.receive",
+      "service": "order",
+      "source_file": "services/order/api.py",
+      "source_function": "create_app.create",
+      "source_lines": [
+        47,
+        56
+      ],
+      "action_type": "http_receive",
+      "preconditions": [
+        "валидный OrderRequest, разрешён reject_confirmation"
+      ],
+      "read_set": [
+        "request.body/headers"
+      ],
+      "write_set": [
+        "context"
+      ],
+      "business_effects": [
+        "генерация новых order_id и saga_id"
+      ],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "Create",
+        "422 до действия",
+        "crash"
+      ],
+      "external_interactions": [
+        "POST /orders"
+      ],
+      "successor_actions": [
+        "order.create.commit.begin"
+      ],
+      "failure_points": [
+        "order.create.receive"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.create.response",
+      "service": "order",
+      "source_file": "services/order/api.py",
+      "source_function": "create_app.create",
+      "source_lines": [
+        56,
+        65
+      ],
+      "action_type": "http_send",
+      "preconditions": [
+        "репозиторий вернул управление, Get прочитал созданный заказ"
+      ],
+      "read_set": [
+        "orders",
+        "X-Request-ID"
+      ],
+      "write_set": [
+        "response_id"
+      ],
+      "business_effects": [
+        "в V1 ранее запланирован direct"
+      ],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "202",
+        "crash до фактической отправки"
+      ],
+      "external_interactions": [
+        "HTTP ответ"
+      ],
+      "successor_actions": [
+        "order.dispatch.commit",
+        "outbox.pending.read",
+        "order.recovery.read"
+      ],
+      "failure_points": [
+        "order.create.response"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "outbox.pending.read",
+      "service": "order",
+      "source_file": "services/order/outbox.py",
+      "source_function": "pending",
+      "source_lines": [
+        29,
+        36
+      ],
+      "action_type": "local_read",
+      "preconditions": [
+        "Outbox worker"
+      ],
+      "read_set": [
+        "orders",
+        "outbox"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Изменений бизнеса нет",
+      "possible_outcomes": [
+        "строки",
+        "пусто",
+        "ошибка"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.recovery.resume"
+      ],
+      "failure_points": [
+        "outbox.pending.read"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.recovery.read",
+      "service": "order",
+      "source_file": "services/order/repository.py",
+      "source_function": "Orders.unfinished",
+      "source_lines": [
+        58,
+        62
+      ],
+      "action_type": "local_read",
+      "preconditions": [
+        "V9 worker"
+      ],
+      "read_set": [
+        "orders.phase"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Изменений бизнеса нет",
+      "possible_outcomes": [
+        "строки",
+        "пусто",
+        "ошибка"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.recovery.resume"
+      ],
+      "failure_points": [
+        "order.recovery.read"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.order.read",
+      "service": "order",
+      "source_file": "services/order/repository.py",
+      "source_function": "Orders.get",
+      "source_lines": [
+        53,
+        56
+      ],
+      "action_type": "local_read",
+      "preconditions": [
+        "GET заказа / после create / direct"
+      ],
+      "read_set": [
+        "orders"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Изменений бизнеса нет",
+      "possible_outcomes": [
+        "строки",
+        "пусто",
+        "ошибка"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.create.response",
+        "order.dispatch.commit"
+      ],
+      "failure_points": [
+        "order.order.read"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.state.read",
+      "service": "order",
+      "source_file": "services/order/repository.py",
+      "source_function": "Orders.snapshot",
+      "source_lines": [
+        97,
+        106
+      ],
+      "action_type": "local_read",
+      "preconditions": [
+        "GET /state"
+      ],
+      "read_set": [
+        "orders",
+        "outbox (по политике)"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "локальный snapshot",
+      "durability": "Изменений бизнеса нет",
+      "possible_outcomes": [
+        "строки",
+        "пусто",
+        "ошибка"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "order.state.read"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "inventory.state.read",
+      "service": "inventory",
+      "source_file": "services/inventory/repository.py",
+      "source_function": "Inventory.snapshot",
+      "source_lines": [
+        110,
+        117
+      ],
+      "action_type": "local_read",
+      "preconditions": [
+        "GET /state"
+      ],
+      "read_set": [
+        "stock",
+        "reservations"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "локальный snapshot",
+      "durability": "Изменений бизнеса нет",
+      "possible_outcomes": [
+        "строки",
+        "пусто",
+        "ошибка"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "inventory.state.read"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "inventory.reservations.read",
+      "service": "inventory",
+      "source_file": "services/inventory/repository.py",
+      "source_function": "Inventory.reservations",
+      "source_lines": [
+        104,
+        108
+      ],
+      "action_type": "local_read",
+      "preconditions": [
+        "GET /reservations/{order_id}"
+      ],
+      "read_set": [
+        "reservations"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Изменений бизнеса нет",
+      "possible_outcomes": [
+        "строки",
+        "пусто",
+        "ошибка"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "inventory.reservations.read"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "payment.state.read",
+      "service": "payment",
+      "source_file": "services/payment/repository.py",
+      "source_function": "Payment.snapshot",
+      "source_lines": [
+        125,
+        143
+      ],
+      "action_type": "local_read",
+      "preconditions": [
+        "GET /state либо /payments/{order_id}"
+      ],
+      "read_set": [
+        "charges",
+        "refunds",
+        "accounts (для /state)"
+      ],
+      "write_set": [],
+      "business_effects": [],
+      "atomic_group": "локальный snapshot",
+      "durability": "Изменений бизнеса нет",
+      "possible_outcomes": [
+        "строки",
+        "пусто",
+        "ошибка"
+      ],
+      "external_interactions": [],
+      "successor_actions": [],
+      "failure_points": [
+        "payment.state.read"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.recovery.resume",
+      "service": "order",
+      "source_file": "services/order/recovery.py",
+      "source_function": "recover",
+      "source_lines": [
+        16,
+        28
+      ],
+      "action_type": "orchestration",
+      "preconditions": [
+        "Строка выбрана фоновым сканированием"
+      ],
+      "read_set": [
+        "orders.phase"
+      ],
+      "write_set": [
+        "context"
+      ],
+      "business_effects": [
+        "Кандидат к восстановлению"
+      ],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "advance",
+        "crash"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.dispatch.commit",
+        "order.reconcile.send",
+        "order.confirm.commit",
+        "order.confirm.reject.commit",
+        "order.cancel.commit"
+      ],
+      "failure_points": [
+        "order.recovery.resume"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.compensation.start",
+      "service": "order",
+      "source_file": "services/order/saga.py",
+      "source_function": "Saga.advance",
+      "source_lines": [
+        27,
+        38
+      ],
+      "action_type": "orchestration",
+      "preconditions": [
+        "Фаза refund или release"
+      ],
+      "read_set": [
+        "orders.phase"
+      ],
+      "write_set": [
+        "context"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "продолжение",
+        "crash"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.reconcile.send",
+        "order.dispatch.commit"
+      ],
+      "failure_points": [
+        "order.compensation.start"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.retry",
+      "service": "order",
+      "source_file": "services/order/saga.py",
+      "source_function": "Saga.advance",
+      "source_lines": [
+        40,
+        48
+      ],
+      "action_type": "orchestration",
+      "preconditions": [
+        "dispatches>0, стадия дошла до POST"
+      ],
+      "read_set": [
+        "orders.dispatches"
+      ],
+      "write_set": [
+        "attempt_id/request_id"
+      ],
+      "business_effects": [
+        "Новая попытка того же operation_id"
+      ],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "dispatch",
+        "crash"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.dispatch.commit.begin"
+      ],
+      "failure_points": [
+        "order.retry"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.timeout.assume_failure",
+      "service": "order",
+      "source_file": "services/order/saga.py",
+      "source_function": "Saga.advance",
+      "source_lines": [
+        48,
+        60
+      ],
+      "action_type": "orchestration",
+      "preconditions": [
+        "V6, timeout reserve или charge"
+      ],
+      "read_set": [
+        "Exchange.failure",
+        "phase"
+      ],
+      "write_set": [
+        "synthetic Outcome"
+      ],
+      "business_effects": [
+        "Ложная интерпретация неопределённости"
+      ],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "settle rejected",
+        "crash"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.reserve.result.commit",
+        "order.charge.result.commit"
+      ],
+      "failure_points": [
+        "order.timeout.assume_failure"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "inventory.process.start",
+      "service": "inventory",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.start",
+      "source_lines": [
+        106,
+        110
+      ],
+      "action_type": "lifecycle",
+      "preconditions": [
+        "Инициализация local repository"
+      ],
+      "read_set": [
+        "bench_config",
+        "$process_start"
+      ],
+      "write_set": [
+        "fault-control.counters при experimental",
+        "process_id ранее в __init__"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Счётчик устойчив, процесс volatile",
+      "possible_outcomes": [
+        "начало",
+        "рестарт",
+        "crash"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "inventory.operation.receive"
+      ],
+      "failure_points": [
+        "inventory.process.start"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "payment.process.start",
+      "service": "payment",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.start",
+      "source_lines": [
+        106,
+        110
+      ],
+      "action_type": "lifecycle",
+      "preconditions": [
+        "Инициализация local repository"
+      ],
+      "read_set": [
+        "bench_config",
+        "$process_start"
+      ],
+      "write_set": [
+        "fault-control.counters при experimental",
+        "process_id ранее в __init__"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Счётчик устойчив, процесс volatile",
+      "possible_outcomes": [
+        "начало",
+        "рестарт",
+        "crash"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "payment.operation.receive"
+      ],
+      "failure_points": [
+        "payment.process.start"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.process.start",
+      "service": "order",
+      "source_file": "common/runtime.py",
+      "source_function": "Trial.start",
+      "source_lines": [
+        106,
+        110
+      ],
+      "action_type": "lifecycle",
+      "preconditions": [
+        "Инициализация local repository"
+      ],
+      "read_set": [
+        "bench_config",
+        "$process_start"
+      ],
+      "write_set": [
+        "fault-control.counters при experimental",
+        "process_id ранее в __init__"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Счётчик устойчив, процесс volatile",
+      "possible_outcomes": [
+        "начало",
+        "рестарт",
+        "crash"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "outbox.pending.read",
+        "order.recovery.read",
+        "order.create.receive"
+      ],
+      "failure_points": [
+        "order.process.start"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "inventory.operation.receive",
+      "service": "inventory",
+      "source_file": "common/receiver.py",
+      "source_function": "add_remote_routes.operation",
+      "source_lines": [
+        50,
+        62
+      ],
+      "action_type": "http_receive",
+      "preconditions": [
+        "GET lookup, route parsed"
+      ],
+      "read_set": [
+        "identifier",
+        "headers"
+      ],
+      "write_set": [
+        "context"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "чтение",
+        "crash"
+      ],
+      "external_interactions": [
+        "GET /operations/{identifier}"
+      ],
+      "successor_actions": [
+        "inventory.operation.read"
+      ],
+      "failure_points": [
+        "inventory.operation.receive"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "inventory.operation.read",
+      "service": "inventory",
+      "source_file": "common/receipts.py",
+      "source_function": "read_receipt",
+      "source_lines": [
+        40,
+        44
+      ],
+      "action_type": "local_read",
+      "preconditions": [
+        "lookup received"
+      ],
+      "read_set": [
+        "receipts"
+      ],
+      "write_set": [
+        "outcome"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Изменений бизнеса нет",
+      "possible_outcomes": [
+        "Outcome",
+        "None",
+        "crash"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "inventory.operation.before_response"
+      ],
+      "failure_points": [
+        "inventory.operation.read"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "inventory.operation.before_response",
+      "service": "inventory",
+      "source_file": "common/receiver.py",
+      "source_function": "send_outcome",
+      "source_lines": [
+        17,
+        24
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "lookup вернул управление"
+      ],
+      "read_set": [
+        "outcome"
+      ],
+      "write_set": [
+        "response_id"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "ответ",
+        "crash"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "inventory.operation.response"
+      ],
+      "failure_points": [
+        "inventory.operation.before_response"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "inventory.operation.response",
+      "service": "inventory",
+      "source_file": "common/receiver.py",
+      "source_function": "send_outcome",
+      "source_lines": [
+        25,
+        30
+      ],
+      "action_type": "http_send",
+      "preconditions": [
+        "lookup завершился"
+      ],
+      "read_set": [
+        "outcome",
+        "context"
+      ],
+      "write_set": [
+        "HTTP response"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "JSON Outcome",
+        "JSON null",
+        "crash"
+      ],
+      "external_interactions": [
+        "GET response"
+      ],
+      "successor_actions": [
+        "order.reconcile.response"
+      ],
+      "failure_points": [
+        "inventory.operation.response"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "payment.operation.receive",
+      "service": "payment",
+      "source_file": "common/receiver.py",
+      "source_function": "add_remote_routes.operation",
+      "source_lines": [
+        50,
+        62
+      ],
+      "action_type": "http_receive",
+      "preconditions": [
+        "GET lookup, route parsed"
+      ],
+      "read_set": [
+        "identifier",
+        "headers"
+      ],
+      "write_set": [
+        "context"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "чтение",
+        "crash"
+      ],
+      "external_interactions": [
+        "GET /operations/{identifier}"
+      ],
+      "successor_actions": [
+        "payment.operation.read"
+      ],
+      "failure_points": [
+        "payment.operation.receive"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "payment.operation.read",
+      "service": "payment",
+      "source_file": "common/receipts.py",
+      "source_function": "read_receipt",
+      "source_lines": [
+        40,
+        44
+      ],
+      "action_type": "local_read",
+      "preconditions": [
+        "lookup received"
+      ],
+      "read_set": [
+        "receipts"
+      ],
+      "write_set": [
+        "outcome"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Изменений бизнеса нет",
+      "possible_outcomes": [
+        "Outcome",
+        "None",
+        "crash"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "payment.operation.before_response"
+      ],
+      "failure_points": [
+        "payment.operation.read"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "payment.operation.before_response",
+      "service": "payment",
+      "source_file": "common/receiver.py",
+      "source_function": "send_outcome",
+      "source_lines": [
+        17,
+        24
+      ],
+      "action_type": "checkpoint",
+      "preconditions": [
+        "lookup вернул управление"
+      ],
+      "read_set": [
+        "outcome"
+      ],
+      "write_set": [
+        "response_id"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "ответ",
+        "crash"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "payment.operation.response"
+      ],
+      "failure_points": [
+        "payment.operation.before_response"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "payment.operation.response",
+      "service": "payment",
+      "source_file": "common/receiver.py",
+      "source_function": "send_outcome",
+      "source_lines": [
+        25,
+        30
+      ],
+      "action_type": "http_send",
+      "preconditions": [
+        "lookup завершился"
+      ],
+      "read_set": [
+        "outcome",
+        "context"
+      ],
+      "write_set": [
+        "HTTP response"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "JSON Outcome",
+        "JSON null",
+        "crash"
+      ],
+      "external_interactions": [
+        "GET response"
+      ],
+      "successor_actions": [
+        "order.reconcile.response"
+      ],
+      "failure_points": [
+        "payment.operation.response"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.inventory.send",
+      "service": "order",
+      "source_file": "common/transport.py",
+      "source_function": "Transport.send_command/exchange",
+      "source_lines": [
+        38,
+        73
+      ],
+      "action_type": "http_send",
+      "preconditions": [
+        "Подготовлен dispatch"
+      ],
+      "read_set": [
+        "orders payload",
+        "context"
+      ],
+      "write_set": [
+        "request в сети при фактической отправке"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "отправка",
+        "drop перед HTTP (команда)",
+        "duplicate (команда)",
+        "crash"
+      ],
+      "external_interactions": [
+        "HTTP POST"
+      ],
+      "successor_actions": [
+        "inventory.reserve.receive",
+        "inventory.release.receive",
+        "order.inventory.timeout",
+        "order.inventory.unavailable"
+      ],
+      "failure_points": [
+        "order.inventory.send"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.inventory.duplicate",
+      "service": "order",
+      "source_file": "common/transport.py",
+      "source_function": "Transport.command",
+      "source_lines": [
+        26,
+        36
+      ],
+      "action_type": "orchestration",
+      "preconditions": [
+        "В предыдущем send выбран duplicate"
+      ],
+      "read_set": [
+        "результат первой попытки",
+        "context"
+      ],
+      "write_set": [
+        "новые attempt_id/request_id"
+      ],
+      "business_effects": [
+        "Вторая последовательная доставка, первый известный Outcome приоритетен"
+      ],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "ещё один send"
+      ],
+      "external_interactions": [
+        "HTTP следующей попытки"
+      ],
+      "successor_actions": [
+        "order.inventory.send"
+      ],
+      "failure_points": [],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.inventory.response",
+      "service": "order",
+      "source_file": "common/transport.py",
+      "source_function": "Transport.exchange",
+      "source_lines": [
+        74,
+        87
+      ],
+      "action_type": "http_receive",
+      "preconditions": [
+        "HTTPX вернул объект response"
+      ],
+      "read_set": [
+        "HTTP status, headers и body"
+      ],
+      "write_set": [
+        "response_id и затем volatile Outcome"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "валидный Outcome",
+        "GET null",
+        "invalid_response",
+        "crash до валидации"
+      ],
+      "external_interactions": [
+        "HTTP response"
+      ],
+      "successor_actions": [
+        "order.reserve.result.commit",
+        "order.charge.result.commit",
+        "order.refund.result.commit",
+        "order.release.result.commit",
+        "order.inventory.invalid_response",
+        "order.inventory.duplicate"
+      ],
+      "failure_points": [
+        "order.inventory.response"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.inventory.timeout",
+      "service": "order",
+      "source_file": "common/transport.py",
+      "source_function": "Transport.send_command/exchange/failed",
+      "source_lines": [
+        45,
+        92
+      ],
+      "action_type": "transport_unknown",
+      "preconditions": [
+        "HTTPX TimeoutException или injected_request_loss"
+      ],
+      "read_set": [
+        "error",
+        "context"
+      ],
+      "write_set": [
+        "Exchange.failure"
+      ],
+      "business_effects": [
+        "Outcome неизвестен"
+      ],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "ожидание следующего цикла",
+        "crash",
+        "V6 synthetic failure"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.retry",
+        "order.recovery.resume",
+        "order.timeout.assume_failure"
+      ],
+      "failure_points": [
+        "order.inventory.timeout"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.inventory.unavailable",
+      "service": "order",
+      "source_file": "common/transport.py",
+      "source_function": "Transport.send_command/exchange/failed",
+      "source_lines": [
+        45,
+        92
+      ],
+      "action_type": "transport_unknown",
+      "preconditions": [
+        "HTTPX RequestError вне timeout"
+      ],
+      "read_set": [
+        "error",
+        "context"
+      ],
+      "write_set": [
+        "Exchange.failure"
+      ],
+      "business_effects": [
+        "Outcome неизвестен"
+      ],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "ожидание следующего цикла",
+        "crash"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.retry",
+        "order.recovery.resume"
+      ],
+      "failure_points": [
+        "order.inventory.unavailable"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.inventory.invalid_response",
+      "service": "order",
+      "source_file": "common/transport.py",
+      "source_function": "Transport.send_command/exchange/failed",
+      "source_lines": [
+        45,
+        92
+      ],
+      "action_type": "transport_unknown",
+      "preconditions": [
+        "HTTP status error, body либо correlation invalid"
+      ],
+      "read_set": [
+        "error",
+        "context"
+      ],
+      "write_set": [
+        "Exchange.failure"
+      ],
+      "business_effects": [
+        "Outcome неизвестен"
+      ],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "ожидание следующего цикла",
+        "crash"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.retry",
+        "order.recovery.resume"
+      ],
+      "failure_points": [
+        "order.inventory.invalid_response"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.payment.send",
+      "service": "order",
+      "source_file": "common/transport.py",
+      "source_function": "Transport.send_command/exchange",
+      "source_lines": [
+        38,
+        73
+      ],
+      "action_type": "http_send",
+      "preconditions": [
+        "Подготовлен dispatch"
+      ],
+      "read_set": [
+        "orders payload",
+        "context"
+      ],
+      "write_set": [
+        "request в сети при фактической отправке"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "отправка",
+        "drop перед HTTP (команда)",
+        "duplicate (команда)",
+        "crash"
+      ],
+      "external_interactions": [
+        "HTTP POST"
+      ],
+      "successor_actions": [
+        "payment.charge.receive",
+        "payment.refund.receive",
+        "order.payment.timeout",
+        "order.payment.unavailable"
+      ],
+      "failure_points": [
+        "order.payment.send"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.payment.duplicate",
+      "service": "order",
+      "source_file": "common/transport.py",
+      "source_function": "Transport.command",
+      "source_lines": [
+        26,
+        36
+      ],
+      "action_type": "orchestration",
+      "preconditions": [
+        "В предыдущем send выбран duplicate"
+      ],
+      "read_set": [
+        "результат первой попытки",
+        "context"
+      ],
+      "write_set": [
+        "новые attempt_id/request_id"
+      ],
+      "business_effects": [
+        "Вторая последовательная доставка, первый известный Outcome приоритетен"
+      ],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "ещё один send"
+      ],
+      "external_interactions": [
+        "HTTP следующей попытки"
+      ],
+      "successor_actions": [
+        "order.payment.send"
+      ],
+      "failure_points": [],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.payment.response",
+      "service": "order",
+      "source_file": "common/transport.py",
+      "source_function": "Transport.exchange",
+      "source_lines": [
+        74,
+        87
+      ],
+      "action_type": "http_receive",
+      "preconditions": [
+        "HTTPX вернул объект response"
+      ],
+      "read_set": [
+        "HTTP status, headers и body"
+      ],
+      "write_set": [
+        "response_id и затем volatile Outcome"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "валидный Outcome",
+        "GET null",
+        "invalid_response",
+        "crash до валидации"
+      ],
+      "external_interactions": [
+        "HTTP response"
+      ],
+      "successor_actions": [
+        "order.reserve.result.commit",
+        "order.charge.result.commit",
+        "order.refund.result.commit",
+        "order.release.result.commit",
+        "order.payment.invalid_response",
+        "order.payment.duplicate"
+      ],
+      "failure_points": [
+        "order.payment.response"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.payment.timeout",
+      "service": "order",
+      "source_file": "common/transport.py",
+      "source_function": "Transport.send_command/exchange/failed",
+      "source_lines": [
+        45,
+        92
+      ],
+      "action_type": "transport_unknown",
+      "preconditions": [
+        "HTTPX TimeoutException или injected_request_loss"
+      ],
+      "read_set": [
+        "error",
+        "context"
+      ],
+      "write_set": [
+        "Exchange.failure"
+      ],
+      "business_effects": [
+        "Outcome неизвестен"
+      ],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "ожидание следующего цикла",
+        "crash",
+        "V6 synthetic failure"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.retry",
+        "order.recovery.resume",
+        "order.timeout.assume_failure"
+      ],
+      "failure_points": [
+        "order.payment.timeout"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.payment.unavailable",
+      "service": "order",
+      "source_file": "common/transport.py",
+      "source_function": "Transport.send_command/exchange/failed",
+      "source_lines": [
+        45,
+        92
+      ],
+      "action_type": "transport_unknown",
+      "preconditions": [
+        "HTTPX RequestError вне timeout"
+      ],
+      "read_set": [
+        "error",
+        "context"
+      ],
+      "write_set": [
+        "Exchange.failure"
+      ],
+      "business_effects": [
+        "Outcome неизвестен"
+      ],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "ожидание следующего цикла",
+        "crash"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.retry",
+        "order.recovery.resume"
+      ],
+      "failure_points": [
+        "order.payment.unavailable"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.payment.invalid_response",
+      "service": "order",
+      "source_file": "common/transport.py",
+      "source_function": "Transport.send_command/exchange/failed",
+      "source_lines": [
+        45,
+        92
+      ],
+      "action_type": "transport_unknown",
+      "preconditions": [
+        "HTTP status error, body либо correlation invalid"
+      ],
+      "read_set": [
+        "error",
+        "context"
+      ],
+      "write_set": [
+        "Exchange.failure"
+      ],
+      "business_effects": [
+        "Outcome неизвестен"
+      ],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "ожидание следующего цикла",
+        "crash"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.retry",
+        "order.recovery.resume"
+      ],
+      "failure_points": [
+        "order.payment.invalid_response"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.reconcile.send",
+      "service": "order",
+      "source_file": "common/transport.py",
+      "source_function": "Transport.lookup/exchange",
+      "source_lines": [
+        52,
+        73
+      ],
+      "action_type": "http_send",
+      "preconditions": [
+        "V9 lookup"
+      ],
+      "read_set": [
+        "context"
+      ],
+      "write_set": [
+        "request в сети при фактической отправке"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "отправка",
+        "drop перед HTTP (команда)",
+        "duplicate (команда)",
+        "crash"
+      ],
+      "external_interactions": [
+        "HTTP GET"
+      ],
+      "successor_actions": [
+        "inventory.operation.receive",
+        "payment.operation.receive",
+        "order.reconcile.timeout",
+        "order.reconcile.unavailable"
+      ],
+      "failure_points": [
+        "order.reconcile.send"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.reconcile.response",
+      "service": "order",
+      "source_file": "common/transport.py",
+      "source_function": "Transport.exchange",
+      "source_lines": [
+        74,
+        87
+      ],
+      "action_type": "http_receive",
+      "preconditions": [
+        "HTTPX вернул объект response"
+      ],
+      "read_set": [
+        "HTTP status, headers и body"
+      ],
+      "write_set": [
+        "response_id и затем volatile Outcome"
+      ],
+      "business_effects": [],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "валидный Outcome",
+        "GET null",
+        "invalid_response",
+        "crash до валидации"
+      ],
+      "external_interactions": [
+        "HTTP response"
+      ],
+      "successor_actions": [
+        "order.reserve.result.commit",
+        "order.charge.result.commit",
+        "order.refund.result.commit",
+        "order.release.result.commit",
+        "order.reconcile.invalid_response",
+        "order.dispatch.commit"
+      ],
+      "failure_points": [
+        "order.reconcile.response"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.reconcile.timeout",
+      "service": "order",
+      "source_file": "common/transport.py",
+      "source_function": "Transport.send_command/exchange/failed",
+      "source_lines": [
+        45,
+        92
+      ],
+      "action_type": "transport_unknown",
+      "preconditions": [
+        "HTTPX TimeoutException"
+      ],
+      "read_set": [
+        "error",
+        "context"
+      ],
+      "write_set": [
+        "Exchange.failure"
+      ],
+      "business_effects": [
+        "Outcome неизвестен"
+      ],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "ожидание следующего цикла",
+        "crash"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.retry",
+        "order.recovery.resume"
+      ],
+      "failure_points": [
+        "order.reconcile.timeout"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.reconcile.unavailable",
+      "service": "order",
+      "source_file": "common/transport.py",
+      "source_function": "Transport.send_command/exchange/failed",
+      "source_lines": [
+        45,
+        92
+      ],
+      "action_type": "transport_unknown",
+      "preconditions": [
+        "HTTPX RequestError вне timeout"
+      ],
+      "read_set": [
+        "error",
+        "context"
+      ],
+      "write_set": [
+        "Exchange.failure"
+      ],
+      "business_effects": [
+        "Outcome неизвестен"
+      ],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "ожидание следующего цикла",
+        "crash"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.retry",
+        "order.recovery.resume"
+      ],
+      "failure_points": [
+        "order.reconcile.unavailable"
+      ],
+      "related_sources": []
+    },
+    {
+      "action_id": "order.reconcile.invalid_response",
+      "service": "order",
+      "source_file": "common/transport.py",
+      "source_function": "Transport.send_command/exchange/failed",
+      "source_lines": [
+        45,
+        92
+      ],
+      "action_type": "transport_unknown",
+      "preconditions": [
+        "HTTP status error, body либо correlation invalid"
+      ],
+      "read_set": [
+        "error",
+        "context"
+      ],
+      "write_set": [
+        "Exchange.failure"
+      ],
+      "business_effects": [
+        "Outcome неизвестен"
+      ],
+      "atomic_group": null,
+      "durability": "Volatile",
+      "possible_outcomes": [
+        "ожидание следующего цикла",
+        "crash"
+      ],
+      "external_interactions": [],
+      "successor_actions": [
+        "order.retry",
+        "order.recovery.resume"
+      ],
+      "failure_points": [
+        "order.reconcile.invalid_response"
+      ],
+      "related_sources": []
+    }
+  ]
+}

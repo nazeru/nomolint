@@ -1,0 +1,81 @@
+{
+  "scenario": {
+    "scenario": "p07-v8-atomic-rollback",
+    "variant": "V8",
+    "faults": [
+      {
+        "action": "outbox.intent.persist",
+        "type": "crash",
+        "occurrence": 1
+      }
+    ]
+  },
+  "restarts": [
+    {
+      "service": "order",
+      "exit_code": 87,
+      "previous_pid": 11892,
+      "new_pid": 11424
+    }
+  ],
+  "initial_http": {
+    "inventory": {
+      "stock": [
+        {
+          "sku": "book",
+          "available": 10
+        }
+      ],
+      "reservations": []
+    },
+    "payment": {
+      "accounts": [
+        {
+          "account_id": "alice",
+          "balance": 10000
+        }
+      ],
+      "charges": [],
+      "refunds": []
+    },
+    "order": {
+      "orders": [],
+      "outbox": []
+    }
+  },
+  "order_request": {
+    "sku": "book",
+    "quantity": 2,
+    "account_id": "alice",
+    "amount": 1000
+  },
+  "creation": {
+    "error": "ReadError"
+  },
+  "final_http": {
+    "inventory": {
+      "stock": [
+        {
+          "sku": "book",
+          "available": 10
+        }
+      ],
+      "reservations": []
+    },
+    "payment": {
+      "accounts": [
+        {
+          "account_id": "alice",
+          "balance": 10000
+        }
+      ],
+      "charges": [],
+      "refunds": []
+    },
+    "order": {
+      "orders": [],
+      "outbox": []
+    }
+  },
+  "violations": []
+}

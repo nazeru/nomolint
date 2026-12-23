@@ -1,0 +1,11 @@
+{
+  "scenario": "12-reconciliation",
+  "variant": "V9",
+  "faults": [
+    {
+      "action": "payment.charge.commit.after_commit",
+      "occurrence": 1,
+      "type": "crash"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "order/order": {
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"order.create.between_order_and_outbox\", \"delay_seconds\": null, \"occurrence\": 1, \"type\": \"crash\"}], \"scenario\": \"08-non-atomic-outbox\", \"variant\": \"V4\"}"
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "38ff9960-454f-4dc5-a3d3-a8f251824ab0",
+        "saga_id": "d5b6e6bb-1b7f-4bdf-991d-c9bcac778585",
+        "sku": "book",
+        "quantity": 2,
+        "account_id": "alice",
+        "amount": 1000,
+        "reject_confirmation": 0,
+        "status": "PENDING",
+        "phase": "reserve",
+        "dispatches": 0,
+        "reason": null
+      }
+    ],
+    "outbox": []
+  },
+  "order/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 2
+      },
+      {
+        "action": "order.create.between_order_and_outbox",
+        "count": 1
+      }
+    ]
+  },
+  "inventory/inventory": {
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"order.create.between_order_and_outbox\", \"delay_seconds\": null, \"occurrence\": 1, \"type\": \"crash\"}], \"scenario\": \"08-non-atomic-outbox\", \"variant\": \"V4\"}"
+      }
+    ],
+    "receipts": [],
+    "reservations": [],
+    "stock": [
+      {
+        "sku": "book",
+        "available": 10
+      }
+    ]
+  },
+  "inventory/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 1
+      }
+    ]
+  },
+  "payment/payment": {
+    "accounts": [
+      {
+        "account_id": "alice",
+        "balance": 10000
+      }
+    ],
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"order.create.between_order_and_outbox\", \"delay_seconds\": null, \"occurrence\": 1, \"type\": \"crash\"}], \"scenario\": \"08-non-atomic-outbox\", \"variant\": \"V4\"}"
+      }
+    ],
+    "charges": [],
+    "receipts": [],
+    "refunds": []
+  },
+  "payment/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 1
+      }
+    ]
+  }
+}

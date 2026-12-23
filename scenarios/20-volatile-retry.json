@@ -1,0 +1,11 @@
+{
+  "scenario": "20-volatile-retry",
+  "variant": "V1",
+  "faults": [
+    {
+      "action": "order.inventory.send",
+      "occurrence": 1,
+      "type": "drop_request"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "scenario": "07-no-recovery",
+  "variant": "V1",
+  "faults": [
+    {
+      "action": "order.create.commit.after_commit",
+      "occurrence": 1,
+      "type": "crash"
+    }
+  ]
+}

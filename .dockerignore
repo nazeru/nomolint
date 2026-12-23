@@ -1,0 +1,7 @@
+.venv
+.uv-cache
+.uv-python
+.bench
+.git
+**/__pycache__
+.pytest_cache

@@ -1,0 +1,11 @@
+{
+  "scenario": "14-duplicate-delivery",
+  "variant": "V8",
+  "faults": [
+    {
+      "action": "order.payment.send",
+      "occurrence": 1,
+      "type": "duplicate"
+    }
+  ]
+}

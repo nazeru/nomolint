@@ -1,0 +1,109 @@
+{
+  "scenario": {
+    "scenario": "05-no-retry",
+    "variant": "V2",
+    "faults": [
+      {
+        "action": "order.inventory.send",
+        "occurrence": 1,
+        "type": "drop_request"
+      }
+    ]
+  },
+  "restarts": [],
+  "initial_http": {
+    "inventory": {
+      "stock": [
+        {
+          "sku": "book",
+          "available": 10
+        }
+      ],
+      "reservations": []
+    },
+    "payment": {
+      "accounts": [
+        {
+          "account_id": "alice",
+          "balance": 10000
+        }
+      ],
+      "charges": [],
+      "refunds": []
+    },
+    "order": {
+      "orders": [],
+      "outbox": []
+    }
+  },
+  "order_request": {
+    "sku": "book",
+    "quantity": 2,
+    "account_id": "alice",
+    "amount": 1000,
+    "reject_confirmation": false
+  },
+  "creation": {
+    "status_code": 202,
+    "body": {
+      "order_id": "d2afb626-4100-4f66-b82a-7677491264a2",
+      "saga_id": "f416b1ea-08ca-4218-803b-6513cb65c09e",
+      "sku": "book",
+      "quantity": 2,
+      "account_id": "alice",
+      "amount": 1000,
+      "reject_confirmation": 0,
+      "status": "PENDING",
+      "phase": "reserve",
+      "dispatches": 0,
+      "reason": null
+    }
+  },
+  "final_http": {
+    "inventory": {
+      "stock": [
+        {
+          "sku": "book",
+          "available": 10
+        }
+      ],
+      "reservations": []
+    },
+    "payment": {
+      "accounts": [
+        {
+          "account_id": "alice",
+          "balance": 10000
+        }
+      ],
+      "charges": [],
+      "refunds": []
+    },
+    "order": {
+      "orders": [
+        {
+          "order_id": "d2afb626-4100-4f66-b82a-7677491264a2",
+          "saga_id": "f416b1ea-08ca-4218-803b-6513cb65c09e",
+          "sku": "book",
+          "quantity": 2,
+          "account_id": "alice",
+          "amount": 1000,
+          "reject_confirmation": 0,
+          "status": "PENDING",
+          "phase": "reserve",
+          "dispatches": 1,
+          "reason": null
+        }
+      ],
+      "outbox": [
+        {
+          "operation_id": "f416b1ea-08ca-4218-803b-6513cb65c09e:reserve",
+          "order_id": "d2afb626-4100-4f66-b82a-7677491264a2",
+          "step": "reserve",
+          "status": "CLAIMED"
+        }
+      ]
+    }
+  },
+  "violations": []
+}

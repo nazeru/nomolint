@@ -1,0 +1,94 @@
+{
+  "order/order": {
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"order.inventory.send\", \"delay_seconds\": null, \"occurrence\": 1, \"type\": \"drop_request\"}], \"scenario\": \"09-premature-outbox\", \"variant\": \"V5\"}"
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "f8c8454e-76db-44e2-b67e-4d70c4078aa2",
+        "saga_id": "8587955a-9f7a-47aa-86f1-466a25e69686",
+        "sku": "book",
+        "quantity": 2,
+        "account_id": "alice",
+        "amount": 1000,
+        "reject_confirmation": 0,
+        "status": "PENDING",
+        "phase": "reserve",
+        "dispatches": 1,
+        "reason": null
+      }
+    ],
+    "outbox": [
+      {
+        "operation_id": "8587955a-9f7a-47aa-86f1-466a25e69686:reserve",
+        "order_id": "f8c8454e-76db-44e2-b67e-4d70c4078aa2",
+        "step": "reserve",
+        "status": "DONE"
+      }
+    ]
+  },
+  "order/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 1
+      },
+      {
+        "action": "order.inventory.send",
+        "count": 1
+      }
+    ]
+  },
+  "inventory/inventory": {
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"order.inventory.send\", \"delay_seconds\": null, \"occurrence\": 1, \"type\": \"drop_request\"}], \"scenario\": \"09-premature-outbox\", \"variant\": \"V5\"}"
+      }
+    ],
+    "receipts": [],
+    "reservations": [],
+    "stock": [
+      {
+        "sku": "book",
+        "available": 10
+      }
+    ]
+  },
+  "inventory/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 1
+      }
+    ]
+  },
+  "payment/payment": {
+    "accounts": [
+      {
+        "account_id": "alice",
+        "balance": 10000
+      }
+    ],
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"order.inventory.send\", \"delay_seconds\": null, \"occurrence\": 1, \"type\": \"drop_request\"}], \"scenario\": \"09-premature-outbox\", \"variant\": \"V5\"}"
+      }
+    ],
+    "charges": [],
+    "receipts": [],
+    "refunds": []
+  },
+  "payment/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 1
+      }
+    ]
+  }
+}

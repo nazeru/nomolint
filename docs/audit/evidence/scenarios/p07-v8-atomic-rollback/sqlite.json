@@ -1,0 +1,73 @@
+{
+  "order/order": {
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"outbox.intent.persist\", \"delay_seconds\": null, \"occurrence\": 1, \"type\": \"crash\"}], \"scenario\": \"p07-v8-atomic-rollback\", \"variant\": \"V8\"}"
+      }
+    ],
+    "orders": [],
+    "outbox": []
+  },
+  "order/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 2
+      },
+      {
+        "action": "outbox.intent.persist",
+        "count": 1
+      }
+    ]
+  },
+  "inventory/inventory": {
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"outbox.intent.persist\", \"delay_seconds\": null, \"occurrence\": 1, \"type\": \"crash\"}], \"scenario\": \"p07-v8-atomic-rollback\", \"variant\": \"V8\"}"
+      }
+    ],
+    "receipts": [],
+    "reservations": [],
+    "stock": [
+      {
+        "sku": "book",
+        "available": 10
+      }
+    ]
+  },
+  "inventory/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 1
+      }
+    ]
+  },
+  "payment/payment": {
+    "accounts": [
+      {
+        "account_id": "alice",
+        "balance": 10000
+      }
+    ],
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"outbox.intent.persist\", \"delay_seconds\": null, \"occurrence\": 1, \"type\": \"crash\"}], \"scenario\": \"p07-v8-atomic-rollback\", \"variant\": \"V8\"}"
+      }
+    ],
+    "charges": [],
+    "receipts": [],
+    "refunds": []
+  },
+  "payment/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 1
+      }
+    ]
+  }
+}

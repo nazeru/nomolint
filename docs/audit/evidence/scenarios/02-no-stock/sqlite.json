@@ -1,0 +1,96 @@
+{
+  "order/order": {
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [], \"scenario\": \"02-no-stock\", \"variant\": \"V8\"}"
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "b711732e-a527-4232-9430-f3eb7c85fcd0",
+        "saga_id": "8c8b2ec2-e632-4486-b25b-5fd08af63999",
+        "sku": "book",
+        "quantity": 2,
+        "account_id": "alice",
+        "amount": 1000,
+        "reject_confirmation": 0,
+        "status": "CANCELLED",
+        "phase": "done",
+        "dispatches": 0,
+        "reason": "insufficient_stock"
+      }
+    ],
+    "outbox": [
+      {
+        "operation_id": "8c8b2ec2-e632-4486-b25b-5fd08af63999:reserve",
+        "order_id": "b711732e-a527-4232-9430-f3eb7c85fcd0",
+        "step": "reserve",
+        "status": "DONE"
+      }
+    ]
+  },
+  "order/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 1
+      }
+    ]
+  },
+  "inventory/inventory": {
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [], \"scenario\": \"02-no-stock\", \"variant\": \"V8\"}"
+      }
+    ],
+    "receipts": [
+      {
+        "operation_id": "8c8b2ec2-e632-4486-b25b-5fd08af63999:reserve",
+        "payload": "{\"account_id\": \"alice\", \"amount\": 1000, \"operation_id\": \"8c8b2ec2-e632-4486-b25b-5fd08af63999:reserve\", \"order_id\": \"b711732e-a527-4232-9430-f3eb7c85fcd0\", \"quantity\": 2, \"reject_confirmation\": false, \"saga_id\": \"8c8b2ec2-e632-4486-b25b-5fd08af63999\", \"sku\": \"book\"}",
+        "outcome": "{\"operation_id\":\"8c8b2ec2-e632-4486-b25b-5fd08af63999:reserve\",\"accepted\":false,\"reason\":\"insufficient_stock\"}"
+      }
+    ],
+    "reservations": [],
+    "stock": [
+      {
+        "sku": "book",
+        "available": 1
+      }
+    ]
+  },
+  "inventory/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 1
+      }
+    ]
+  },
+  "payment/payment": {
+    "accounts": [
+      {
+        "account_id": "alice",
+        "balance": 10000
+      }
+    ],
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [], \"scenario\": \"02-no-stock\", \"variant\": \"V8\"}"
+      }
+    ],
+    "charges": [],
+    "receipts": [],
+    "refunds": []
+  },
+  "payment/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 1
+      }
+    ]
+  }
+}

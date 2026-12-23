@@ -1,0 +1,138 @@
+{
+  "order/order": {
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"payment.refund.before_response\", \"delay_seconds\": null, \"occurrence\": 1, \"type\": \"drop_response\"}], \"scenario\": \"19-reconcile-refund\", \"variant\": \"V9\"}"
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "805f4b5a-95a2-4b66-8f09-dbc53bdba659",
+        "saga_id": "b6472bae-443b-4254-bde5-f6bafe9ac48e",
+        "sku": "book",
+        "quantity": 2,
+        "account_id": "alice",
+        "amount": 1000,
+        "reject_confirmation": 1,
+        "status": "CANCELLED",
+        "phase": "done",
+        "dispatches": 0,
+        "reason": "confirmation_rejected"
+      }
+    ]
+  },
+  "order/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 1
+      }
+    ]
+  },
+  "inventory/inventory": {
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"payment.refund.before_response\", \"delay_seconds\": null, \"occurrence\": 1, \"type\": \"drop_response\"}], \"scenario\": \"19-reconcile-refund\", \"variant\": \"V9\"}"
+      }
+    ],
+    "receipts": [
+      {
+        "operation_id": "b6472bae-443b-4254-bde5-f6bafe9ac48e:reserve",
+        "payload": "{\"account_id\": \"alice\", \"amount\": 1000, \"operation_id\": \"b6472bae-443b-4254-bde5-f6bafe9ac48e:reserve\", \"order_id\": \"805f4b5a-95a2-4b66-8f09-dbc53bdba659\", \"quantity\": 2, \"reject_confirmation\": true, \"saga_id\": \"b6472bae-443b-4254-bde5-f6bafe9ac48e\", \"sku\": \"book\"}",
+        "outcome": "{\"operation_id\":\"b6472bae-443b-4254-bde5-f6bafe9ac48e:reserve\",\"accepted\":true,\"reason\":null}"
+      },
+      {
+        "operation_id": "b6472bae-443b-4254-bde5-f6bafe9ac48e:release",
+        "payload": "{\"account_id\": \"alice\", \"amount\": 1000, \"operation_id\": \"b6472bae-443b-4254-bde5-f6bafe9ac48e:release\", \"order_id\": \"805f4b5a-95a2-4b66-8f09-dbc53bdba659\", \"quantity\": 2, \"reject_confirmation\": true, \"saga_id\": \"b6472bae-443b-4254-bde5-f6bafe9ac48e\", \"sku\": \"book\"}",
+        "outcome": "{\"operation_id\":\"b6472bae-443b-4254-bde5-f6bafe9ac48e:release\",\"accepted\":true,\"reason\":null}"
+      }
+    ],
+    "reservations": [
+      {
+        "effect_id": 1,
+        "saga_id": "b6472bae-443b-4254-bde5-f6bafe9ac48e",
+        "order_id": "805f4b5a-95a2-4b66-8f09-dbc53bdba659",
+        "operation_id": "b6472bae-443b-4254-bde5-f6bafe9ac48e:reserve",
+        "sku": "book",
+        "quantity": 2,
+        "status": "RELEASED",
+        "release_operation_id": "b6472bae-443b-4254-bde5-f6bafe9ac48e:release"
+      }
+    ],
+    "stock": [
+      {
+        "sku": "book",
+        "available": 10
+      }
+    ]
+  },
+  "inventory/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 1
+      }
+    ]
+  },
+  "payment/payment": {
+    "accounts": [
+      {
+        "account_id": "alice",
+        "balance": 10000
+      }
+    ],
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"payment.refund.before_response\", \"delay_seconds\": null, \"occurrence\": 1, \"type\": \"drop_response\"}], \"scenario\": \"19-reconcile-refund\", \"variant\": \"V9\"}"
+      }
+    ],
+    "charges": [
+      {
+        "effect_id": 1,
+        "saga_id": "b6472bae-443b-4254-bde5-f6bafe9ac48e",
+        "order_id": "805f4b5a-95a2-4b66-8f09-dbc53bdba659",
+        "operation_id": "b6472bae-443b-4254-bde5-f6bafe9ac48e:charge",
+        "account_id": "alice",
+        "amount": 1000
+      }
+    ],
+    "receipts": [
+      {
+        "operation_id": "b6472bae-443b-4254-bde5-f6bafe9ac48e:charge",
+        "payload": "{\"account_id\": \"alice\", \"amount\": 1000, \"operation_id\": \"b6472bae-443b-4254-bde5-f6bafe9ac48e:charge\", \"order_id\": \"805f4b5a-95a2-4b66-8f09-dbc53bdba659\", \"quantity\": 2, \"reject_confirmation\": true, \"saga_id\": \"b6472bae-443b-4254-bde5-f6bafe9ac48e\", \"sku\": \"book\"}",
+        "outcome": "{\"operation_id\":\"b6472bae-443b-4254-bde5-f6bafe9ac48e:charge\",\"accepted\":true,\"reason\":null}"
+      },
+      {
+        "operation_id": "b6472bae-443b-4254-bde5-f6bafe9ac48e:refund",
+        "payload": "{\"account_id\": \"alice\", \"amount\": 1000, \"operation_id\": \"b6472bae-443b-4254-bde5-f6bafe9ac48e:refund\", \"order_id\": \"805f4b5a-95a2-4b66-8f09-dbc53bdba659\", \"quantity\": 2, \"reject_confirmation\": true, \"saga_id\": \"b6472bae-443b-4254-bde5-f6bafe9ac48e\", \"sku\": \"book\"}",
+        "outcome": "{\"operation_id\":\"b6472bae-443b-4254-bde5-f6bafe9ac48e:refund\",\"accepted\":true,\"reason\":null}"
+      }
+    ],
+    "refunds": [
+      {
+        "effect_id": 1,
+        "saga_id": "b6472bae-443b-4254-bde5-f6bafe9ac48e",
+        "order_id": "805f4b5a-95a2-4b66-8f09-dbc53bdba659",
+        "operation_id": "b6472bae-443b-4254-bde5-f6bafe9ac48e:refund",
+        "charge_effect_id": 1,
+        "account_id": "alice",
+        "amount": 1000
+      }
+    ]
+  },
+  "payment/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 1
+      },
+      {
+        "action": "payment.refund.before_response",
+        "count": 1
+      }
+    ]
+  }
+}

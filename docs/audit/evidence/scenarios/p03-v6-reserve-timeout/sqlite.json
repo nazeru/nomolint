@@ -1,0 +1,111 @@
+{
+  "order/order": {
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"inventory.reserve.commit\", \"delay_seconds\": null, \"occurrence\": 1, \"type\": \"drop_response\"}], \"scenario\": \"p03-v6-reserve-timeout\", \"variant\": \"V6\"}"
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "b6e46aba-6593-4349-89a0-0dab3fe30911",
+        "saga_id": "19d7efbc-0653-4149-b998-b0c7437e7999",
+        "sku": "book",
+        "quantity": 2,
+        "account_id": "alice",
+        "amount": 1000,
+        "reject_confirmation": 0,
+        "status": "CANCELLED",
+        "phase": "done",
+        "dispatches": 0,
+        "reason": "assumed_timeout"
+      }
+    ],
+    "outbox": [
+      {
+        "operation_id": "19d7efbc-0653-4149-b998-b0c7437e7999:reserve",
+        "order_id": "b6e46aba-6593-4349-89a0-0dab3fe30911",
+        "step": "reserve",
+        "status": "DONE"
+      }
+    ]
+  },
+  "order/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 1
+      }
+    ]
+  },
+  "inventory/inventory": {
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"inventory.reserve.commit\", \"delay_seconds\": null, \"occurrence\": 1, \"type\": \"drop_response\"}], \"scenario\": \"p03-v6-reserve-timeout\", \"variant\": \"V6\"}"
+      }
+    ],
+    "receipts": [
+      {
+        "operation_id": "19d7efbc-0653-4149-b998-b0c7437e7999:reserve",
+        "payload": "{\"account_id\": \"alice\", \"amount\": 1000, \"operation_id\": \"19d7efbc-0653-4149-b998-b0c7437e7999:reserve\", \"order_id\": \"b6e46aba-6593-4349-89a0-0dab3fe30911\", \"quantity\": 2, \"reject_confirmation\": false, \"saga_id\": \"19d7efbc-0653-4149-b998-b0c7437e7999\", \"sku\": \"book\"}",
+        "outcome": "{\"operation_id\":\"19d7efbc-0653-4149-b998-b0c7437e7999:reserve\",\"accepted\":true,\"reason\":null}"
+      }
+    ],
+    "reservations": [
+      {
+        "effect_id": 1,
+        "saga_id": "19d7efbc-0653-4149-b998-b0c7437e7999",
+        "order_id": "b6e46aba-6593-4349-89a0-0dab3fe30911",
+        "operation_id": "19d7efbc-0653-4149-b998-b0c7437e7999:reserve",
+        "sku": "book",
+        "quantity": 2,
+        "status": "ACTIVE",
+        "release_operation_id": null
+      }
+    ],
+    "stock": [
+      {
+        "sku": "book",
+        "available": 8
+      }
+    ]
+  },
+  "inventory/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 1
+      },
+      {
+        "action": "inventory.reserve.commit",
+        "count": 1
+      }
+    ]
+  },
+  "payment/payment": {
+    "accounts": [
+      {
+        "account_id": "alice",
+        "balance": 10000
+      }
+    ],
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"inventory.reserve.commit\", \"delay_seconds\": null, \"occurrence\": 1, \"type\": \"drop_response\"}], \"scenario\": \"p03-v6-reserve-timeout\", \"variant\": \"V6\"}"
+      }
+    ],
+    "charges": [],
+    "receipts": [],
+    "refunds": []
+  },
+  "payment/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 1
+      }
+    ]
+  }
+}

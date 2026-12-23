@@ -1,0 +1,11 @@
+{
+  "scenario": "11-outbox-recovery",
+  "variant": "V8",
+  "faults": [
+    {
+      "action": "order.payment.response",
+      "occurrence": 1,
+      "type": "crash"
+    }
+  ]
+}

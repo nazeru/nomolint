@@ -1,0 +1,27 @@
+# Матрица соответствия требованиям НИР
+
+PASS означает, что проверяемый критерий достигнут в исходниках или выполненных экспериментах. PARTIAL обозначает частичное подтверждение заявленного критерия, FAIL — наблюдаемое несоответствие, NOT VERIFIED — отсутствие нужной проверки. Для архитектурных и эмпирических аспектов границы применимости приведены в колонке доказательств.
+
+| ID | Требование | Статус | Доказательства и границы |
+|---|---|---|---|
+| NIR-01 | ≥3 независимых микросервисов | PASS | Order, Inventory, Payment стартовали отдельными Uvicorn PID и каталогами. SQLite пути локальны, межсервисные команды по HTTP. [Compose](../../docker-compose.yml#L8-L34), [Bench.start](../../tests/integration/test_experiments.py#L155-L172), [архитектурный разбор](architecture.md) |
+| NIR-02 | ≥4 основных операций | PASS | CreateOrder, ReserveStock, ChargePayment, ConfirmOrder выполнены в 01; CancelOrder наблюдается в 02–04. [Orders.create](../../services/order/repository.py#L31-L51), [Inventory.reserve](../../services/inventory/repository.py#L66-L82), [Payment.charge](../../services/payment/repository.py#L78-L96), [Saga.advance/confirm](../../services/order/saga.py#L14-L25), [confirm](../../services/order/saga.py#L62-L69), [01](evidence/scenarios/01-happy/observations.json) |
+| NIR-03 | ≥2 компенсаций | PASS | RefundPayment и ReleaseStock изменяют собственные устойчивые эффекты; оба результата видны в 04, 17 и 19. [Payment.refund](../../services/payment/repository.py#L98-L123), [Inventory.release](../../services/inventory/repository.py#L84-L102), [04](evidence/scenarios/04-compensate/observations.json) |
+| NIR-04 | ≥3 бизнес-инвариантов | PASS | Шесть предикатов Observer, включая Safety и Terminal Consistency; девять unit проверок. LIVE-01 и REC-01 отдельно рассматриваются как свойства трасс. [evaluate](../../observer/invariants.py#L14-L73), [tests](../../tests/unit/test_observer.py#L23-L52), [матрица](invariant-impact-matrix.md) |
+| NIR-05 | ≥3 типа отказов | PASS | Реализованы и наблюдались request loss, response loss, process crash, duplicate и delay. [Fault](../../common/config.py#L10-L35), [результаты 05/06/07/14/15](experimental-results.md), [модель отказов](failure-semantics.md) |
+| NIR-06 | ≥8 контрольных сценариев | PASS | 20 конфигураций и 20 коллекционируемых кейсов pytest, с утверждениями по конечному состоянию, журналам и отказам. [Матрица тестов](../../tests/integration/test_experiments.py#L39-L129), [лог pytest](evidence/pytest.log) |
+| NIR-07 | Семантические идентификаторы | PASS | Идентификатор действия, Saga и logical operation ID; новые IDs попыток/запросов, response correlation. Один action_id на нескольких границах различается через event и источник. [Context](../../common/contracts.py#L30-L44), [Trial.log](../../common/runtime.py#L75-L86), [Transport.exchange](../../common/transport.py#L60-L87), [каталог](semantic-actions.json) |
+| NIR-08 | Ручное сопоставление с будущей спецификацией | PASS | В аудите опубликованы действия, guards, SQL группы, состояния, модели отказов, исходники и трассы. Доказательство относится к ручному сопоставлению. [Каталог](semantic-actions.md), [EFSM](diagrams/state-machines.md), [границы](transaction-boundaries.md) |
+| NIR-09 | Наблюдаемость бизнес-эффектов | PASS | HTTP `/state` каждого сервиса показывает бизнес-строки и остатки; Observer обнаружил INV-03 и INV-05. Снимки последовательны и применяются к стабильной точке. [Capture](../../observer/__main__.py#L10-L16), [06](evidence/scenarios/06-double-charge/observations.json), [13](evidence/scenarios/13-timeout-as-failure/observations.json) |
+| NIR-10 | Воспроизводимость экспериментальных сценариев | PASS | Все 20 пройдены в двух локальных режимах, с чистыми каталогами и заданными входами. Зафиксированы расхождения в количестве промежуточных попыток при рестарте. Репликация Docker и произвольной конкурентной нагрузки не проверена. [Прогоны](experimental-results.md), [Bench.start](../../tests/integration/test_experiments.py#L155-L172) |
+
+Смежные критерии готовности к следующему этапу, за пределами десяти базовых требований:
+
+| Критерий | Статус | Основание |
+|---|---|---|
+| Уникальность пользовательского намерения при повторе Create | FAIL | Два запроса с одним request ID создали две Saga после потери 202. Критерий зависит от желаемой внешней семантики API. [p05](evidence/scenarios/p05-create-client-retry/observations.json) |
+| Единый, полный и упорядоченный источник наблюдения при произвольной нагрузке | PARTIAL | Локальные снимки, причинная корреляция внутренних команд и журналы доступны. Сквозного снимка, глобального времени/порядкового номера и однозначного ID на всех границах нет. [Observer.capture](../../observer/__main__.py#L10-L16), [Trial.log/transaction](../../common/runtime.py#L75-L86), [transaction](../../common/runtime.py#L130-L148) |
+| Полная проверка safety, liveness и recoverability по всем расписаниям | NOT VERIFIED | Интеграционные опыты конечны, часть проверок на ручных unit-снимках. [Ограничения](limitations.md) |
+| Docker-репликация и проверка совместимости с произвольными планами | NOT VERIFIED | В аудите запущены локальные процессы. JSON сценария в основном наборе дополняется harness-данными. [Эксперименты](experimental-results.md) |
+| Автоматическое построение TLA+ и проверка эквивалентности | NOT VERIFIED | Относится к следующему этапу. Аудит предоставляет основу для разметки и проверяемые трассы. [Итоговый отчёт](audit-report.md) |
+

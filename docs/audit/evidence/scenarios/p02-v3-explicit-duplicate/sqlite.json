@@ -1,0 +1,134 @@
+{
+  "order/order": {
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"order.payment.send\", \"delay_seconds\": null, \"occurrence\": 1, \"type\": \"duplicate\"}], \"scenario\": \"p02-v3-explicit-duplicate\", \"variant\": \"V3\"}"
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "486b2ad8-2df3-422d-be5c-15907a70c3c5",
+        "saga_id": "04c74c23-8858-4d1d-b76a-b0c5f59645bd",
+        "sku": "book",
+        "quantity": 2,
+        "account_id": "alice",
+        "amount": 1000,
+        "reject_confirmation": 0,
+        "status": "CONFIRMED",
+        "phase": "done",
+        "dispatches": 0,
+        "reason": null
+      }
+    ],
+    "outbox": [
+      {
+        "operation_id": "04c74c23-8858-4d1d-b76a-b0c5f59645bd:reserve",
+        "order_id": "486b2ad8-2df3-422d-be5c-15907a70c3c5",
+        "step": "reserve",
+        "status": "DONE"
+      },
+      {
+        "operation_id": "04c74c23-8858-4d1d-b76a-b0c5f59645bd:charge",
+        "order_id": "486b2ad8-2df3-422d-be5c-15907a70c3c5",
+        "step": "charge",
+        "status": "DONE"
+      }
+    ]
+  },
+  "order/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 1
+      },
+      {
+        "action": "order.payment.send",
+        "count": 2
+      }
+    ]
+  },
+  "inventory/inventory": {
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"order.payment.send\", \"delay_seconds\": null, \"occurrence\": 1, \"type\": \"duplicate\"}], \"scenario\": \"p02-v3-explicit-duplicate\", \"variant\": \"V3\"}"
+      }
+    ],
+    "receipts": [
+      {
+        "operation_id": "04c74c23-8858-4d1d-b76a-b0c5f59645bd:reserve",
+        "payload": "{\"account_id\": \"alice\", \"amount\": 1000, \"operation_id\": \"04c74c23-8858-4d1d-b76a-b0c5f59645bd:reserve\", \"order_id\": \"486b2ad8-2df3-422d-be5c-15907a70c3c5\", \"quantity\": 2, \"reject_confirmation\": false, \"saga_id\": \"04c74c23-8858-4d1d-b76a-b0c5f59645bd\", \"sku\": \"book\"}",
+        "outcome": "{\"operation_id\":\"04c74c23-8858-4d1d-b76a-b0c5f59645bd:reserve\",\"accepted\":true,\"reason\":null}"
+      }
+    ],
+    "reservations": [
+      {
+        "effect_id": 1,
+        "saga_id": "04c74c23-8858-4d1d-b76a-b0c5f59645bd",
+        "order_id": "486b2ad8-2df3-422d-be5c-15907a70c3c5",
+        "operation_id": "04c74c23-8858-4d1d-b76a-b0c5f59645bd:reserve",
+        "sku": "book",
+        "quantity": 2,
+        "status": "ACTIVE",
+        "release_operation_id": null
+      }
+    ],
+    "stock": [
+      {
+        "sku": "book",
+        "available": 8
+      }
+    ]
+  },
+  "inventory/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 1
+      }
+    ]
+  },
+  "payment/payment": {
+    "accounts": [
+      {
+        "account_id": "alice",
+        "balance": 8000
+      }
+    ],
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"order.payment.send\", \"delay_seconds\": null, \"occurrence\": 1, \"type\": \"duplicate\"}], \"scenario\": \"p02-v3-explicit-duplicate\", \"variant\": \"V3\"}"
+      }
+    ],
+    "charges": [
+      {
+        "effect_id": 1,
+        "saga_id": "04c74c23-8858-4d1d-b76a-b0c5f59645bd",
+        "order_id": "486b2ad8-2df3-422d-be5c-15907a70c3c5",
+        "operation_id": "04c74c23-8858-4d1d-b76a-b0c5f59645bd:charge",
+        "account_id": "alice",
+        "amount": 1000
+      },
+      {
+        "effect_id": 2,
+        "saga_id": "04c74c23-8858-4d1d-b76a-b0c5f59645bd",
+        "order_id": "486b2ad8-2df3-422d-be5c-15907a70c3c5",
+        "operation_id": "04c74c23-8858-4d1d-b76a-b0c5f59645bd:charge",
+        "account_id": "alice",
+        "amount": 1000
+      }
+    ],
+    "receipts": [],
+    "refunds": []
+  },
+  "payment/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 1
+      }
+    ]
+  }
+}

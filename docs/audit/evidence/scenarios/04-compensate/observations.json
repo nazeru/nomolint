@@ -1,0 +1,151 @@
+{
+  "scenario": {
+    "scenario": "04-compensate",
+    "variant": "V8",
+    "faults": []
+  },
+  "restarts": [],
+  "initial_http": {
+    "inventory": {
+      "stock": [
+        {
+          "sku": "book",
+          "available": 10
+        }
+      ],
+      "reservations": []
+    },
+    "payment": {
+      "accounts": [
+        {
+          "account_id": "alice",
+          "balance": 10000
+        }
+      ],
+      "charges": [],
+      "refunds": []
+    },
+    "order": {
+      "orders": [],
+      "outbox": []
+    }
+  },
+  "order_request": {
+    "sku": "book",
+    "quantity": 2,
+    "account_id": "alice",
+    "amount": 1000,
+    "reject_confirmation": true
+  },
+  "creation": {
+    "status_code": 202,
+    "body": {
+      "order_id": "d9e7857a-6055-4150-b94f-c39ca56536fa",
+      "saga_id": "891f7f43-f478-4d4c-841f-7db0d619dc6b",
+      "sku": "book",
+      "quantity": 2,
+      "account_id": "alice",
+      "amount": 1000,
+      "reject_confirmation": 1,
+      "status": "PENDING",
+      "phase": "reserve",
+      "dispatches": 0,
+      "reason": null
+    }
+  },
+  "final_http": {
+    "inventory": {
+      "stock": [
+        {
+          "sku": "book",
+          "available": 10
+        }
+      ],
+      "reservations": [
+        {
+          "effect_id": 1,
+          "saga_id": "891f7f43-f478-4d4c-841f-7db0d619dc6b",
+          "order_id": "d9e7857a-6055-4150-b94f-c39ca56536fa",
+          "operation_id": "891f7f43-f478-4d4c-841f-7db0d619dc6b:reserve",
+          "sku": "book",
+          "quantity": 2,
+          "status": "RELEASED",
+          "release_operation_id": "891f7f43-f478-4d4c-841f-7db0d619dc6b:release"
+        }
+      ]
+    },
+    "payment": {
+      "accounts": [
+        {
+          "account_id": "alice",
+          "balance": 10000
+        }
+      ],
+      "charges": [
+        {
+          "effect_id": 1,
+          "saga_id": "891f7f43-f478-4d4c-841f-7db0d619dc6b",
+          "order_id": "d9e7857a-6055-4150-b94f-c39ca56536fa",
+          "operation_id": "891f7f43-f478-4d4c-841f-7db0d619dc6b:charge",
+          "account_id": "alice",
+          "amount": 1000
+        }
+      ],
+      "refunds": [
+        {
+          "effect_id": 1,
+          "saga_id": "891f7f43-f478-4d4c-841f-7db0d619dc6b",
+          "order_id": "d9e7857a-6055-4150-b94f-c39ca56536fa",
+          "operation_id": "891f7f43-f478-4d4c-841f-7db0d619dc6b:refund",
+          "charge_effect_id": 1,
+          "account_id": "alice",
+          "amount": 1000
+        }
+      ]
+    },
+    "order": {
+      "orders": [
+        {
+          "order_id": "d9e7857a-6055-4150-b94f-c39ca56536fa",
+          "saga_id": "891f7f43-f478-4d4c-841f-7db0d619dc6b",
+          "sku": "book",
+          "quantity": 2,
+          "account_id": "alice",
+          "amount": 1000,
+          "reject_confirmation": 1,
+          "status": "CANCELLED",
+          "phase": "done",
+          "dispatches": 0,
+          "reason": "confirmation_rejected"
+        }
+      ],
+      "outbox": [
+        {
+          "operation_id": "891f7f43-f478-4d4c-841f-7db0d619dc6b:reserve",
+          "order_id": "d9e7857a-6055-4150-b94f-c39ca56536fa",
+          "step": "reserve",
+          "status": "DONE"
+        },
+        {
+          "operation_id": "891f7f43-f478-4d4c-841f-7db0d619dc6b:charge",
+          "order_id": "d9e7857a-6055-4150-b94f-c39ca56536fa",
+          "step": "charge",
+          "status": "DONE"
+        },
+        {
+          "operation_id": "891f7f43-f478-4d4c-841f-7db0d619dc6b:refund",
+          "order_id": "d9e7857a-6055-4150-b94f-c39ca56536fa",
+          "step": "refund",
+          "status": "DONE"
+        },
+        {
+          "operation_id": "891f7f43-f478-4d4c-841f-7db0d619dc6b:release",
+          "order_id": "d9e7857a-6055-4150-b94f-c39ca56536fa",
+          "step": "release",
+          "status": "DONE"
+        }
+      ]
+    }
+  },
+  "violations": []
+}

@@ -1,0 +1,11 @@
+{
+  "scenario": "05-no-retry",
+  "variant": "V2",
+  "faults": [
+    {
+      "action": "order.inventory.send",
+      "occurrence": 1,
+      "type": "drop_request"
+    }
+  ]
+}

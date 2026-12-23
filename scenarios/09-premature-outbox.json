@@ -1,0 +1,11 @@
+{
+  "scenario": "09-premature-outbox",
+  "variant": "V5",
+  "faults": [
+    {
+      "action": "order.inventory.send",
+      "occurrence": 1,
+      "type": "drop_request"
+    }
+  ]
+}

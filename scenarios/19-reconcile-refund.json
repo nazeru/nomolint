@@ -1,0 +1,11 @@
+{
+  "scenario": "19-reconcile-refund",
+  "variant": "V9",
+  "faults": [
+    {
+      "action": "payment.refund.before_response",
+      "occurrence": 1,
+      "type": "drop_response"
+    }
+  ]
+}

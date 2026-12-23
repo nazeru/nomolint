@@ -1,0 +1,11 @@
+{
+  "scenario": "18-atomic-outbox",
+  "variant": "V8",
+  "faults": [
+    {
+      "action": "order.create.commit.after_commit",
+      "occurrence": 1,
+      "type": "crash"
+    }
+  ]
+}

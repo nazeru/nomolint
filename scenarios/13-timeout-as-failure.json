@@ -1,0 +1,11 @@
+{
+  "scenario": "13-timeout-as-failure",
+  "variant": "V6",
+  "faults": [
+    {
+      "action": "payment.charge.commit",
+      "occurrence": 1,
+      "type": "drop_response"
+    }
+  ]
+}

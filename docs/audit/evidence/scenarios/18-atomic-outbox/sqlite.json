@@ -1,0 +1,132 @@
+{
+  "order/order": {
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"order.create.commit.after_commit\", \"delay_seconds\": null, \"occurrence\": 1, \"type\": \"crash\"}], \"scenario\": \"18-atomic-outbox\", \"variant\": \"V8\"}"
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "02f48744-5124-426a-ae89-123a0ab04345",
+        "saga_id": "cb786a57-f953-4a52-9fa4-046eca349fa5",
+        "sku": "book",
+        "quantity": 2,
+        "account_id": "alice",
+        "amount": 1000,
+        "reject_confirmation": 0,
+        "status": "CONFIRMED",
+        "phase": "done",
+        "dispatches": 0,
+        "reason": null
+      }
+    ],
+    "outbox": [
+      {
+        "operation_id": "cb786a57-f953-4a52-9fa4-046eca349fa5:reserve",
+        "order_id": "02f48744-5124-426a-ae89-123a0ab04345",
+        "step": "reserve",
+        "status": "DONE"
+      },
+      {
+        "operation_id": "cb786a57-f953-4a52-9fa4-046eca349fa5:charge",
+        "order_id": "02f48744-5124-426a-ae89-123a0ab04345",
+        "step": "charge",
+        "status": "DONE"
+      }
+    ]
+  },
+  "order/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 2
+      },
+      {
+        "action": "order.create.commit.after_commit",
+        "count": 1
+      }
+    ]
+  },
+  "inventory/inventory": {
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"order.create.commit.after_commit\", \"delay_seconds\": null, \"occurrence\": 1, \"type\": \"crash\"}], \"scenario\": \"18-atomic-outbox\", \"variant\": \"V8\"}"
+      }
+    ],
+    "receipts": [
+      {
+        "operation_id": "cb786a57-f953-4a52-9fa4-046eca349fa5:reserve",
+        "payload": "{\"account_id\": \"alice\", \"amount\": 1000, \"operation_id\": \"cb786a57-f953-4a52-9fa4-046eca349fa5:reserve\", \"order_id\": \"02f48744-5124-426a-ae89-123a0ab04345\", \"quantity\": 2, \"reject_confirmation\": false, \"saga_id\": \"cb786a57-f953-4a52-9fa4-046eca349fa5\", \"sku\": \"book\"}",
+        "outcome": "{\"operation_id\":\"cb786a57-f953-4a52-9fa4-046eca349fa5:reserve\",\"accepted\":true,\"reason\":null}"
+      }
+    ],
+    "reservations": [
+      {
+        "effect_id": 1,
+        "saga_id": "cb786a57-f953-4a52-9fa4-046eca349fa5",
+        "order_id": "02f48744-5124-426a-ae89-123a0ab04345",
+        "operation_id": "cb786a57-f953-4a52-9fa4-046eca349fa5:reserve",
+        "sku": "book",
+        "quantity": 2,
+        "status": "ACTIVE",
+        "release_operation_id": null
+      }
+    ],
+    "stock": [
+      {
+        "sku": "book",
+        "available": 8
+      }
+    ]
+  },
+  "inventory/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 1
+      }
+    ]
+  },
+  "payment/payment": {
+    "accounts": [
+      {
+        "account_id": "alice",
+        "balance": 9000
+      }
+    ],
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"order.create.commit.after_commit\", \"delay_seconds\": null, \"occurrence\": 1, \"type\": \"crash\"}], \"scenario\": \"18-atomic-outbox\", \"variant\": \"V8\"}"
+      }
+    ],
+    "charges": [
+      {
+        "effect_id": 1,
+        "saga_id": "cb786a57-f953-4a52-9fa4-046eca349fa5",
+        "order_id": "02f48744-5124-426a-ae89-123a0ab04345",
+        "operation_id": "cb786a57-f953-4a52-9fa4-046eca349fa5:charge",
+        "account_id": "alice",
+        "amount": 1000
+      }
+    ],
+    "receipts": [
+      {
+        "operation_id": "cb786a57-f953-4a52-9fa4-046eca349fa5:charge",
+        "payload": "{\"account_id\": \"alice\", \"amount\": 1000, \"operation_id\": \"cb786a57-f953-4a52-9fa4-046eca349fa5:charge\", \"order_id\": \"02f48744-5124-426a-ae89-123a0ab04345\", \"quantity\": 2, \"reject_confirmation\": false, \"saga_id\": \"cb786a57-f953-4a52-9fa4-046eca349fa5\", \"sku\": \"book\"}",
+        "outcome": "{\"operation_id\":\"cb786a57-f953-4a52-9fa4-046eca349fa5:charge\",\"accepted\":true,\"reason\":null}"
+      }
+    ],
+    "refunds": []
+  },
+  "payment/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+x-environment: &bench-environment
+  BENCH_DATA_DIR: /data
+  BENCH_EXPERIMENTAL: "${BENCH_EXPERIMENTAL:-1}"
+  BENCH_VARIANT: "${BENCH_VARIANT:-V8}"
+  BENCH_SCENARIO: "${BENCH_SCENARIO:-}"
+  BENCH_HTTP_TIMEOUT: "${BENCH_HTTP_TIMEOUT:-0.5}"
+
+services:
+  order:
+    build: .
+    command: ["services.order.api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-access-log", "--log-level", "warning"]
+    environment:
+      <<: *bench-environment
+      INVENTORY_URL: http://inventory:8001
+      PAYMENT_URL: http://payment:8002
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["order-data:/data"]
+  inventory:
+    build: .
+    command: ["services.inventory.api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8001", "--no-access-log", "--log-level", "warning"]
+    environment: *bench-environment
+    ports: ["127.0.0.1:8001:8001"]
+    volumes: ["inventory-data:/data"]
+  payment:
+    build: .
+    command: ["services.payment.api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8002", "--no-access-log", "--log-level", "warning"]
+    environment: *bench-environment
+    ports: ["127.0.0.1:8002:8002"]
+    volumes: ["payment-data:/data"]
+
+volumes:
+  order-data:
+  inventory-data:
+  payment-data:

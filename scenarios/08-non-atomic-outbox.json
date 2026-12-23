@@ -1,0 +1,11 @@
+{
+  "scenario": "08-non-atomic-outbox",
+  "variant": "V4",
+  "faults": [
+    {
+      "action": "order.create.between_order_and_outbox",
+      "occurrence": 1,
+      "type": "crash"
+    }
+  ]
+}

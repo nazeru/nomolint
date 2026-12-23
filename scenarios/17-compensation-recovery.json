@@ -1,0 +1,11 @@
+{
+  "scenario": "17-compensation-recovery",
+  "variant": "V8",
+  "faults": [
+    {
+      "action": "outbox.dispatch.before_done",
+      "occurrence": 3,
+      "type": "crash"
+    }
+  ]
+}

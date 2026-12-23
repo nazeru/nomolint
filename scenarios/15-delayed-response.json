@@ -1,0 +1,12 @@
+{
+  "scenario": "15-delayed-response",
+  "variant": "V8",
+  "faults": [
+    {
+      "action": "payment.charge.before_response",
+      "occurrence": 1,
+      "type": "delay_response",
+      "delay_seconds": 1.5
+    }
+  ]
+}

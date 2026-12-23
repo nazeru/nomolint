@@ -1,0 +1,118 @@
+{
+  "order/order": {
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"order.payment.response\", \"delay_seconds\": null, \"occurrence\": 1, \"type\": \"crash\"}], \"scenario\": \"p01-v9-order-restart\", \"variant\": \"V9\"}"
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "87520eaa-7f6e-4673-826e-9f713457293e",
+        "saga_id": "a5598bc0-d52c-4b1a-840e-877cac7644d0",
+        "sku": "book",
+        "quantity": 2,
+        "account_id": "alice",
+        "amount": 1000,
+        "reject_confirmation": 0,
+        "status": "CONFIRMED",
+        "phase": "done",
+        "dispatches": 0,
+        "reason": null
+      }
+    ]
+  },
+  "order/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 2
+      },
+      {
+        "action": "order.payment.response",
+        "count": 1
+      }
+    ]
+  },
+  "inventory/inventory": {
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"order.payment.response\", \"delay_seconds\": null, \"occurrence\": 1, \"type\": \"crash\"}], \"scenario\": \"p01-v9-order-restart\", \"variant\": \"V9\"}"
+      }
+    ],
+    "receipts": [
+      {
+        "operation_id": "a5598bc0-d52c-4b1a-840e-877cac7644d0:reserve",
+        "payload": "{\"account_id\": \"alice\", \"amount\": 1000, \"operation_id\": \"a5598bc0-d52c-4b1a-840e-877cac7644d0:reserve\", \"order_id\": \"87520eaa-7f6e-4673-826e-9f713457293e\", \"quantity\": 2, \"reject_confirmation\": false, \"saga_id\": \"a5598bc0-d52c-4b1a-840e-877cac7644d0\", \"sku\": \"book\"}",
+        "outcome": "{\"operation_id\":\"a5598bc0-d52c-4b1a-840e-877cac7644d0:reserve\",\"accepted\":true,\"reason\":null}"
+      }
+    ],
+    "reservations": [
+      {
+        "effect_id": 1,
+        "saga_id": "a5598bc0-d52c-4b1a-840e-877cac7644d0",
+        "order_id": "87520eaa-7f6e-4673-826e-9f713457293e",
+        "operation_id": "a5598bc0-d52c-4b1a-840e-877cac7644d0:reserve",
+        "sku": "book",
+        "quantity": 2,
+        "status": "ACTIVE",
+        "release_operation_id": null
+      }
+    ],
+    "stock": [
+      {
+        "sku": "book",
+        "available": 8
+      }
+    ]
+  },
+  "inventory/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 1
+      }
+    ]
+  },
+  "payment/payment": {
+    "accounts": [
+      {
+        "account_id": "alice",
+        "balance": 9000
+      }
+    ],
+    "bench_config": [
+      {
+        "id": 1,
+        "config": "{\"experimental\": true, \"faults\": [{\"action\": \"order.payment.response\", \"delay_seconds\": null, \"occurrence\": 1, \"type\": \"crash\"}], \"scenario\": \"p01-v9-order-restart\", \"variant\": \"V9\"}"
+      }
+    ],
+    "charges": [
+      {
+        "effect_id": 1,
+        "saga_id": "a5598bc0-d52c-4b1a-840e-877cac7644d0",
+        "order_id": "87520eaa-7f6e-4673-826e-9f713457293e",
+        "operation_id": "a5598bc0-d52c-4b1a-840e-877cac7644d0:charge",
+        "account_id": "alice",
+        "amount": 1000
+      }
+    ],
+    "receipts": [
+      {
+        "operation_id": "a5598bc0-d52c-4b1a-840e-877cac7644d0:charge",
+        "payload": "{\"account_id\": \"alice\", \"amount\": 1000, \"operation_id\": \"a5598bc0-d52c-4b1a-840e-877cac7644d0:charge\", \"order_id\": \"87520eaa-7f6e-4673-826e-9f713457293e\", \"quantity\": 2, \"reject_confirmation\": false, \"saga_id\": \"a5598bc0-d52c-4b1a-840e-877cac7644d0\", \"sku\": \"book\"}",
+        "outcome": "{\"operation_id\":\"a5598bc0-d52c-4b1a-840e-877cac7644d0:charge\",\"accepted\":true,\"reason\":null}"
+      }
+    ],
+    "refunds": []
+  },
+  "payment/fault-control": {
+    "counters": [
+      {
+        "action": "$process_start",
+        "count": 1
+      }
+    ]
+  }
+}
