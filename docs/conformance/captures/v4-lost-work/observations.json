@@ -1,0 +1,100 @@
+{
+  "capture_version": 1,
+  "run_id": "30a68975-ccb4-42be-95ec-2f061b301501",
+  "kind": "real",
+  "scenario": {
+    "scenario": "v4-lost-work",
+    "variant": "V4",
+    "faults": [
+      {
+        "action": "order.create.between_order_and_outbox",
+        "type": "crash",
+        "occurrence": 1
+      }
+    ]
+  },
+  "order_request": {
+    "sku": "book",
+    "quantity": 2,
+    "account_id": "alice",
+    "amount": 1000,
+    "reject_confirmation": false
+  },
+  "restarts": [
+    {
+      "service": "order",
+      "exit_code": 87,
+      "old_pid": 456,
+      "new_pid": 3240
+    }
+  ],
+  "initial_http": {
+    "inventory": {
+      "stock": [
+        {
+          "sku": "book",
+          "available": 10
+        }
+      ],
+      "reservations": []
+    },
+    "payment": {
+      "accounts": [
+        {
+          "account_id": "alice",
+          "balance": 10000
+        }
+      ],
+      "charges": [],
+      "refunds": []
+    },
+    "order": {
+      "orders": [],
+      "outbox": []
+    }
+  },
+  "creation": {
+    "disconnect": "ReadError"
+  },
+  "final_http": {
+    "inventory": {
+      "stock": [
+        {
+          "sku": "book",
+          "available": 10
+        }
+      ],
+      "reservations": []
+    },
+    "payment": {
+      "accounts": [
+        {
+          "account_id": "alice",
+          "balance": 10000
+        }
+      ],
+      "charges": [],
+      "refunds": []
+    },
+    "order": {
+      "orders": [
+        {
+          "order_id": "8232d69e-d697-4f42-9902-024595bc1476",
+          "saga_id": "d1450221-a913-4d43-ba28-8d5eb65706d1",
+          "sku": "book",
+          "quantity": 2,
+          "account_id": "alice",
+          "amount": 1000,
+          "reject_confirmation": 0,
+          "status": "PENDING",
+          "phase": "reserve",
+          "dispatches": 0,
+          "reason": null
+        }
+      ],
+      "outbox": []
+    }
+  },
+  "complete": true,
+  "quiescent": true
+}

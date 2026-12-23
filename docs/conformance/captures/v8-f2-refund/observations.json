@@ -1,0 +1,161 @@
+{
+  "capture_version": 1,
+  "run_id": "c7bcb993-88df-4559-a59a-db4d175b1fe8",
+  "kind": "real",
+  "scenario": {
+    "scenario": "v8-f2-refund",
+    "variant": "V8",
+    "faults": [
+      {
+        "action": "payment.refund.commit",
+        "type": "drop_response",
+        "occurrence": 1
+      }
+    ]
+  },
+  "order_request": {
+    "sku": "book",
+    "quantity": 2,
+    "account_id": "alice",
+    "amount": 1000,
+    "reject_confirmation": true
+  },
+  "restarts": [],
+  "initial_http": {
+    "inventory": {
+      "stock": [
+        {
+          "sku": "book",
+          "available": 10
+        }
+      ],
+      "reservations": []
+    },
+    "payment": {
+      "accounts": [
+        {
+          "account_id": "alice",
+          "balance": 10000
+        }
+      ],
+      "charges": [],
+      "refunds": []
+    },
+    "order": {
+      "orders": [],
+      "outbox": []
+    }
+  },
+  "creation": {
+    "status": 202,
+    "body": {
+      "order_id": "112a8283-20f6-4ad4-9315-af007361ae72",
+      "saga_id": "618cbae5-93e1-4577-a474-229691c0c051",
+      "sku": "book",
+      "quantity": 2,
+      "account_id": "alice",
+      "amount": 1000,
+      "reject_confirmation": 1,
+      "status": "PENDING",
+      "phase": "reserve",
+      "dispatches": 0,
+      "reason": null
+    }
+  },
+  "final_http": {
+    "inventory": {
+      "stock": [
+        {
+          "sku": "book",
+          "available": 10
+        }
+      ],
+      "reservations": [
+        {
+          "effect_id": 1,
+          "saga_id": "618cbae5-93e1-4577-a474-229691c0c051",
+          "order_id": "112a8283-20f6-4ad4-9315-af007361ae72",
+          "operation_id": "618cbae5-93e1-4577-a474-229691c0c051:reserve",
+          "sku": "book",
+          "quantity": 2,
+          "status": "RELEASED",
+          "release_operation_id": "618cbae5-93e1-4577-a474-229691c0c051:release"
+        }
+      ]
+    },
+    "payment": {
+      "accounts": [
+        {
+          "account_id": "alice",
+          "balance": 10000
+        }
+      ],
+      "charges": [
+        {
+          "effect_id": 1,
+          "saga_id": "618cbae5-93e1-4577-a474-229691c0c051",
+          "order_id": "112a8283-20f6-4ad4-9315-af007361ae72",
+          "operation_id": "618cbae5-93e1-4577-a474-229691c0c051:charge",
+          "account_id": "alice",
+          "amount": 1000
+        }
+      ],
+      "refunds": [
+        {
+          "effect_id": 1,
+          "saga_id": "618cbae5-93e1-4577-a474-229691c0c051",
+          "order_id": "112a8283-20f6-4ad4-9315-af007361ae72",
+          "operation_id": "618cbae5-93e1-4577-a474-229691c0c051:refund",
+          "charge_effect_id": 1,
+          "account_id": "alice",
+          "amount": 1000
+        }
+      ]
+    },
+    "order": {
+      "orders": [
+        {
+          "order_id": "112a8283-20f6-4ad4-9315-af007361ae72",
+          "saga_id": "618cbae5-93e1-4577-a474-229691c0c051",
+          "sku": "book",
+          "quantity": 2,
+          "account_id": "alice",
+          "amount": 1000,
+          "reject_confirmation": 1,
+          "status": "CANCELLED",
+          "phase": "done",
+          "dispatches": 0,
+          "reason": "confirmation_rejected"
+        }
+      ],
+      "outbox": [
+        {
+          "operation_id": "618cbae5-93e1-4577-a474-229691c0c051:reserve",
+          "order_id": "112a8283-20f6-4ad4-9315-af007361ae72",
+          "step": "reserve",
+          "status": "DONE"
+        },
+        {
+          "operation_id": "618cbae5-93e1-4577-a474-229691c0c051:charge",
+          "order_id": "112a8283-20f6-4ad4-9315-af007361ae72",
+          "step": "charge",
+          "status": "DONE"
+        },
+        {
+          "operation_id": "618cbae5-93e1-4577-a474-229691c0c051:refund",
+          "order_id": "112a8283-20f6-4ad4-9315-af007361ae72",
+          "step": "refund",
+          "status": "DONE"
+        },
+        {
+          "operation_id": "618cbae5-93e1-4577-a474-229691c0c051:release",
+          "order_id": "112a8283-20f6-4ad4-9315-af007361ae72",
+          "step": "release",
+          "status": "DONE"
+        }
+      ]
+    }
+  },
+  "complete": true,
+  "quiescent": true
+}

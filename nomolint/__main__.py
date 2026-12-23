@@ -106,6 +106,78 @@ def positive_seconds(value):
     return seconds
 
 
+def conformance_command(args):
+    from .conformance import EXITS, Trace, check, read_json, render_markdown
+
+    outputs = (*report_paths(args.out), args.normalized) if args.out else (args.normalized,)
+    capture_inputs = ((args.capture / "observations.json",
+                       *(args.capture / f"{service}.jsonl" for service in ("order", "payment", "inventory")))
+                      if args.capture else (args.trace,))
+    require_distinct_paths(outputs, (*capture_inputs, args.map,
+                                     *(args.input / name for name in
+                                       ("model.json", "order.json", "suite.json", "checks.json"))))
+    report = {
+        "verdict": "INCONCLUSIVE", "model": {"case": args.case}, "run": {},
+        "issues": [], "contradictions": [], "ambiguities": [], "observations": [], "path": [],
+        "conflict": None, "business": {"observed": {"status": "unavailable"},
+                                      "witness": {"status": "unavailable"}},
+        "search": {"seconds": 0, "timeoutSeconds": args.timeout, "maxObservations": args.max_observations, "runs": []},
+    }
+    try:
+        model, checks, suite = read_inputs(args.input)
+        case = suite.cases.get(args.case)
+        if case is None and not suite.cases:
+            case = next((Case(variant=v, plan=p) for v in suite.variants for p in suite.plans
+                         if v + p == args.case), None)
+        require(case is not None, f"unknown suite case {args.case}")
+        program = compile_model(model, checks, suite.plans[case.plan], "Generated" + case.plan)
+        policies = suite.variants[case.variant]
+        cfg = program.config(policies, case.inputs)
+        info = {"case": args.case, "variant": case.variant, "plan": case.plan,
+                "inputs": {**program.inputs, **case.inputs}, "policies": policies,
+                "module": program.metadata["module"], "moduleSha256": program.metadata["moduleSha256"],
+                "faultRules": program.metadata["faultRules"]}
+        report["model"] = info
+        if args.capture:
+            from .conformance_bench import Capture
+
+            require(model.version == 1 and set(program.inputs) ==
+                    {"initialStock", "initialBalance", "rejectConfirmation"}
+                    and case.variant in {"V2", "V3", "V4", "V6", "V7", "V8"},
+                    "order capture adapter is incompatible with this model")
+            capture = Capture(args.capture)
+            trace = capture.normalize("Step_RestartOrder" in program.mapping)
+            require(trace.implementation in {"V2", "V3", "V4", "V6", "V7", "V8"},
+                    "unsupported order implementation variant")
+        else:
+            trace = Trace.model_validate(read_json(args.trace))
+        report["run"] = {"id": trace.run, "saga": trace.saga, "implementation": trace.implementation,
+                         "provenance": trace.provenance}
+        report["business"]["observed"] = trace.business
+        report["ambiguities"] = trace.ambiguities
+        if args.inputs_from_trace:
+            require(trace.inputs.keys() == program.inputs.keys(), "capture input bindings are incomplete")
+            cfg = program.config(policies, trace.inputs)
+            info["inputs"] = trace.inputs
+        if args.normalized:
+            args.normalized.parent.mkdir(parents=True, exist_ok=True)
+            write_json(args.normalized, trace.model_dump(mode="json"))
+        require(trace.implementation == case.variant or args.compare_variant,
+                "implementation variant differs from the model. Use --compare-variant for an intentional comparison.")
+        mapping = read_json(args.map) if args.map else {"_metadata": program.metadata, **program.mapping}
+        report = check(program, cfg, trace, mapping, java=args.java, jar=args.jar, model_info=info,
+                       timeout=args.timeout, max_observations=args.max_observations, diagnose=not args.no_prefix)
+    except (ValueError, OSError, RuntimeError, KeyError, TypeError) as error:
+        report["issues"].append(str(error))
+    if args.out:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        json_path, markdown_path = report_paths(args.out)
+        write_json(json_path, report)
+        markdown_path.write_text(render_markdown(report), encoding="utf-8")
+    print(json.dumps(report, ensure_ascii=True, indent=2))
+    return EXITS[report["verdict"]]
+
+
 def main():
     parser = argparse.ArgumentParser(prog="python -m nomolint")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -137,6 +209,22 @@ def main():
     report.add_argument("--trace", type=Path, help="TLC JSON trace override")
     report.add_argument("--map", type=Path, help="source map override")
     report.add_argument("--out", type=Path, required=True, metavar="PREFIX")
+    conform = commands.add_parser("conformance", help="check execution observations against a generated IR case")
+    conform.add_argument("case", help="name from suite.json")
+    conform.add_argument("--input", type=Path, default=Path("model/ir"))
+    traces = conform.add_mutually_exclusive_group(required=True)
+    traces.add_argument("--trace", type=Path, help="normalized version 1 trace JSON")
+    traces.add_argument("--capture", type=Path, help="order bench directory with observations.json and service JSONL")
+    conform.add_argument("--normalized", type=Path, help="write the normalized trace to JSON")
+    conform.add_argument("--compare-variant", action="store_true", help="allow deliberate cross-variant checks")
+    conform.add_argument("--inputs-from-trace", action="store_true", help="bind model inputs from the capture")
+    conform.add_argument("--map", type=Path, help="validate and use an explicit source map")
+    conform.add_argument("--java", default=os.getenv("TLC_JAVA", "java"))
+    conform.add_argument("--jar", type=Path, default=os.getenv("TLA2TOOLS"))
+    conform.add_argument("--timeout", type=positive_seconds, default=90)
+    conform.add_argument("--max-observations", type=int, default=300)
+    conform.add_argument("--no-prefix", action="store_true", help="skip additional conflicting prefix searches")
+    conform.add_argument("--out", type=Path, metavar="PREFIX", help="write PREFIX.json and PREFIX.md")
     args = parser.parse_args()
     try:
         if args.command == "generate":
@@ -145,6 +233,8 @@ def main():
             args.out.mkdir(parents=True, exist_ok=True)
             for cls in (Model, Suite, Checks):
                 write_json(args.out / f"{cls.__name__.lower()}.schema.json", cls.export_schema())
+        elif args.command == "conformance":
+            return conformance_command(args)
         elif args.command == "report":
             from .tlc import inspect_output
             if args.result:

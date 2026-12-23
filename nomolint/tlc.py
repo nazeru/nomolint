@@ -128,7 +128,9 @@ def run_tlc(java, jar, module, config, keep_going=False, witness=None, trace=Non
             output = proc.stdout
             result = inspect_output(output, proc.returncode, witness)
         except subprocess.TimeoutExpired as error:
-            output = (error.stdout or b"").decode("utf-8", errors="replace")
+            output = error.stdout or ""
+            if isinstance(output, bytes):
+                output = output.decode("utf-8", errors="replace")
             result = inspect_output(output, None, witness, interrupted=f"TLC exceeded {timeout:g} s.")
         except OSError as error:
             output = ""

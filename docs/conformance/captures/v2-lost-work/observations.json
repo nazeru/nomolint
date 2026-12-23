@@ -1,0 +1,113 @@
+{
+  "capture_version": 1,
+  "run_id": "775511d8-740f-41ac-8aa5-371aee40af04",
+  "kind": "real",
+  "scenario": {
+    "scenario": "v2-lost-work",
+    "variant": "V2",
+    "faults": [
+      {
+        "action": "order.inventory.send",
+        "type": "drop_request",
+        "occurrence": 1
+      }
+    ]
+  },
+  "order_request": {
+    "sku": "book",
+    "quantity": 2,
+    "account_id": "alice",
+    "amount": 1000,
+    "reject_confirmation": false
+  },
+  "restarts": [],
+  "initial_http": {
+    "inventory": {
+      "stock": [
+        {
+          "sku": "book",
+          "available": 10
+        }
+      ],
+      "reservations": []
+    },
+    "payment": {
+      "accounts": [
+        {
+          "account_id": "alice",
+          "balance": 10000
+        }
+      ],
+      "charges": [],
+      "refunds": []
+    },
+    "order": {
+      "orders": [],
+      "outbox": []
+    }
+  },
+  "creation": {
+    "status": 202,
+    "body": {
+      "order_id": "9b70aa61-da7c-44c2-b050-a53f13bf3e8c",
+      "saga_id": "55d92eaf-0bdd-4857-85e9-c88a82add959",
+      "sku": "book",
+      "quantity": 2,
+      "account_id": "alice",
+      "amount": 1000,
+      "reject_confirmation": 0,
+      "status": "PENDING",
+      "phase": "reserve",
+      "dispatches": 0,
+      "reason": null
+    }
+  },
+  "final_http": {
+    "inventory": {
+      "stock": [
+        {
+          "sku": "book",
+          "available": 10
+        }
+      ],
+      "reservations": []
+    },
+    "payment": {
+      "accounts": [
+        {
+          "account_id": "alice",
+          "balance": 10000
+        }
+      ],
+      "charges": [],
+      "refunds": []
+    },
+    "order": {
+      "orders": [
+        {
+          "order_id": "9b70aa61-da7c-44c2-b050-a53f13bf3e8c",
+          "saga_id": "55d92eaf-0bdd-4857-85e9-c88a82add959",
+          "sku": "book",
+          "quantity": 2,
+          "account_id": "alice",
+          "amount": 1000,
+          "reject_confirmation": 0,
+          "status": "PENDING",
+          "phase": "reserve",
+          "dispatches": 1,
+          "reason": null
+        }
+      ],
+      "outbox": [
+        {
+          "operation_id": "55d92eaf-0bdd-4857-85e9-c88a82add959:reserve",
+          "order_id": "9b70aa61-da7c-44c2-b050-a53f13bf3e8c",
+          "step": "reserve",
+          "status": "CLAIMED"
+        }
+      ]
+    }
+  },
+  "complete": true,
+  "quiescent": true
+}
