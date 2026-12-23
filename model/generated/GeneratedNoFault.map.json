@@ -1,4 +1,161 @@
 {
+  "_metadata": {
+    "module": "GeneratedNoFault",
+    "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+    "faultRules": [],
+    "variables": {
+      "status": {
+        "owner": "order",
+        "storage": "durable"
+      },
+      "phase": {
+        "owner": "order",
+        "storage": "durable"
+      },
+      "dispatches": {
+        "owner": "order",
+        "storage": "durable"
+      },
+      "reserveIntent": {
+        "owner": "order",
+        "storage": "durable"
+      },
+      "chargeIntent": {
+        "owner": "order",
+        "storage": "durable"
+      },
+      "worker": {
+        "owner": "order",
+        "storage": "volatile"
+      },
+      "attempt": {
+        "owner": "order",
+        "storage": "volatile"
+      },
+      "raw": {
+        "owner": "order",
+        "storage": "volatile"
+      },
+      "observation": {
+        "owner": "order",
+        "storage": "volatile"
+      },
+      "stock": {
+        "owner": "inventory",
+        "storage": "durable"
+      },
+      "reservation": {
+        "owner": "inventory",
+        "storage": "durable"
+      },
+      "reserveReceipt": {
+        "owner": "inventory",
+        "storage": "durable"
+      },
+      "inventoryPc": {
+        "owner": "inventory",
+        "storage": "volatile"
+      },
+      "reserveExchange": {
+        "owner": "inventory",
+        "storage": "volatile"
+      },
+      "reserveOutcome": {
+        "owner": "inventory",
+        "storage": "volatile"
+      },
+      "balance": {
+        "owner": "payment",
+        "storage": "durable"
+      },
+      "charges": {
+        "owner": "payment",
+        "storage": "durable"
+      },
+      "chargeReceipt": {
+        "owner": "payment",
+        "storage": "durable"
+      },
+      "paymentPc": {
+        "owner": "payment",
+        "storage": "volatile"
+      },
+      "chargeExchange": {
+        "owner": "payment",
+        "storage": "volatile"
+      },
+      "chargeOutcome": {
+        "owner": "payment",
+        "storage": "volatile"
+      },
+      "chargeReceiptReplayed": {
+        "owner": "payment",
+        "storage": "monitor"
+      },
+      "request": {
+        "owner": "network",
+        "storage": "channel"
+      },
+      "response": {
+        "owner": "network",
+        "storage": "channel"
+      },
+      "suppressedExchange": {
+        "owner": "network",
+        "storage": "channel"
+      },
+      "reason": {
+        "owner": "order",
+        "storage": "durable"
+      },
+      "refunds": {
+        "owner": "payment",
+        "storage": "durable"
+      },
+      "releaseOperationId": {
+        "owner": "inventory",
+        "storage": "durable"
+      },
+      "refundIntent": {
+        "owner": "order",
+        "storage": "durable"
+      },
+      "refundReceipt": {
+        "owner": "payment",
+        "storage": "durable"
+      },
+      "refundExchange": {
+        "owner": "payment",
+        "storage": "volatile"
+      },
+      "refundOutcome": {
+        "owner": "payment",
+        "storage": "volatile"
+      },
+      "releaseIntent": {
+        "owner": "order",
+        "storage": "durable"
+      },
+      "releaseReceipt": {
+        "owner": "inventory",
+        "storage": "durable"
+      },
+      "releaseExchange": {
+        "owner": "inventory",
+        "storage": "volatile"
+      },
+      "releaseOutcome": {
+        "owner": "inventory",
+        "storage": "volatile"
+      },
+      "lossesLeft": {
+        "storage": "system"
+      }
+    },
+    "observations": [
+      "observation"
+    ]
+  },
   "Step_CreateOrder": {
     "ir_action": "CreateOrder",
     "owner": "order",

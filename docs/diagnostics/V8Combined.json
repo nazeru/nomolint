@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "scope": "formal_model",
+  "applicationViolationProven": false,
+  "module": "GeneratedCombined",
+  "artifacts": {
+    "module": "GeneratedCombined.tla",
+    "config": "V8Combined.cfg",
+    "map": "GeneratedCombined.map.json"
+  },
+  "configuration": {
+    "specification": "Spec",
+    "constants": {
+      "initialStock": {
+        "operator": "=",
+        "value": "10"
+      },
+      "initialBalance": {
+        "operator": "=",
+        "value": "10000"
+      },
+      "rejectConfirmation": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "idempotentCharge": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "assumeTimeoutFailed": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "refundOnRejection": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "atomicCreation": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "claimOnce": {
+        "operator": "=",
+        "value": "FALSE"
+      }
+    },
+    "invariants": [
+      "TypeOK",
+      "Check_PaymentConsistency",
+      "Check_InventoryConsistency",
+      "Check_NoDoubleCharge",
+      "Check_NonNegativeStock",
+      "Check_CompensationConsistency",
+      "Check_NoDoubleRefund",
+      "Check_NonNegativeBalance",
+      "Check_StockConservation",
+      "Check_BalanceConservation",
+      "Check_EffectIdentity",
+      "Check_RefundLink"
+    ],
+    "properties": []
+  },
+  "provenance": {},
+  "faultRules": [
+    {
+      "rule": "F1",
+      "budget": 2,
+      "boundaries": [
+        "ReserveFirst",
+        "ChargeFirst"
+      ],
+      "counter": "requestsLeft",
+      "limit": "requestBudget"
+    },
+    {
+      "rule": "F2",
+      "budget": 1,
+      "boundaries": [
+        "CommitCharge"
+      ],
+      "counter": "lossesLeft",
+      "limit": "faultBudget"
+    },
+    {
+      "rule": "F3",
+      "budget": 1,
+      "boundaries": [
+        "AfterCreation"
+      ],
+      "counter": "crashesLeft",
+      "limit": "crashBudget"
+    }
+  ],
+  "observationVariables": [
+    "observation"
+  ],
+  "verdict": "passed",
+  "properties": [],
+  "tlc": {
+    "status": "passed",
+    "reports": {},
+    "exitCode": 0,
+    "exhaustive": true,
+    "generated": 236,
+    "distinct": 220,
+    "queued": 0,
+    "tlcElapsed": "09s",
+    "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+    "seconds": 9.468,
+    "args": [
+      "-workers",
+      "1",
+      "-fp",
+      "0",
+      "-seed",
+      "1",
+      "-noGenerateSpecTE",
+      "-config",
+      "V8Combined.cfg",
+      "-dumpTrace",
+      "json",
+      "trace.json",
+      "GeneratedCombined.tla"
+    ],
+    "moduleSha256": "0d6e463aee878230e68c8a2f1ef2eeec90e2933ac28ee47808ad91322b036bd9",
+    "configSha256": "25160dc389ee2aece2845152d047a8b9e22e78d8d1bf14e29ed4ce9ecc0b5b8d"
+  },
+  "trace": null,
+  "firstInvariantFailure": null,
+  "issues": []
+}

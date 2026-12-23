@@ -1,0 +1,511 @@
+{
+  "version": 1,
+  "scope": "formal_model",
+  "applicationViolationProven": false,
+  "module": "GeneratedCreationCrash",
+  "artifacts": {
+    "module": "GeneratedCreationCrash.tla",
+    "config": "V4CreationCrash.work.cfg",
+    "map": "GeneratedCreationCrash.map.json",
+    "trace": "V4CreationCrash.work.trace.json"
+  },
+  "configuration": {
+    "specification": "Spec",
+    "constants": {
+      "initialStock": {
+        "operator": "=",
+        "value": "10"
+      },
+      "initialBalance": {
+        "operator": "=",
+        "value": "10000"
+      },
+      "rejectConfirmation": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "idempotentCharge": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "assumeTimeoutFailed": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "refundOnRejection": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "atomicCreation": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "claimOnce": {
+        "operator": "=",
+        "value": "FALSE"
+      }
+    },
+    "invariants": [
+      "WorkAvailable"
+    ],
+    "properties": []
+  },
+  "provenance": {},
+  "faultRules": [
+    {
+      "rule": "F3",
+      "budget": 1,
+      "boundaries": [
+        "AfterCreation",
+        "BetweenCommits"
+      ],
+      "counter": "crashesLeft",
+      "limit": "crashBudget"
+    }
+  ],
+  "observationVariables": [
+    "observation"
+  ],
+  "verdict": "work_unavailable",
+  "properties": [
+    {
+      "name": "WorkAvailable",
+      "kind": "work_unavailable",
+      "reports": 1,
+      "definition": "WorkAvailable == (Created /\\ ~Terminal) => ENABLED <<Work>>_vars"
+    }
+  ],
+  "tlc": {
+    "status": "violated",
+    "reports": {
+      "WorkAvailable": 1
+    },
+    "exitCode": 12,
+    "exhaustive": false,
+    "generated": 6,
+    "distinct": 6,
+    "queued": 1,
+    "tlcElapsed": "08s",
+    "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+    "seconds": 9.469,
+    "args": [
+      "-workers",
+      "1",
+      "-fp",
+      "0",
+      "-seed",
+      "1",
+      "-noGenerateSpecTE",
+      "-config",
+      "V4CreationCrash.work.cfg",
+      "-dumpTrace",
+      "json",
+      "trace.json",
+      "GeneratedCreationCrash.tla"
+    ],
+    "moduleSha256": "34e0e80d45ddf93b9564571c078247631d072c62b65d9f56c2e18e9385e9f0e0",
+    "configSha256": "5f88d4d4574b26daa785f59c4de4d2e1ea9279d72f00271a6f82f987ee28fa09",
+    "trace": "V4CreationCrash.work.trace.json",
+    "traceSha256": "54a1f14da455fc31149e697f2b08a39d1443a1a21ea70c1184e406196c2dafb8"
+  },
+  "trace": {
+    "initialState": {
+      "number": 1,
+      "values": {
+        "phase": "new",
+        "charges": [],
+        "reserveExchange": {
+          "operationId": "",
+          "attempt": 0,
+          "generation": 0
+        },
+        "crashesLeft": 1,
+        "request": {
+          "operationId": "",
+          "attempt": 0,
+          "generation": 0
+        },
+        "stock": 10,
+        "reserveOutcome": "None",
+        "raw": {
+          "exchange": {
+            "operationId": "",
+            "attempt": 0,
+            "generation": 0
+          },
+          "outcome": "None"
+        },
+        "runningOrder": true,
+        "refundOutcome": "None",
+        "chargeOutcome": "None",
+        "reserveReceipt": "None",
+        "refunds": [],
+        "armedCreateWithoutIntent": false,
+        "paymentPc": "idle",
+        "response": {
+          "exchange": {
+            "operationId": "",
+            "attempt": 0,
+            "generation": 0
+          },
+          "outcome": "None"
+        },
+        "reservation": {
+          "quantity": 0,
+          "operationId": "",
+          "sku": ""
+        },
+        "dispatches": 0,
+        "suppressedExchange": {
+          "operationId": "",
+          "attempt": 0,
+          "generation": 0
+        },
+        "refundReceipt": "None",
+        "chargeReceipt": "None",
+        "releaseOutcome": "None",
+        "refundExchange": {
+          "operationId": "",
+          "attempt": 0,
+          "generation": 0
+        },
+        "refundIntent": "ABSENT",
+        "releaseOperationId": "",
+        "reserveIntent": "ABSENT",
+        "inventoryPc": "idle",
+        "releaseIntent": "ABSENT",
+        "generationOrder": 0,
+        "chargeExchange": {
+          "operationId": "",
+          "attempt": 0,
+          "generation": 0
+        },
+        "releaseReceipt": "None",
+        "releaseExchange": {
+          "operationId": "",
+          "attempt": 0,
+          "generation": 0
+        },
+        "chargeReceiptReplayed": false,
+        "armedCreateOrder": false,
+        "worker": "idle",
+        "chargeIntent": "ABSENT",
+        "status": "ABSENT",
+        "balance": 10000,
+        "reason": "None",
+        "attempt": {
+          "operationId": "",
+          "attempt": 0,
+          "generation": 0
+        },
+        "lossesLeft": 0,
+        "observation": "None"
+      }
+    },
+    "lastState": 4,
+    "transitions": [
+      {
+        "index": 1,
+        "fromState": 1,
+        "toState": 2,
+        "kind": "action",
+        "action": "Step_CreateWithoutIntent",
+        "binding": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "order.create.commit",
+              "file": "services/order/repository.py",
+              "function": "Orders.create"
+            }
+          ],
+          "owner": "order",
+          "boundary": "commit",
+          "ir_action": "CreateWithoutIntent",
+          "atomic_group": "O1a",
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "armedCreateWithoutIntent",
+            "storage": "system",
+            "owner": "order",
+            "before": false,
+            "after": true,
+            "observation": false
+          },
+          {
+            "variable": "phase",
+            "owner": "order",
+            "storage": "durable",
+            "before": "new",
+            "after": "reserve",
+            "observation": false
+          },
+          {
+            "variable": "status",
+            "owner": "order",
+            "storage": "durable",
+            "before": "ABSENT",
+            "after": "PENDING",
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "idle",
+            "after": "writingIntent",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 142,
+          "beginColumn": 5,
+          "endLine": 150,
+          "endColumn": 523,
+          "module": "GeneratedCreationCrash"
+        }
+      },
+      {
+        "index": 2,
+        "fromState": 2,
+        "toState": 3,
+        "kind": "action",
+        "action": "Step_CrashBetweenCommits",
+        "binding": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "order.create.between_order_and_outbox",
+              "file": "services/order/repository.py",
+              "function": "Orders.create"
+            }
+          ],
+          "owner": "order",
+          "boundary": "between_commits",
+          "ir_action": "CrashBetweenCommits",
+          "atomic_group": null,
+          "abstract": true
+        },
+        "changes": [
+          {
+            "variable": "armedCreateWithoutIntent",
+            "storage": "system",
+            "owner": "order",
+            "before": true,
+            "after": false,
+            "observation": false
+          },
+          {
+            "variable": "crashesLeft",
+            "storage": "system",
+            "before": 1,
+            "after": 0,
+            "observation": false
+          },
+          {
+            "variable": "runningOrder",
+            "storage": "system",
+            "owner": "order",
+            "before": true,
+            "after": false,
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "writingIntent",
+            "after": "idle",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 578,
+          "beginColumn": 5,
+          "endLine": 590,
+          "endColumn": 484,
+          "module": "GeneratedCreationCrash"
+        },
+        "injection": {
+          "rule": "F3",
+          "boundary": "between_commits",
+          "site": "BetweenCommits",
+          "anchor": {
+            "relation": "after",
+            "ir_action": "CreateWithoutIntent",
+            "binding": {
+              "status": "mapped",
+              "sources": [
+                {
+                  "action_id": "order.create.commit",
+                  "file": "services/order/repository.py",
+                  "function": "Orders.create"
+                }
+              ],
+              "owner": "order",
+              "boundary": "commit",
+              "ir_action": "CreateWithoutIntent",
+              "atomic_group": "O1a",
+              "abstract": false
+            }
+          }
+        }
+      },
+      {
+        "index": 3,
+        "fromState": 3,
+        "toState": 4,
+        "kind": "action",
+        "action": "Step_RestartOrder",
+        "binding": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "order.process.start",
+              "file": "common/runtime.py",
+              "function": "Trial.start"
+            }
+          ],
+          "owner": "order",
+          "boundary": "restart",
+          "ir_action": "RestartOrder",
+          "atomic_group": null,
+          "abstract": true
+        },
+        "changes": [
+          {
+            "variable": "generationOrder",
+            "storage": "system",
+            "owner": "order",
+            "before": 0,
+            "after": 1,
+            "observation": false
+          },
+          {
+            "variable": "runningOrder",
+            "storage": "system",
+            "owner": "order",
+            "before": false,
+            "after": true,
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 570,
+          "beginColumn": 5,
+          "endLine": 575,
+          "endColumn": 515,
+          "module": "GeneratedCreationCrash"
+        },
+        "injection": {
+          "rule": "F3",
+          "boundary": "restart"
+        }
+      }
+    ],
+    "lastDurableValues": [
+      {
+        "variable": "balance",
+        "owner": "payment",
+        "value": 10000
+      },
+      {
+        "variable": "chargeIntent",
+        "owner": "order",
+        "value": "ABSENT"
+      },
+      {
+        "variable": "chargeReceipt",
+        "owner": "payment",
+        "value": "None"
+      },
+      {
+        "variable": "charges",
+        "owner": "payment",
+        "value": []
+      },
+      {
+        "variable": "dispatches",
+        "owner": "order",
+        "value": 0
+      },
+      {
+        "variable": "phase",
+        "owner": "order",
+        "value": "reserve"
+      },
+      {
+        "variable": "reason",
+        "owner": "order",
+        "value": "None"
+      },
+      {
+        "variable": "refundIntent",
+        "owner": "order",
+        "value": "ABSENT"
+      },
+      {
+        "variable": "refundReceipt",
+        "owner": "payment",
+        "value": "None"
+      },
+      {
+        "variable": "refunds",
+        "owner": "payment",
+        "value": []
+      },
+      {
+        "variable": "releaseIntent",
+        "owner": "order",
+        "value": "ABSENT"
+      },
+      {
+        "variable": "releaseOperationId",
+        "owner": "inventory",
+        "value": ""
+      },
+      {
+        "variable": "releaseReceipt",
+        "owner": "inventory",
+        "value": "None"
+      },
+      {
+        "variable": "reservation",
+        "owner": "inventory",
+        "value": {
+          "quantity": 0,
+          "operationId": "",
+          "sku": ""
+        }
+      },
+      {
+        "variable": "reserveIntent",
+        "owner": "order",
+        "value": "ABSENT"
+      },
+      {
+        "variable": "reserveReceipt",
+        "owner": "inventory",
+        "value": "None"
+      },
+      {
+        "variable": "status",
+        "owner": "order",
+        "value": "PENDING"
+      },
+      {
+        "variable": "stock",
+        "owner": "inventory",
+        "value": 10
+      }
+    ]
+  },
+  "firstInvariantFailure": {
+    "property": "WorkAvailable",
+    "state": 4,
+    "transition": 3
+  },
+  "issues": []
+}

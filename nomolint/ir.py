@@ -94,6 +94,11 @@ class CrashSite(Schema):
     hook: Source | Synthetic
 
 
+class Provenance(Schema):
+    repository: str | None = None
+    commit: str | None = None
+
+
 class Model(Schema):
     version: int = Field(ge=1, le=1)
     participants: list[Name] = Field(min_length=1)
@@ -104,10 +109,12 @@ class Model(Schema):
     inputs: dict[Name, Scalar] = Field(default_factory=dict)
     policies: list[Name]
     variables: dict[Name, Variable] = Field(min_length=1)
+    observations: list[Name] = Field(default_factory=list)
     actions: dict[Label, Action] = Field(min_length=1)
     sites: dict[Label, RequestSite | CrashSite] = Field(default_factory=dict)
     restarts: dict[Name, Source | Synthetic] = Field(default_factory=dict)
     projection: dict[Name, Value] = Field(min_length=1)
+    provenance: Provenance | None = None
 
 
 class Progress(Schema):

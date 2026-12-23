@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "observations": ["observation"],
   "participants": ["order", "inventory", "payment", "network"],
   "enums": {
     "Status": ["ABSENT", "PENDING", "COMPENSATING", "CONFIRMED", "CANCELLED"],

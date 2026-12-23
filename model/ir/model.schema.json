@@ -213,6 +213,37 @@
         }
       ]
     },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "repository": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Repository"
+        },
+        "commit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Commit"
+        }
+      },
+      "title": "Provenance",
+      "type": "object"
+    },
     "RequestSite": {
       "additionalProperties": false,
       "properties": {
@@ -485,6 +516,14 @@
       "type": "object",
       "additionalProperties": false
     },
+    "observations": {
+      "items": {
+        "pattern": "^[a-z][A-Za-z0-9]*$",
+        "type": "string"
+      },
+      "title": "Observations",
+      "type": "array"
+    },
     "actions": {
       "minProperties": 1,
       "patternProperties": {
@@ -540,6 +579,17 @@
       "title": "Projection",
       "type": "object",
       "additionalProperties": false
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Provenance"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     }
   },
   "required": [

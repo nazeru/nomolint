@@ -1,0 +1,728 @@
+{
+  "version": 1,
+  "scope": "formal_model",
+  "applicationViolationProven": false,
+  "module": "GeneratedAckLoss",
+  "artifacts": {
+    "module": "GeneratedAckLoss.tla",
+    "config": "RepeatAckLoss.cfg",
+    "map": "GeneratedAckLoss.map.json",
+    "trace": "RepeatAckLoss.trace.json"
+  },
+  "configuration": {
+    "specification": "Spec",
+    "constants": {
+      "rememberDecision": {
+        "operator": "=",
+        "value": "FALSE"
+      }
+    },
+    "invariants": [
+      "TypeOK",
+      "Check_UniqueSeat",
+      "Check_GrantBacked"
+    ],
+    "properties": []
+  },
+  "provenance": {},
+  "faultRules": [
+    {
+      "rule": "F2",
+      "budget": 1,
+      "boundaries": [
+        "AllocateSeat"
+      ],
+      "counter": "lossesLeft",
+      "limit": "faultBudget"
+    }
+  ],
+  "observationVariables": [
+    "caller"
+  ],
+  "verdict": "safety_violation",
+  "properties": [
+    {
+      "name": "Check_UniqueSeat",
+      "kind": "safety_violation",
+      "reports": 1,
+      "definition": "Check_UniqueSeat == (Cardinality({business.assignments[idx_0].seat : idx_0 \\in DOMAIN business.assignments}) = Len(business.assignments))"
+    }
+  ],
+  "tlc": {
+    "status": "violated",
+    "reports": {
+      "Check_UniqueSeat": 1
+    },
+    "exitCode": 12,
+    "exhaustive": false,
+    "generated": 15,
+    "distinct": 14,
+    "queued": 0,
+    "tlcElapsed": "08s",
+    "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+    "seconds": 9.203,
+    "args": [
+      "-workers",
+      "1",
+      "-fp",
+      "0",
+      "-seed",
+      "1",
+      "-noGenerateSpecTE",
+      "-config",
+      "RepeatAckLoss.cfg",
+      "-dumpTrace",
+      "json",
+      "trace.json",
+      "GeneratedAckLoss.tla"
+    ],
+    "moduleSha256": "28f7b833ad7e98bad49f9b90308985483991323063c9aef6813e8f9e22c42cf8",
+    "configSha256": "6d45ed5c004f930bcc5d23e970cda9e6bfaf09f05bb4553dc78da4907bc92105",
+    "trace": "RepeatAckLoss.trace.json",
+    "traceSha256": "3d95db3ea05e77a6a2fa932688c05787c5b3d957ae050b2af57e27cb03bd436e"
+  },
+  "trace": {
+    "initialState": {
+      "number": 1,
+      "values": {
+        "pending": {
+          "key": "",
+          "attempt": 0
+        },
+        "savedKey": "",
+        "request": {
+          "key": "",
+          "attempt": 0
+        },
+        "accessState": "REQUESTED",
+        "caller": "ready",
+        "reply": {
+          "key": "",
+          "attempt": 0
+        },
+        "ack": {
+          "key": "",
+          "attempt": 0
+        },
+        "lossesLeft": 1,
+        "lost": {
+          "key": "",
+          "attempt": 0
+        },
+        "handler": "idle",
+        "assignments": [],
+        "incoming": {
+          "key": "",
+          "attempt": 0
+        }
+      }
+    },
+    "lastState": 10,
+    "transitions": [
+      {
+        "index": 1,
+        "fromState": 1,
+        "toState": 2,
+        "kind": "action",
+        "action": "Step_RequestSeat",
+        "binding": {
+          "status": "synthetic",
+          "sources": [
+            {
+              "action_id": "access.request",
+              "origin": "synthetic"
+            }
+          ],
+          "owner": "access",
+          "boundary": "send",
+          "ir_action": "RequestSeat",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "caller",
+            "owner": "access",
+            "storage": "volatile",
+            "before": "ready",
+            "after": "waiting",
+            "observation": true
+          },
+          {
+            "variable": "pending",
+            "owner": "access",
+            "storage": "volatile",
+            "before": {
+              "key": "",
+              "attempt": 0
+            },
+            "after": {
+              "key": "grant:17",
+              "attempt": 1
+            },
+            "observation": false
+          },
+          {
+            "variable": "request",
+            "owner": "network",
+            "storage": "channel",
+            "before": {
+              "key": "",
+              "attempt": 0
+            },
+            "after": {
+              "key": "grant:17",
+              "attempt": 1
+            },
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 57,
+          "beginColumn": 5,
+          "endLine": 62,
+          "endColumn": 104,
+          "module": "GeneratedAckLoss"
+        }
+      },
+      {
+        "index": 2,
+        "fromState": 2,
+        "toState": 3,
+        "kind": "action",
+        "action": "Step_TakeRequest",
+        "binding": {
+          "status": "synthetic",
+          "sources": [
+            {
+              "action_id": "allocator.receive",
+              "origin": "synthetic"
+            }
+          ],
+          "owner": "allocator",
+          "boundary": "receive",
+          "ir_action": "TakeRequest",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "handler",
+            "owner": "allocator",
+            "storage": "volatile",
+            "before": "idle",
+            "after": "received",
+            "observation": false
+          },
+          {
+            "variable": "incoming",
+            "owner": "allocator",
+            "storage": "volatile",
+            "before": {
+              "key": "",
+              "attempt": 0
+            },
+            "after": {
+              "key": "grant:17",
+              "attempt": 1
+            },
+            "observation": false
+          },
+          {
+            "variable": "request",
+            "owner": "network",
+            "storage": "channel",
+            "before": {
+              "key": "grant:17",
+              "attempt": 1
+            },
+            "after": {
+              "key": "",
+              "attempt": 0
+            },
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 65,
+          "beginColumn": 5,
+          "endLine": 70,
+          "endColumn": 102,
+          "module": "GeneratedAckLoss"
+        }
+      },
+      {
+        "index": 3,
+        "fromState": 3,
+        "toState": 4,
+        "kind": "action",
+        "action": "Step_AllocateSeat",
+        "binding": {
+          "status": "synthetic",
+          "sources": [
+            {
+              "action_id": "allocator.allocate",
+              "origin": "synthetic"
+            }
+          ],
+          "owner": "allocator",
+          "boundary": "command_commit",
+          "ir_action": "AllocateSeat",
+          "atomic_group": "Allocation",
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "assignments",
+            "owner": "allocator",
+            "storage": "durable",
+            "before": [],
+            "after": [
+              {
+                "key": "grant:17",
+                "serial": 1,
+                "seat": "editor-1",
+                "user": "mira"
+              }
+            ],
+            "observation": false
+          },
+          {
+            "variable": "handler",
+            "owner": "allocator",
+            "storage": "volatile",
+            "before": "received",
+            "after": "committed",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 73,
+          "beginColumn": 5,
+          "endLine": 78,
+          "endColumn": 98,
+          "module": "GeneratedAckLoss"
+        }
+      },
+      {
+        "index": 4,
+        "fromState": 4,
+        "toState": 5,
+        "kind": "action",
+        "action": "Step_DropAfterAllocateSeat",
+        "binding": {
+          "status": "synthetic",
+          "sources": [
+            {
+              "action_id": "allocator.allocate",
+              "origin": "synthetic"
+            }
+          ],
+          "owner": "allocator",
+          "boundary": "post_commit_pre_reply",
+          "ir_action": "DropAfterAllocateSeat",
+          "atomic_group": null,
+          "abstract": true
+        },
+        "changes": [
+          {
+            "variable": "handler",
+            "owner": "allocator",
+            "storage": "volatile",
+            "before": "committed",
+            "after": "idle",
+            "observation": false
+          },
+          {
+            "variable": "incoming",
+            "owner": "allocator",
+            "storage": "volatile",
+            "before": {
+              "key": "grant:17",
+              "attempt": 1
+            },
+            "after": {
+              "key": "",
+              "attempt": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "lossesLeft",
+            "storage": "system",
+            "before": 1,
+            "after": 0,
+            "observation": false
+          },
+          {
+            "variable": "lost",
+            "owner": "network",
+            "storage": "channel",
+            "before": {
+              "key": "",
+              "attempt": 0
+            },
+            "after": {
+              "key": "grant:17",
+              "attempt": 1
+            },
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 132,
+          "beginColumn": 5,
+          "endLine": 142,
+          "endColumn": 93,
+          "module": "GeneratedAckLoss"
+        },
+        "injection": {
+          "rule": "F2",
+          "boundary": "post_commit_pre_reply",
+          "anchor": {
+            "relation": "after",
+            "ir_action": "AllocateSeat",
+            "binding": {
+              "status": "synthetic",
+              "sources": [
+                {
+                  "action_id": "allocator.allocate",
+                  "origin": "synthetic"
+                }
+              ],
+              "owner": "allocator",
+              "boundary": "command_commit",
+              "ir_action": "AllocateSeat",
+              "atomic_group": "Allocation",
+              "abstract": false
+            }
+          }
+        }
+      },
+      {
+        "index": 5,
+        "fromState": 5,
+        "toState": 6,
+        "kind": "action",
+        "action": "Step_Timeout",
+        "binding": {
+          "status": "synthetic",
+          "sources": [
+            {
+              "action_id": "access.timeout",
+              "origin": "synthetic"
+            }
+          ],
+          "owner": "access",
+          "boundary": "timeout",
+          "ir_action": "Timeout",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "caller",
+            "owner": "access",
+            "storage": "volatile",
+            "before": "waiting",
+            "after": "unknown",
+            "observation": true
+          },
+          {
+            "variable": "lost",
+            "owner": "network",
+            "storage": "channel",
+            "before": {
+              "key": "grant:17",
+              "attempt": 1
+            },
+            "after": {
+              "key": "",
+              "attempt": 0
+            },
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 95,
+          "beginColumn": 5,
+          "endLine": 99,
+          "endColumn": 116,
+          "module": "GeneratedAckLoss"
+        }
+      },
+      {
+        "index": 6,
+        "fromState": 6,
+        "toState": 7,
+        "kind": "action",
+        "action": "Step_Retry",
+        "binding": {
+          "status": "synthetic",
+          "sources": [
+            {
+              "action_id": "access.retry",
+              "origin": "synthetic"
+            }
+          ],
+          "owner": "access",
+          "boundary": "local",
+          "ir_action": "Retry",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "caller",
+            "owner": "access",
+            "storage": "volatile",
+            "before": "unknown",
+            "after": "ready",
+            "observation": true
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 102,
+          "beginColumn": 5,
+          "endLine": 104,
+          "endColumn": 122,
+          "module": "GeneratedAckLoss"
+        }
+      },
+      {
+        "index": 7,
+        "fromState": 7,
+        "toState": 8,
+        "kind": "action",
+        "action": "Step_RequestSeat",
+        "binding": {
+          "status": "synthetic",
+          "sources": [
+            {
+              "action_id": "access.request",
+              "origin": "synthetic"
+            }
+          ],
+          "owner": "access",
+          "boundary": "send",
+          "ir_action": "RequestSeat",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "caller",
+            "owner": "access",
+            "storage": "volatile",
+            "before": "ready",
+            "after": "waiting",
+            "observation": true
+          },
+          {
+            "variable": "pending",
+            "owner": "access",
+            "storage": "volatile",
+            "before": {
+              "key": "grant:17",
+              "attempt": 1
+            },
+            "after": {
+              "key": "grant:17",
+              "attempt": 2
+            },
+            "observation": false
+          },
+          {
+            "variable": "request",
+            "owner": "network",
+            "storage": "channel",
+            "before": {
+              "key": "",
+              "attempt": 0
+            },
+            "after": {
+              "key": "grant:17",
+              "attempt": 2
+            },
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 57,
+          "beginColumn": 5,
+          "endLine": 62,
+          "endColumn": 104,
+          "module": "GeneratedAckLoss"
+        }
+      },
+      {
+        "index": 8,
+        "fromState": 8,
+        "toState": 9,
+        "kind": "action",
+        "action": "Step_TakeRequest",
+        "binding": {
+          "status": "synthetic",
+          "sources": [
+            {
+              "action_id": "allocator.receive",
+              "origin": "synthetic"
+            }
+          ],
+          "owner": "allocator",
+          "boundary": "receive",
+          "ir_action": "TakeRequest",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "handler",
+            "owner": "allocator",
+            "storage": "volatile",
+            "before": "idle",
+            "after": "received",
+            "observation": false
+          },
+          {
+            "variable": "incoming",
+            "owner": "allocator",
+            "storage": "volatile",
+            "before": {
+              "key": "",
+              "attempt": 0
+            },
+            "after": {
+              "key": "grant:17",
+              "attempt": 2
+            },
+            "observation": false
+          },
+          {
+            "variable": "request",
+            "owner": "network",
+            "storage": "channel",
+            "before": {
+              "key": "grant:17",
+              "attempt": 2
+            },
+            "after": {
+              "key": "",
+              "attempt": 0
+            },
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 65,
+          "beginColumn": 5,
+          "endLine": 70,
+          "endColumn": 102,
+          "module": "GeneratedAckLoss"
+        }
+      },
+      {
+        "index": 9,
+        "fromState": 9,
+        "toState": 10,
+        "kind": "action",
+        "action": "Step_AllocateSeat",
+        "binding": {
+          "status": "synthetic",
+          "sources": [
+            {
+              "action_id": "allocator.allocate",
+              "origin": "synthetic"
+            }
+          ],
+          "owner": "allocator",
+          "boundary": "command_commit",
+          "ir_action": "AllocateSeat",
+          "atomic_group": "Allocation",
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "assignments",
+            "owner": "allocator",
+            "storage": "durable",
+            "before": [
+              {
+                "key": "grant:17",
+                "serial": 1,
+                "seat": "editor-1",
+                "user": "mira"
+              }
+            ],
+            "after": [
+              {
+                "key": "grant:17",
+                "serial": 1,
+                "seat": "editor-1",
+                "user": "mira"
+              },
+              {
+                "key": "grant:17",
+                "serial": 2,
+                "seat": "editor-1",
+                "user": "mira"
+              }
+            ],
+            "observation": false
+          },
+          {
+            "variable": "handler",
+            "owner": "allocator",
+            "storage": "volatile",
+            "before": "received",
+            "after": "committed",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 73,
+          "beginColumn": 5,
+          "endLine": 78,
+          "endColumn": 98,
+          "module": "GeneratedAckLoss"
+        }
+      }
+    ],
+    "lastDurableValues": [
+      {
+        "variable": "accessState",
+        "owner": "access",
+        "value": "REQUESTED"
+      },
+      {
+        "variable": "assignments",
+        "owner": "allocator",
+        "value": [
+          {
+            "key": "grant:17",
+            "serial": 1,
+            "seat": "editor-1",
+            "user": "mira"
+          },
+          {
+            "key": "grant:17",
+            "serial": 2,
+            "seat": "editor-1",
+            "user": "mira"
+          }
+        ]
+      },
+      {
+        "variable": "savedKey",
+        "owner": "allocator",
+        "value": ""
+      }
+    ]
+  },
+  "firstInvariantFailure": {
+    "property": "Check_UniqueSeat",
+    "state": 10,
+    "transition": 9
+  },
+  "issues": []
+}

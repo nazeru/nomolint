@@ -1,5 +1,6 @@
 import argparse
 import json
+import math
 import os
 from pathlib import Path
 
@@ -33,7 +34,8 @@ def generate(folder, out):
         program = compile_model(model, checks, settings, module)
         programs[plan] = program
         files[module + ".tla"] = program.tla
-        files[module + ".map.json"] = json.dumps(program.mapping, indent=2) + "\n"
+        files[module + ".map.json"] = json.dumps({"_metadata": program.metadata, **program.mapping},
+                                                  indent=2) + "\n"
     if not suite.cases:
         unique(v + p for v in suite.variants for p in suite.plans)
         suite.cases = {v + p: Case(variant=v, plan=p) for v in suite.variants for p in suite.plans}
@@ -54,6 +56,56 @@ def generate(folder, out):
     return suite.cases
 
 
+def report_paths(prefix):
+    return tuple(prefix.with_name(prefix.name + suffix) for suffix in (".json", ".md"))
+
+
+def require_distinct_paths(outputs, inputs):
+    resolved = [path.resolve() for path in outputs if path is not None]
+    require(len(resolved) == len(set(resolved)), "output files must have different paths")
+    require(not set(resolved).intersection(path.resolve() for path in inputs if path is not None),
+            "an output path would overwrite an input")
+
+
+def report_files(result, module, config, out, trace=None, source_map=None):
+    from .report import build_report, render_markdown
+
+    issues = []
+
+    def optional_json(path, label):
+        if path is None:
+            return None
+        try:
+            data = json.loads(path.read_bytes())
+            require(isinstance(data, dict), "expected a JSON object")
+            if label == "source map":
+                require(isinstance(data.get("_metadata", {}), dict), "expected _metadata to be an object")
+            return data
+        except (ValueError, OSError) as error:
+            issues.append(f"Could not read {label} {path.name}: {error}")
+            return None
+
+    source_map = source_map or module.with_suffix(".map.json")
+    artifacts = {"module": module.name, "config": config.name, "map": source_map.name}
+    if trace:
+        artifacts["trace"] = trace.name
+    json_path, markdown_path = report_paths(out)
+    require_distinct_paths((json_path, markdown_path), (module, config, source_map, trace))
+    report = build_report(result, module.read_text(encoding="utf-8"), config.read_text(encoding="utf-8"),
+                          optional_json(source_map, "source map"), optional_json(trace, "TLC trace"),
+                          artifacts=artifacts, issues=issues)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    write_json(json_path, report)
+    markdown_path.write_text(render_markdown(report), encoding="utf-8")
+
+
+def positive_seconds(value):
+    seconds = float(value)
+    if seconds <= 0 or not math.isfinite(seconds):
+        raise argparse.ArgumentTypeError("expected a positive finite number of seconds")
+    return seconds
+
+
 def main():
     parser = argparse.ArgumentParser(prog="python -m nomolint")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -71,6 +123,20 @@ def main():
     run.add_argument("--witness", help="name of a negated predicate to add via -inv")
     run.add_argument("--trace", type=Path)
     run.add_argument("--result", type=Path)
+    run.add_argument("--report", type=Path, metavar="PREFIX", help="write PREFIX.json and PREFIX.md")
+    run.add_argument("--map", type=Path, help="source map override for --report")
+    run.add_argument("--timeout", type=positive_seconds, metavar="SECONDS")
+    report = commands.add_parser("report", help="explain a saved TLC run without running Java")
+    report.add_argument("module", type=Path)
+    report.add_argument("config", type=Path)
+    saved = report.add_mutually_exclusive_group(required=True)
+    saved.add_argument("--result", type=Path, help="JSON saved by run --result")
+    saved.add_argument("--log", type=Path, help="plain TLC output")
+    report.add_argument("--exit-code", type=int, help="TLC process code for --log")
+    report.add_argument("--witness", help="name of the negated predicate checked by --log")
+    report.add_argument("--trace", type=Path, help="TLC JSON trace override")
+    report.add_argument("--map", type=Path, help="source map override")
+    report.add_argument("--out", type=Path, required=True, metavar="PREFIX")
     args = parser.parse_args()
     try:
         if args.command == "generate":
@@ -79,16 +145,51 @@ def main():
             args.out.mkdir(parents=True, exist_ok=True)
             for cls in (Model, Suite, Checks):
                 write_json(args.out / f"{cls.__name__.lower()}.schema.json", cls.export_schema())
+        elif args.command == "report":
+            from .tlc import inspect_output
+            if args.result:
+                if args.exit_code is not None or args.witness:
+                    parser.error("--exit-code and --witness apply to --log")
+                result = json.loads(args.result.read_bytes())
+                require(isinstance(result, dict) and "status" in result
+                        and isinstance(result.get("reports"), dict), "expected one TLC run result")
+            else:
+                result = inspect_output(args.log.read_text(encoding="utf-8"), args.exit_code, args.witness)
+            trace = args.trace
+            if args.result and trace is None and result.get("trace"):
+                trace = args.result.parent / result["trace"]
+            require_distinct_paths(report_paths(args.out), (args.result, args.log))
+            report_files(result, args.module, args.config, args.out, trace, args.map)
         else:
             from .tlc import run_tlc
             if not args.jar:
                 parser.error("set TLA2TOOLS or pass --jar")
+            if args.map and not args.report:
+                parser.error("--map applies to --report")
+            trace = args.trace
+            if args.report and trace is None and not args.keep_going:
+                trace = args.report.with_name(args.report.name + ".trace.json")
+            outputs = (trace, args.result)
+            if args.report:
+                outputs += report_paths(args.report)
+            require_distinct_paths(outputs, (args.module, args.config, args.map or args.module.with_suffix(".map.json")))
             result = run_tlc(args.java, args.jar, args.module, args.config,
-                             args.keep_going, args.witness, args.trace)
+                             args.keep_going, args.witness, trace,
+                             timeout=args.timeout, diagnostics=True)
+            saved_trace = trace if "trace" in result else None
             if args.result:
                 args.result.parent.mkdir(parents=True, exist_ok=True)
+                if saved_trace:
+                    try:
+                        result["trace"] = Path(os.path.relpath(saved_trace, args.result.parent)).as_posix()
+                    except ValueError:  # Paths on different Windows drives.
+                        result["trace"] = saved_trace.resolve().as_posix()
                 write_json(args.result, result)
+            if args.report:
+                report_files(result, args.module, args.config, args.report, saved_trace, args.map)
             print(json.dumps(result, indent=2))
+            if result["status"] in ("error", "incomplete"):
+                return 2
             return 0 if result["status"] in ("passed", "witness") else 1
     except (ValueError, OSError, RuntimeError) as error:
         parser.error(str(error))

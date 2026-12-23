@@ -1,6 +1,7 @@
 """Compile typed, simultaneous assignments into a TLA+ action system."""
 import re
 from dataclasses import dataclass
+from hashlib import sha256
 
 from .faults import RULES, Injected, budgets, expand, process_label
 from .ir import (Action, Checks, CombinedPlan, Expressions, FaultPlan, Model,
@@ -11,6 +12,7 @@ from .ir import (Action, Checks, CombinedPlan, Expressions, FaultPlan, Model,
 class Program:
     tla: str
     mapping: dict
+    metadata: dict
     invariants: list[str]
     policies: list[str]
     inputs: dict[str, Scalar]
@@ -50,6 +52,8 @@ def conjunction(name, terms):
 def compile_model(model: Model, checks: Checks, plan: FaultPlan | CombinedPlan, module: str) -> Program:
     require(re.fullmatch("[A-Z][A-Za-z0-9]*", module), "invalid module name")
     unique(model.participants)
+    unique(model.observations)
+    require(set(model.observations) <= model.variables.keys(), "unknown observation variable")
     require(model.restarts.keys() <= set(model.participants), "unknown restart owner")
     unique(["Init", "Spec", "Next", "TypeOK", *checks.invariants, *checks.witnesses])
     types = Types(model)
@@ -91,6 +95,15 @@ def compile_model(model: Model, checks: Checks, plan: FaultPlan | CombinedPlan, 
             *model.inputs, *model.constants, *model.policies, *model.variables])
     params = {**constants, **dict.fromkeys(model.policies, "Bool")}
     variables = model.variables
+    variable_metadata = {k: {"owner": var.owner, "storage": var.storage}
+                         for k, var in variables.items()}
+    variable_metadata.update({k: {"storage": "system"} for k in system})
+    for owner in processes:
+        label = process_label(owner)
+        for key in ("running" + label, "generation" + label):
+            variable_metadata[key]["owner"] = owner
+    for target, owner in targets.items():
+        variable_metadata["armed" + target]["owner"] = owner
     state = {name: var.type for name, var in variables.items()}
     state.update({key: typ for key, (typ, _, _) in system.items()})
     names = ", ".join(state)
@@ -225,5 +238,14 @@ def compile_model(model: Model, checks: Checks, plan: FaultPlan | CombinedPlan, 
                   conjunction("FairSpec", ["Spec", *(f"WF_vars({step})" for step in work)]),
                   "Live01 == Created ~> Terminal"]
     lines.append("====")
-    return Program("\n\n".join(lines) + "\n", mapping, invariants, model.policies, model.inputs,
+    tla = "\n\n".join(lines) + "\n"
+    metadata = {
+        "module": module, "moduleSha256": sha256(tla.encode()).hexdigest(),
+        "faultRules": [{**p.model_dump(), "counter": RULES[p.rule][0], "limit": RULES[p.rule][1]}
+                       for p in specs.values() if p.budget],
+        "variables": variable_metadata, "observations": model.observations,
+    }
+    if model.provenance:
+        metadata["provenance"] = model.provenance.model_dump(exclude_none=True)
+    return Program(tla, mapping, metadata, invariants, model.policies, model.inputs,
                    checks.progress is not None)

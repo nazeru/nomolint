@@ -183,7 +183,8 @@ def test_tlc_continue_and_errors():
     assert classify(report + summary, 12, "Check_X")["status"] == "witness"
     assert classify(report + summary, 12, "Other")["status"] == "violated"
     assert classify(summary, 0, "Other")["status"] == "unreachable"
-    for output in ("", "Error: Deadlock reached.\n" + summary, "Error: parsing\n" + summary):
+    assert classify("Error: Deadlock reached.\n" + summary, 0)["status"] == "deadlock"
+    for output in ("", "Error: parsing\n" + summary):
         with pytest.raises(RuntimeError):
             classify(output, 0)
 

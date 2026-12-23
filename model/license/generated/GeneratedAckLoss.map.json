@@ -1,4 +1,71 @@
 {
+  "_metadata": {
+    "module": "GeneratedAckLoss",
+    "moduleSha256": "28f7b833ad7e98bad49f9b90308985483991323063c9aef6813e8f9e22c42cf8",
+    "faultRules": [
+      {
+        "rule": "F2",
+        "budget": 1,
+        "boundaries": [
+          "AllocateSeat"
+        ],
+        "counter": "lossesLeft",
+        "limit": "faultBudget"
+      }
+    ],
+    "variables": {
+      "accessState": {
+        "owner": "access",
+        "storage": "durable"
+      },
+      "caller": {
+        "owner": "access",
+        "storage": "volatile"
+      },
+      "pending": {
+        "owner": "access",
+        "storage": "volatile"
+      },
+      "ack": {
+        "owner": "access",
+        "storage": "volatile"
+      },
+      "assignments": {
+        "owner": "allocator",
+        "storage": "durable"
+      },
+      "savedKey": {
+        "owner": "allocator",
+        "storage": "durable"
+      },
+      "handler": {
+        "owner": "allocator",
+        "storage": "volatile"
+      },
+      "incoming": {
+        "owner": "allocator",
+        "storage": "volatile"
+      },
+      "request": {
+        "owner": "network",
+        "storage": "channel"
+      },
+      "reply": {
+        "owner": "network",
+        "storage": "channel"
+      },
+      "lost": {
+        "owner": "network",
+        "storage": "channel"
+      },
+      "lossesLeft": {
+        "storage": "system"
+      }
+    },
+    "observations": [
+      "caller"
+    ]
+  },
   "Step_RequestSeat": {
     "ir_action": "RequestSeat",
     "owner": "access",

@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "observations": ["caller"],
   "participants": ["access", "allocator", "network"],
   "enums": {
     "Access": ["REQUESTED", "GRANTED"],

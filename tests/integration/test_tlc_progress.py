@@ -8,6 +8,7 @@ import pytest
 from nomolint.__main__ import read_inputs
 from nomolint.compiler import compile_model
 from nomolint.ir import Action, CombinedPlan, CrashSite, FaultPlan, Progress, RequestSite
+from nomolint.report import build_report
 from nomolint.tlc import run_tlc
 
 pytestmark = pytest.mark.skipif("TLA2TOOLS" not in os.environ, reason="set TLA2TOOLS for live TLC")
@@ -22,16 +23,20 @@ def run(tmp_path, program, bindings, mode, witness=None):
     config.write_text(program.config(bindings, mode=mode))
     result = run_tlc(os.getenv("TLC_JAVA", "java"), Path(os.environ["TLA2TOOLS"]),
                      module, config, witness=witness, trace=trace)
-    return result, json.loads(trace.read_bytes())["counterexample"] if "trace" in result else None
+    return result, json.loads(trace.read_bytes()) if "trace" in result else None
 
 
 def test_real_deadlock_without_poll(tmp_path):
     model, checks, suite = read_inputs(MODEL / "ir")
     del model.actions["EmptyPoll"]
     program = compile_model(model, checks, suite.plans["RequestLoss"], "Probe")
-    result, trace = run(tmp_path, program, suite.variants["V2"], "safety")
+    result, document = run(tmp_path, program, suite.variants["V2"], "safety")
     assert result["status"] == "deadlock" and result["exitCode"] == 11
-    assert trace["state"][-1][1]["reserveIntent"] == "CLAIMED"
+    assert document["counterexample"]["state"][-1][1]["reserveIntent"] == "CLAIMED"
+    report = build_report(result, program.tla, program.config(suite.variants["V2"]),
+                          {"_metadata": program.metadata, **program.mapping}, document)
+    assert report["verdict"] == "structural_deadlock"
+    assert report["trace"] and report["firstInvariantFailure"] is None
 
 
 def test_cycle_with_enabled_local_work(tmp_path):
@@ -45,10 +50,21 @@ def test_cycle_with_enabled_local_work(tmp_path):
     program = compile_model(model, checks, suite.plans["RequestLoss"], "Probe")
     settings = suite.variants["V2"]
     assert run(tmp_path, program, settings, "work")[0]["status"] == "passed"
-    result, trace = run(tmp_path, program, settings, "live")
+    result, document = run(tmp_path, program, settings, "live")
+    trace = document["counterexample"]
     assert result["status"] == "liveness_violation"
     assert trace["loop"]["kind"] == "cycle"
     assert trace["loop"]["startState"] in dict(trace["state"])
+    report = build_report(result, program.tla, program.config(settings, mode="live"),
+                          {"_metadata": program.metadata, **program.mapping}, document)
+    data = report["trace"]
+    assert data, report["issues"]
+    assert report["verdict"] == "live01_violation"
+    start = trace["loop"]["startState"]
+    assert data["prefix"]["states"][-1] == data["cycle"]["states"][-1] == start
+    assert data["cycle"]["states"] == [start, start + 1, start]
+    for step in data["transitions"][-2:]:
+        assert step["action"] == "Step_Spin" and step["binding"]["status"] == "synthetic"
 
 
 def test_independent_rules_without_outbox(tmp_path):
@@ -67,7 +83,7 @@ def test_independent_rules_without_outbox(tmp_path):
                                      ["=", "$requestsLeft", 0], ["=", "$crashesLeft", 0]]
     program = compile_model(model, checks, plan, "Probe")
     settings = suite.variants["Replay"]
-    result, trace = run(tmp_path, program, settings, "safety", "Unreachable_Recovered")
+    result, document = run(tmp_path, program, settings, "safety", "Unreachable_Recovered")
     assert result["status"] == "witness"
-    assert len(trace["state"][-1][1]["assignments"]) == 1
+    assert len(document["counterexample"]["state"][-1][1]["assignments"]) == 1
     assert run(tmp_path, program, settings, "live")[0]["status"] == "passed"
