@@ -67,12 +67,31 @@ class Candidate(Schema):
 class Action(Schema):
     owner: Name
     boundary: Literal["local", "commit", "result_commit", "command_commit", "replay",
-                      "send", "receive", "reply", "await", "timeout", "environment"]
+                      "send", "receive", "receive_response", "reply", "await", "timeout",
+                      "discard", "environment"]
     group: Label | None = None
     sources: list[Source | Synthetic]
     guards: list[Expr] = Field(min_length=1)
     updates: dict[Name, Expr]
     candidate: Candidate | None = None
+
+
+class RequestSite(Schema):
+    kind: Literal["pre_delivery"]
+    action: Label
+    condition: Expr = True
+    hook: Source | Synthetic
+    suppressed: Name
+    timeout: Label
+    pc: Name
+    exchange: Name
+
+
+class CrashSite(Schema):
+    kind: Literal["post_commit", "between_commits", "post_receive", "post_send"]
+    action: Label
+    condition: Expr = True
+    hook: Source | Synthetic
 
 
 class Model(Schema):
@@ -86,18 +105,30 @@ class Model(Schema):
     policies: list[Name]
     variables: dict[Name, Variable] = Field(min_length=1)
     actions: dict[Label, Action] = Field(min_length=1)
+    sites: dict[Label, RequestSite | CrashSite] = Field(default_factory=dict)
+    restarts: dict[Name, Source | Synthetic] = Field(default_factory=dict)
     projection: dict[Name, Value] = Field(min_length=1)
+
+
+class Progress(Schema):
+    created: Expr
+    terminal: Expr
 
 
 class Checks(Schema):
     invariants: dict[Label, Expr] = Field(min_length=1)
     witnesses: dict[Label, Expr]
+    progress: Progress | None = None
 
 
 class FaultPlan(Schema):
-    rule: Literal["F2"]
-    budget: int = Field(ge=0, le=1)
+    rule: Literal["F1", "F2", "F3"]
+    budget: int = Field(ge=0, le=2147483647)
     boundaries: list[Label]
+
+
+class CombinedPlan(Schema):
+    rules: list[FaultPlan] = Field(min_length=1)
 
 
 class Case(Schema):
@@ -106,11 +137,12 @@ class Case(Schema):
     inputs: dict[Name, Scalar] = Field(default_factory=dict)
     witness: Label | None = None
     violation: Label | None = None
+    progress: Literal["passed", "lost_work", "livelock"] | None = None
 
 
 class Suite(Schema):
     variants: dict[Label, dict[Name, bool]] = Field(min_length=1)
-    plans: dict[Label, FaultPlan] = Field(min_length=1)
+    plans: dict[Label, FaultPlan | CombinedPlan] = Field(min_length=1)
     cases: dict[Label, Case] = Field(default_factory=dict)
 
 

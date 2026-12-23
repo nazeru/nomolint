@@ -58,6 +58,8 @@ def compile_case(inputs, plan="ResponseLoss"):
     ("actions.CommitCharge.updates.stock", 1),
     ("actions.CommitCharge.group", None),
     ("actions.CommitCharge.candidate.reply", "CommitReserve"),
+    ("actions.CommitCharge.candidate.reply", "MissingReply"),
+    ("actions.SendRequest.updates.unknown", 1),
     ("actions.CommitCharge.candidate.condition", "$balance"),
     ("actions.CommitCharge.candidate.suppressed", "request"),
     ("actions.ReplayCharge.updates.paymentPc", "committed"),
@@ -150,9 +152,11 @@ def test_policy_bindings(inputs):
             program.config(variants["V8"], wrong)
 
 
-def test_generated_frame_and_sources(inputs):
-    program = compile_case(inputs)
-    variables = set(inputs[0].variables) | {"lossesLeft"}
+@pytest.mark.parametrize("plan", ["ResponseLoss", "Combined", "CreationCrash", "ResponseCrash", "HandlerCrash"])
+def test_generated_frame_and_sources(inputs, plan):
+    program = compile_case(inputs, plan)
+    variables = set(re.search(r"VARIABLES (.*)", program.tla)[1].split(", "))
+    assert set(inputs[0].variables) | {"lossesLeft"} <= variables
     for label, binding in program.mapping.items():
         body = program.tla.split(label + " ==\n")[1].split("\n\n")[0]
         written = set(re.findall(r"(\w+)' =", body))
@@ -161,6 +165,9 @@ def test_generated_frame_and_sources(inputs):
         assert written | unchanged == variables
         assert binding["abstract"] or binding["sources"]
         for source in binding["sources"]:
+            if source.get("origin") == "synthetic":
+                assert binding["boundary"] == "discard"
+                continue
             node = ast.parse((ROOT / source["file"]).read_bytes())
             for name in source["function"].split("."):
                 node, = [child for child in node.body if getattr(child, "name", "") == name]
@@ -212,3 +219,49 @@ def test_tlc_evidence():
         else:
             assert last["chargeReceiptReplayed"] and last["lossesLeft"] == 0
             assert last["status"] == "CONFIRMED" and len(last["charges"]) == 1
+
+
+@pytest.mark.parametrize("rule,boundary", [
+    ("F1", "AfterCreation"), ("F1", "CommitCharge"), ("F1", "Unknown"),
+    ("F3", "ReserveFirst"), ("F3", "SendRequest"), ("F2", "BetweenCommits"),
+])
+def test_site_kind_required(inputs, rule, boundary):
+    model, checks, _ = inputs
+    with pytest.raises(ValueError, match="inapplicable"):
+        compile_model(model, checks, FaultPlan(rule=rule, budget=1, boundaries=[boundary]), "Probe")
+
+
+@pytest.mark.parametrize("field,value", [
+    ("timeout", "Retry"), ("suppressed", "request"), ("exchange", "raw"), ("pc", "stock"),
+    ("condition", "$stock"), ("action", "DeliverResponse"),
+])
+def test_invalid_loss_site(inputs, field, value):
+    setattr(inputs[0].sites["ReserveFirst"], field, value)
+    with pytest.raises(ValueError):
+        compile_case(inputs, "RequestLoss")
+
+
+def test_check_cut_owner_and_budget(inputs):
+    model, checks, suite = inputs
+    bad = suite.plans["Combined"].model_copy(deep=True)
+    bad.rules.append(bad.rules[0])
+    with pytest.raises(ValueError, match="duplicate"):
+        compile_model(model, checks, bad, "Probe")
+    with pytest.raises(ValueError, match="inconsistent"):
+        compile_model(model, checks, FaultPlan(rule="F1", budget=0, boundaries=["ReserveFirst"]), "Probe")
+    model.sites["ChargeResponse"].action = "ReceiveCharge"
+    with pytest.raises(ValueError, match="invalid crash boundary"):
+        compile_case(inputs, "ResponseCrash")
+
+
+def test_progress_predicates_and_fairness(inputs):
+    program = compile_case(inputs, "Combined")
+    assert "WorkAvailable == " in program.tla and "Live01 == Created ~> Terminal" in program.tla
+    assert "WF_vars(Step_RestartOrder)" in program.tla
+    assert "WF_vars(Step_Retry)" in program.tla
+    assert all("WF_vars(Step_" + prefix not in program.tla
+               for prefix in ("Drop", "Crash", "TerminalIdle", "EmptyPoll"))
+    assert "runningOrder" in program.tla.split("Step_Retry ==\n")[1].split("\n\n")[0]
+    inputs[1].progress.terminal = ["=", "$reserveIntent", "DONE"]
+    with pytest.raises(ValueError, match="inaccessible"):
+        compile_case(inputs, "Combined")

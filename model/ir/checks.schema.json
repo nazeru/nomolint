@@ -27,6 +27,23 @@
           "additionalProperties": false
         }
       ]
+    },
+    "Progress": {
+      "additionalProperties": false,
+      "properties": {
+        "created": {
+          "$ref": "#/$defs/Expr"
+        },
+        "terminal": {
+          "$ref": "#/$defs/Expr"
+        }
+      },
+      "required": [
+        "created",
+        "terminal"
+      ],
+      "title": "Progress",
+      "type": "object"
     }
   },
   "additionalProperties": false,
@@ -51,6 +68,17 @@
       "title": "Witnesses",
       "type": "object",
       "additionalProperties": false
+    },
+    "progress": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Progress"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     }
   },
   "required": [

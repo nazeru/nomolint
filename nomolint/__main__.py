@@ -42,7 +42,12 @@ def generate(folder, out):
         require(not (case.witness and case.violation), f"{name}: conflicting targets")
         require(not case.witness or case.witness in checks.witnesses, f"{name}: unknown witness")
         require(not case.violation or case.violation in checks.invariants, f"{name}: unknown invariant")
-        files[name + ".cfg"] = programs[case.plan].config(suite.variants[case.variant], case.inputs)
+        program = programs[case.plan]
+        settings = suite.variants[case.variant]
+        files[name + ".cfg"] = program.config(settings, case.inputs)
+        if case.progress:
+            for mode in ("work", "live"):
+                files[f"{name}.{mode}.cfg"] = program.config(settings, case.inputs, mode)
     out.mkdir(parents=True, exist_ok=True)
     for name, content in files.items():
         (out / name).write_text(content, encoding="utf-8")

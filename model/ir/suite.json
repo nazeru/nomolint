@@ -1,37 +1,63 @@
 {
   "variants": {
-    "V8": {"idempotentCharge": true, "assumeTimeoutFailed": false, "refundOnRejection": true},
-    "V3": {"idempotentCharge": false, "assumeTimeoutFailed": false, "refundOnRejection": true},
-    "V6": {"idempotentCharge": true, "assumeTimeoutFailed": true, "refundOnRejection": true},
-    "V7": {"idempotentCharge": true, "assumeTimeoutFailed": false, "refundOnRejection": false}
+    "V8": {"idempotentCharge": true, "assumeTimeoutFailed": false, "refundOnRejection": true, "atomicCreation": true, "claimOnce": false},
+    "V2": {"idempotentCharge": true, "assumeTimeoutFailed": false, "refundOnRejection": true, "atomicCreation": true, "claimOnce": true},
+    "V3": {"idempotentCharge": false, "assumeTimeoutFailed": false, "refundOnRejection": true, "atomicCreation": true, "claimOnce": false},
+    "V4": {"idempotentCharge": true, "assumeTimeoutFailed": false, "refundOnRejection": true, "atomicCreation": false, "claimOnce": false},
+    "V6": {"idempotentCharge": true, "assumeTimeoutFailed": true, "refundOnRejection": true, "atomicCreation": true, "claimOnce": false},
+    "V7": {"idempotentCharge": true, "assumeTimeoutFailed": false, "refundOnRejection": false, "atomicCreation": true, "claimOnce": false}
   },
   "plans": {
     "NoFault": {"rule": "F2", "budget": 0, "boundaries": []},
     "ResponseLoss": {"rule": "F2", "budget": 1, "boundaries": ["CommitCharge"]},
     "RefundLoss": {"rule": "F2", "budget": 1, "boundaries": ["CommitRefund"]},
-    "ReleaseLoss": {"rule": "F2", "budget": 1, "boundaries": ["CommitRelease"]}
+    "ReleaseLoss": {"rule": "F2", "budget": 1, "boundaries": ["CommitRelease"]},
+    "RequestLoss": {"rule": "F1", "budget": 1, "boundaries": ["ReserveFirst"]},
+    "ChargeLoss": {"rule": "F1", "budget": 1, "boundaries": ["ChargeFirst"]},
+    "CreationCrash": {"rule": "F3", "budget": 1, "boundaries": ["AfterCreation", "BetweenCommits"]},
+    "ResponseCrash": {"rule": "F3", "budget": 1, "boundaries": ["ChargeResponse"]},
+    "HandlerCrash": {"rule": "F3", "budget": 1, "boundaries": ["PaymentCommit"]},
+    "InFlightCrash": {"rule": "F3", "budget": 1, "boundaries": ["InFlight"]},
+    "Combined": {"rules": [
+      {"rule": "F1", "budget": 2, "boundaries": ["ReserveFirst", "ChargeFirst"]},
+      {"rule": "F2", "budget": 1, "boundaries": ["CommitCharge"]},
+      {"rule": "F3", "budget": 1, "boundaries": ["AfterCreation"]}
+    ]}
   },
   "cases": {
-    "V8NoFault": {"variant": "V8", "plan": "NoFault", "witness": "Happy"},
-    "V3NoFault": {"variant": "V3", "plan": "NoFault", "witness": "Happy"},
-    "V8NoStock": {"variant": "V8", "plan": "NoFault", "inputs": {"initialStock": 1}, "witness": "NoStock"},
-    "V8NoFunds": {"variant": "V8", "plan": "NoFault", "inputs": {"initialBalance": 500}, "witness": "NoFunds"},
-    "V8Compensate": {"variant": "V8", "plan": "NoFault", "inputs": {"rejectConfirmation": true}, "witness": "Compensated"},
-    "V8ResponseLoss": {"variant": "V8", "plan": "ResponseLoss", "witness": "Recovery"},
-    "V3ResponseLoss": {"variant": "V3", "plan": "ResponseLoss", "violation": "NoDoubleCharge"},
-    "V6ResponseLoss": {"variant": "V6", "plan": "ResponseLoss", "violation": "CompensationConsistency"},
-    "V7Compensate": {"variant": "V7", "plan": "NoFault", "inputs": {"rejectConfirmation": true}, "violation": "CompensationConsistency"},
+    "V2NoFault": {"variant": "V2", "plan": "NoFault", "witness": "Happy", "progress": "passed"},
+    "V4NoFault": {"variant": "V4", "plan": "NoFault", "witness": "Happy", "progress": "passed"},
+    "V8InFlightCrash": {"variant": "V8", "plan": "InFlightCrash", "witness": "CrashRecovery", "progress": "passed"},
+    "V8RequestLoss": {"variant": "V8", "plan": "RequestLoss", "witness": "RequestRecovery", "progress": "passed"},
+    "V2RequestLoss": {"variant": "V2", "plan": "RequestLoss", "progress": "lost_work"},
+    "V8CreationCrash": {"variant": "V8", "plan": "CreationCrash", "witness": "CrashRecovery", "progress": "passed"},
+    "V4CreationCrash": {"variant": "V4", "plan": "CreationCrash", "progress": "lost_work"},
+    "V8ResponseCrash": {"variant": "V8", "plan": "ResponseCrash", "witness": "CrashReplay", "progress": "passed"},
+    "V8ChargeLoss": {"variant": "V8", "plan": "ChargeLoss", "witness": "RequestRecovery", "progress": "passed"},
+    "V8HandlerCrash": {"variant": "V8", "plan": "HandlerCrash", "witness": "CrashReplay", "progress": "passed"},
+    "V8Combined": {"variant": "V8", "plan": "Combined", "witness": "AllFaults", "progress": "passed"},
+    "V8NoFault": {"variant": "V8", "plan": "NoFault", "witness": "Happy", "progress": "passed"},
+    "V3NoFault": {"variant": "V3", "plan": "NoFault", "witness": "Happy", "progress": "passed"},
+    "V8NoStock": {"variant": "V8", "plan": "NoFault", "inputs": {"initialStock": 1}, "witness": "NoStock", "progress": "passed"},
+    "V8NoFunds": {"variant": "V8", "plan": "NoFault", "inputs": {"initialBalance": 500}, "witness": "NoFunds", "progress": "passed"},
+    "V8Compensate": {"variant": "V8", "plan": "NoFault", "inputs": {"rejectConfirmation": true}, "witness": "Compensated", "progress": "passed"},
+    "V8ResponseLoss": {"variant": "V8", "plan": "ResponseLoss", "witness": "Recovery", "progress": "passed"},
+    "V3ResponseLoss": {"variant": "V3", "plan": "ResponseLoss", "violation": "NoDoubleCharge", "progress": "passed"},
+    "V6ResponseLoss": {"variant": "V6", "plan": "ResponseLoss", "violation": "CompensationConsistency", "progress": "passed"},
+    "V7Compensate": {"variant": "V7", "plan": "NoFault", "inputs": {"rejectConfirmation": true}, "violation": "CompensationConsistency", "progress": "passed"},
     "V8RefundLoss": {
       "variant": "V8",
       "plan": "RefundLoss",
       "inputs": {"rejectConfirmation": true},
-      "witness": "CompensationRecovery"
+      "witness": "CompensationRecovery",
+      "progress": "passed"
     },
     "V8ReleaseLoss": {
       "variant": "V8",
       "plan": "ReleaseLoss",
       "inputs": {"rejectConfirmation": true},
-      "witness": "CompensationRecovery"
+      "witness": "CompensationRecovery",
+      "progress": "passed"
     }
   }
 }

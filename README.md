@@ -13,8 +13,9 @@
 | [observer](observer) | Независимая проверка шести safety-свойств по HTTP |
 | [tests](tests) | Интеграционные эксперименты на отдельных процессах и тесты наблюдателя |
 | [docs](docs) | Диаграммы, атомарные группы, действия и модель отказов |
-| [nomolint](nomolint) | Проверка IR, правило F2, генератор TLA+ и запуск TLC |
-| [model/ir](model/ir/README.md) | Модель Saga, компенсации, прогоны TLC для V3, V6, V7 и V8 и сравнение с ручной моделью |
+| [nomolint](nomolint) | Проверка IR, правила F1–F3, генератор TLA+ и запуск TLC |
+| [model/ir](model/ir/README.md) | Модель Saga, компенсации и сравнение с ручной моделью |
+| [Прогресс Saga](model/ir/progress.md) | Safety, потеря работы и LIVE-01 для V2, V3, V4, V6, V7 и V8, таблица запусков и трассы |
 | [model/license](model/license/README.md) | Синтетический пример выдачи лицензии с тем же IR и правилом F2 |
 
 ## Запуск в Docker Compose

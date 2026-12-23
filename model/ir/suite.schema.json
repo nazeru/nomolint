@@ -57,6 +57,23 @@
           ],
           "default": null,
           "title": "Violation"
+        },
+        "progress": {
+          "anyOf": [
+            {
+              "enum": [
+                "passed",
+                "lost_work",
+                "livelock"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Progress"
         }
       },
       "required": [
@@ -66,16 +83,38 @@
       "title": "Case",
       "type": "object"
     },
+    "CombinedPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "rules": {
+          "items": {
+            "$ref": "#/$defs/FaultPlan"
+          },
+          "minItems": 1,
+          "title": "Rules",
+          "type": "array"
+        }
+      },
+      "required": [
+        "rules"
+      ],
+      "title": "CombinedPlan",
+      "type": "object"
+    },
     "FaultPlan": {
       "additionalProperties": false,
       "properties": {
         "rule": {
-          "const": "F2",
+          "enum": [
+            "F1",
+            "F2",
+            "F3"
+          ],
           "title": "Rule",
           "type": "string"
         },
         "budget": {
-          "maximum": 1,
+          "maximum": 2147483647,
           "minimum": 0,
           "title": "Budget",
           "type": "integer"
@@ -121,7 +160,14 @@
       "minProperties": 1,
       "patternProperties": {
         "^[A-Z][a-zA-Z0-9]*$": {
-          "$ref": "#/$defs/FaultPlan"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FaultPlan"
+            },
+            {
+              "$ref": "#/$defs/CombinedPlan"
+            }
+          ]
         }
       },
       "title": "Plans",

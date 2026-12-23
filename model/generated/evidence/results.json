@@ -9,7 +9,7 @@
       "distinct": 21,
       "queued": 0,
       "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
-      "seconds": 9.141,
+      "seconds": 9.156,
       "args": [
         "-workers",
         "1",
@@ -36,7 +36,7 @@
       "distinct": 21,
       "queued": 0,
       "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
-      "seconds": 9.234,
+      "seconds": 9.281,
       "args": [
         "-workers",
         "1",
@@ -63,7 +63,7 @@
       "distinct": 21,
       "queued": 0,
       "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
-      "seconds": 9.141,
+      "seconds": 9.156,
       "args": [
         "-workers",
         "1",
@@ -90,7 +90,7 @@
       "distinct": 21,
       "queued": 0,
       "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
-      "seconds": 9.219,
+      "seconds": 9.281,
       "args": [
         "-workers",
         "1",
@@ -117,7 +117,7 @@
       "distinct": 33,
       "queued": 0,
       "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
-      "seconds": 9.031,
+      "seconds": 9.015,
       "args": [
         "-workers",
         "1",
@@ -144,7 +144,7 @@
       "distinct": 33,
       "queued": 0,
       "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
-      "seconds": 9.203,
+      "seconds": 9.187,
       "args": [
         "-workers",
         "1",
@@ -173,7 +173,7 @@
       "distinct": 33,
       "queued": 0,
       "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
-      "seconds": 9.141,
+      "seconds": 9.172,
       "args": [
         "-workers",
         "1",
@@ -202,7 +202,7 @@
       "distinct": 33,
       "queued": 0,
       "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
-      "seconds": 9.266,
+      "seconds": 9.265,
       "args": [
         "-workers",
         "1",
@@ -231,7 +231,7 @@
       "distinct": 28,
       "queued": 0,
       "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
-      "seconds": 9.125,
+      "seconds": 9.141,
       "args": [
         "-workers",
         "1",
@@ -260,7 +260,7 @@
       "distinct": 33,
       "queued": 0,
       "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
-      "seconds": 9.125,
+      "seconds": 9.141,
       "args": [
         "-workers",
         "1",

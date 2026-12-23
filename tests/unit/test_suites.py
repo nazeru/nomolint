@@ -30,8 +30,22 @@ def test_suite_evidence(folder, tmp_path):
     results = load(out / "evidence/cases.json")
     assert cases.keys() == results.keys()
     for name, case in cases.items():
-        safety, search = results[name]["safety"], results[name]["search"]
+        safety = results[name]["safety"]
         assert results[name]["matched"] and safety["exhaustive"] and safety["queued"] == 0
+        if case.progress:
+            assert not results[name]["deadlock"]
+            work, live = results[name]["work"], results[name]["liveness"]
+            if case.progress == "lost_work":
+                assert safety["status"] == "passed"
+                assert work["reports"] == {"WorkAvailable": 1}
+                assert live["reports"] == {"Live01": 1}
+                assert live["status"] == "liveness_violation" and live["exitCode"] == 13
+                assert live["trace"] == name + ".live.json"
+                assert work["trace"] == name + ".work.json"
+                continue
+            assert live["status"] == work["status"] == "passed"
+            assert live["distinct"] == work["distinct"] == safety["distinct"]
+        search = results[name]["search"]
         assert safety["distinct"] > 0 and search["exitCode"] == 12
         assert search["trace"] == name + ".json"
         module = "Generated" + case.plan
@@ -135,3 +149,97 @@ def test_synthetic_allocation():
             assert actions[-1] == "AllocateSeat" and last["accessState"] == "REQUESTED"
             first, second = last["assignments"]
             assert first["seat"] == second["seat"] and first["serial"] != second["serial"]
+
+
+@pytest.mark.parametrize("name,command", [
+    ("V8RequestLoss", "Reserve"), ("V8ChargeLoss", "Charge"), ("V2RequestLoss.work", "Reserve"),
+])
+def test_request_loss_before_delivery(name, command):
+    actions, states = trace(name)
+    i = actions.index("DropRequest" + command + "First")
+    before, waiting, expired = states[i:i + 3]
+    assert before["worker"] == "prepared" and before["dispatches"] == 1
+    assert before["requestsLeft"] == 1 and waiting["requestsLeft"] == 0
+    assert waiting["worker"] == "waiting" and waiting["request"] == states[0]["request"]
+    assert waiting["suppressedExchange"] == before["attempt"] == waiting["attempt"]
+    assert waiting["attempt"]["attempt"] == 1
+    assert actions[i + 1] == "Timeout" and expired["observation"] == "Unknown(timeout)"
+    assert expired["suppressedExchange"] == states[0]["suppressedExchange"]
+    for key in ("stock", "reservation", "balance", "charges", "reserveReceipt", "chargeReceipt"):
+        assert before[key] == waiting[key] == expired[key]
+    if name.startswith("V8"):
+        assert actions[i + 2] == "Retry" and states[i + 3]["attempt"]["attempt"] == 2
+        assert actions.count("Commit" + command) == 1 and states[-1]["status"] == "CONFIRMED"
+    else:
+        assert before["reserveIntent"] == expired["reserveIntent"] == "CLAIMED"
+        assert actions[-1] == "Timeout"
+
+
+@pytest.mark.parametrize("name,mark", [("V2RequestLoss", "CLAIMED"), ("V4CreationCrash", "ABSENT")])
+def test_stuttering_after_loss_of_work(name, mark):
+    _, work = trace(name + ".work")
+    temporal = load(MODEL / "generated/evidence" / (name + ".live.json"))["counterexample"]
+    index, last = temporal["state"][-1]
+    assert last == work[-1] and last["reserveIntent"] == mark
+    assert temporal["loop"] == {"kind": "stuttering", "startState": index}
+    assert last["status"] == "PENDING" and last["phase"] == "reserve"
+    assert last["stock"] == 10 and last["balance"] == 10000
+    if name.startswith("V4"):
+        assert last["runningOrder"] and last["generationOrder"] == 1
+        assert last["worker"] == "idle" and last["dispatches"] == 0
+
+
+@pytest.mark.parametrize("name,cut,owner", [
+    ("V8CreationCrash", "AfterCreation", "Order"),
+    ("V4CreationCrash.work", "BetweenCommits", "Order"),
+    ("V8ResponseCrash", "ChargeResponse", "Order"),
+    ("V8HandlerCrash", "PaymentCommit", "Payment"),
+    ("V8InFlightCrash", "InFlight", "Order"),
+])
+def test_crash_frame_and_recovery(name, cut, owner):
+    actions, states = trace(name)
+    model, _, _ = read_inputs(MODEL / "ir")
+    i = actions.index("Crash" + cut)
+    j = actions.index("Restart" + owner)
+    before, down = states[i:i + 2]
+    assert i < j and before["crashesLeft"] == 1 and down["crashesLeft"] == 0
+    assert before["running" + owner] and not down["running" + owner]
+    assert states[j + 1]["running" + owner] and states[j + 1]["generation" + owner] == 1
+    for key, var in model.variables.items():
+        if var.owner == owner.lower() and var.storage == "volatile":
+            assert down[key] == states[0][key]
+        elif key != "suppressedExchange" or cut != "PaymentCommit":
+            assert before[key] == down[key]
+    if cut == "BetweenCommits":
+        assert before["worker"] == "writingIntent" and "PersistIntent" not in actions
+        return
+    assert states[-1]["status"] == "CONFIRMED" and len(states[-1]["charges"]) == 1
+    if cut == "AfterCreation":
+        assert down["reserveIntent"] == "READY" and actions[j + 1] == "SelectIntent"
+    if cut == "ChargeResponse":
+        assert before["raw"]["outcome"] == "Accepted" and before["chargeIntent"] == "READY"
+        assert actions[i - 1] == "DeliverResponse" and actions[j + 1] == "Retry"
+        assert before["balance"] == 9000 and before["attempt"]["generation"] == 0
+        assert states[j + 2]["attempt"]["generation"] == 1
+    if cut == "PaymentCommit":
+        assert down["suppressedExchange"] == before["attempt"] and "Timeout" in actions
+    if cut in ("ChargeResponse", "PaymentCommit"):
+        assert actions.count("CommitCharge") == 1 and actions.count("ReplayCharge") == 1
+    if cut == "InFlight":
+        k = actions.index("DiscardOldResponse")
+        assert states[k]["response"]["exchange"]["generation"] < states[k]["generationOrder"]
+        assert states[k + 1]["response"] == states[0]["response"]
+        for k, step in enumerate(actions):
+            if step == "DeliverResponse":
+                assert states[k]["response"]["exchange"]["generation"] == states[k]["generationOrder"]
+
+
+def test_independent_budgets_in_one_execution():
+    actions, states = trace("V8Combined")
+    counters = ("requestsLeft", "lossesLeft", "crashesLeft")
+    assert [states[0][k] for k in counters] == [2, 1, 1]
+    for i, action in enumerate(actions):
+        for key, prefix in zip(counters, ("DropRequest", "DropAfter", "Crash"), strict=True):
+            assert states[i][key] - states[i + 1][key] == int(action.startswith(prefix))
+    assert not any(states[-1][k] for k in counters)
+    assert states[-1]["status"] == "CONFIRMED" and states[-1]["chargeReceiptReplayed"]

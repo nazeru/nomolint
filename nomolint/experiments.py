@@ -1,4 +1,4 @@
-"""Exhaustive safety checks and separate first-error traces for a declarative suite."""
+"""Run independent safety, reachability, work and temporal checks for an IR suite."""
 import argparse
 import os
 from concurrent.futures import ThreadPoolExecutor
@@ -20,7 +20,7 @@ def run_suite(folder, out, java, jar):
         safety = run_tlc(java, jar, module, config, keep_going=True)
         expected = {"Check_" + case.violation} if case.violation else set()
         matched = safety["exhaustive"] and set(safety["reports"]) == expected
-        result = {"safety": safety}
+        result = {"safety": safety, "deadlock": safety["status"] == "deadlock"}
         if case.witness or case.violation:
             witness = "Unreachable_" + case.witness if case.witness else None
             search = run_tlc(java, jar, module, config, witness=witness,
@@ -29,6 +29,20 @@ def run_suite(folder, out, java, jar):
             matched &= (search["status"] == ("witness" if witness else "violated")
                         and set(search["reports"]) == ({witness} if witness else expected)
                         and "trace" in search)
+        if case.progress:
+            work = run_tlc(java, jar, module, out / f"{name}.work.cfg",
+                           trace=evidence / f"{name}.work.json")
+            live = run_tlc(java, jar, module, out / f"{name}.live.cfg",
+                           trace=evidence / f"{name}.live.json")
+            result.update(work=work, liveness=live)
+            if case.progress == "lost_work":
+                matched &= work["status"] == "violated" and work["reports"] == {"WorkAvailable": 1}
+            else:
+                matched &= work["status"] == "passed"
+            if case.progress == "passed":
+                matched &= live["status"] == "passed"
+            else:
+                matched &= live["status"] == "liveness_violation" and live["reports"] == {"Live01": 1}
         result["matched"] = matched
         return result
 
@@ -51,6 +65,7 @@ def main():
     for name, result in results.items():
         safety = result["safety"]
         print(name, safety["status"], safety["distinct"], safety["reports"],
+              result.get("work", {}).get("status", ""), result.get("liveness", {}).get("status", ""),
               result.get("search", {}).get("status", ""), "OK" if result["matched"] else "MISMATCH")
     return 0 if all(r["matched"] for r in results.values()) else 1
 

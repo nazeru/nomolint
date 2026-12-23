@@ -18,6 +18,39 @@
       }
     ]
   },
+  "Step_CreateWithoutIntent": {
+    "ir_action": "CreateWithoutIntent",
+    "owner": "order",
+    "boundary": "commit",
+    "atomic_group": "O1a",
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "order.create.commit",
+        "file": "services/order/repository.py",
+        "function": "Orders.create"
+      }
+    ]
+  },
+  "Step_PersistIntent": {
+    "ir_action": "PersistIntent",
+    "owner": "order",
+    "boundary": "commit",
+    "atomic_group": "O1b",
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "outbox.intent.commit",
+        "file": "services/order/repository.py",
+        "function": "Orders.create"
+      },
+      {
+        "action_id": "outbox.intent.persist",
+        "file": "services/order/outbox.py",
+        "function": "persist"
+      }
+    ]
+  },
   "Step_SelectIntent": {
     "ir_action": "SelectIntent",
     "owner": "order",
@@ -25,6 +58,11 @@
     "atomic_group": null,
     "abstract": false,
     "sources": [
+      {
+        "action_id": "order.recovery.resume",
+        "file": "services/order/recovery.py",
+        "function": "recover"
+      },
       {
         "action_id": "outbox.pending.read",
         "file": "services/order/outbox.py",
@@ -44,6 +82,11 @@
     "atomic_group": null,
     "abstract": false,
     "sources": [
+      {
+        "action_id": "order.recovery.resume",
+        "file": "services/order/recovery.py",
+        "function": "recover"
+      },
       {
         "action_id": "outbox.pending.read",
         "file": "services/order/outbox.py",
@@ -406,7 +449,7 @@
   "Step_DeliverResponse": {
     "ir_action": "DeliverResponse",
     "owner": "order",
-    "boundary": "receive",
+    "boundary": "receive_response",
     "atomic_group": null,
     "abstract": false,
     "sources": [
@@ -438,6 +481,32 @@
         "action_id": "order.payment.response",
         "file": "common/transport.py",
         "function": "Transport.exchange"
+      }
+    ]
+  },
+  "Step_DiscardOldResponse": {
+    "ir_action": "DiscardOldResponse",
+    "owner": "order",
+    "boundary": "discard",
+    "atomic_group": null,
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "transport.closed_exchange",
+        "origin": "synthetic"
+      }
+    ]
+  },
+  "Step_DiscardOldTimeout": {
+    "ir_action": "DiscardOldTimeout",
+    "owner": "order",
+    "boundary": "discard",
+    "atomic_group": null,
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "transport.closed_exchange",
+        "origin": "synthetic"
       }
     ]
   },
@@ -663,6 +732,20 @@
         "action_id": "order.cancel.commit",
         "file": "services/order/repository.py",
         "function": "Orders.transition"
+      }
+    ]
+  },
+  "Step_EmptyPoll": {
+    "ir_action": "EmptyPoll",
+    "owner": "order",
+    "boundary": "environment",
+    "atomic_group": null,
+    "abstract": true,
+    "sources": [
+      {
+        "action_id": "outbox.pending.read",
+        "file": "services/order/outbox.py",
+        "function": "pending"
       }
     ]
   },

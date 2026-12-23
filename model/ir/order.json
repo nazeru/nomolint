@@ -4,18 +4,18 @@
   "enums": {
     "Status": ["ABSENT", "PENDING", "COMPENSATING", "CONFIRMED", "CANCELLED"],
     "Phase": ["new", "reserve", "charge", "confirm", "refund", "release", "cancel", "done"],
-    "Mark": ["ABSENT", "READY", "DONE"],
+    "Mark": ["ABSENT", "READY", "CLAIMED", "DONE"],
     "Key": ["", "saga-1:reserve", "saga-1:charge", "saga-1:refund", "saga-1:release"],
     "Sku": ["", "book"],
     "Account": ["alice"],
-    "Worker": ["idle", "selected", "prepared", "waiting", "received", "known", "timedOut", "syntheticRejected"],
+    "Worker": ["idle", "writingIntent", "selected", "prepared", "waiting", "received", "known", "timedOut", "syntheticRejected"],
     "Handler": ["idle", "received", "committed", "replayed", "refundCommitted", "releaseCommitted"],
     "Outcome": ["None", "Accepted", "Rejected"],
     "Observation": ["None", "Unknown(timeout)", "Known(Accepted)", "Known(Rejected)"],
     "Reason": ["None", "insufficient_stock", "insufficient_funds", "confirmation_rejected", "assumed_timeout"]
   },
   "records": {
-    "Exchange": {"operationId": "Key", "attempt": "Int"},
+    "Exchange": {"operationId": "Key", "attempt": "Int", "generation": "Int"},
     "Reply": {"exchange": "Exchange", "outcome": "Outcome"},
     "Reservation": {"operationId": "Key", "sku": "Sku", "quantity": "Int"},
     "Charge": {"effectId": "Int", "operationId": "Key", "account": "Account", "amount": "Int"},
@@ -28,14 +28,14 @@
     "amount": {"type": "Int", "value": 1000},
     "reserveKey": {"type": "Key", "value": "saga-1:reserve"},
     "chargeKey": {"type": "Key", "value": "saga-1:charge"},
-    "noExchange": {"type": "Exchange", "value": {"operationId": "", "attempt": 0}},
+    "noExchange": {"type": "Exchange", "value": {"operationId": "", "attempt": 0, "generation": 0}},
     "noReply": {"type": "Reply", "value": {"exchange": "$noExchange", "outcome": "None"}},
     "noReservation": {"type": "Reservation", "value": {"operationId": "", "sku": "", "quantity": 0}},
     "reservedStock": {"type": "Reservation", "value": {"operationId": "$reserveKey", "sku": "book", "quantity": "$quantity"}},
     "refundKey": {"type": "Key", "value": "saga-1:refund"},
     "releaseKey": {"type": "Key", "value": "saga-1:release"}
   },
-  "policies": ["idempotentCharge", "assumeTimeoutFailed", "refundOnRejection"],
+  "policies": ["idempotentCharge", "assumeTimeoutFailed", "refundOnRejection", "atomicCreation", "claimOnce"],
   "variables": {
     "status": {"owner": "order", "storage": "durable", "type": "Status", "value": "ABSENT"},
     "phase": {"owner": "order", "storage": "durable", "type": "Phase", "value": "new"},
@@ -74,6 +74,45 @@
     "releaseExchange": {"owner": "inventory", "storage": "volatile", "type": "Exchange", "value": "$noExchange"},
     "releaseOutcome": {"owner": "inventory", "storage": "volatile", "type": "Outcome", "value": "None"}
   },
+  "sites": {
+    "ReserveFirst": {
+      "kind": "pre_delivery", "action": "SendRequest", "pc": "worker", "exchange": "attempt",
+      "suppressed": "suppressedExchange", "timeout": "Timeout",
+      "condition": ["and", ["=", "$attempt.operationId", "$reserveKey"], ["=", "$attempt.attempt", 1]],
+      "hook": {"action_id": "order.inventory.send", "file": "common/transport.py", "function": "Transport.send_command"}
+    },
+    "ChargeFirst": {
+      "kind": "pre_delivery", "action": "SendRequest", "pc": "worker", "exchange": "attempt",
+      "suppressed": "suppressedExchange", "timeout": "Timeout",
+      "condition": ["and", ["=", "$attempt.operationId", "$chargeKey"], ["=", "$attempt.attempt", 1]],
+      "hook": {"action_id": "order.payment.send", "file": "common/transport.py", "function": "Transport.send_command"}
+    },
+    "AfterCreation": {
+      "kind": "post_commit", "action": "CreateOrder",
+      "hook": {"action_id": "order.create.commit.after_commit", "file": "common/runtime.py", "function": "Trial.transaction"}
+    },
+    "BetweenCommits": {
+      "kind": "between_commits", "action": "CreateWithoutIntent",
+      "hook": {"action_id": "order.create.between_order_and_outbox", "file": "services/order/repository.py", "function": "Orders.create"}
+    },
+    "ChargeResponse": {
+      "kind": "post_receive", "action": "DeliverResponse",
+      "condition": ["=", "$raw.exchange.operationId", "$chargeKey"],
+      "hook": {"action_id": "order.payment.response", "file": "common/transport.py", "function": "Transport.exchange"}
+    },
+    "PaymentCommit": {
+      "kind": "post_commit", "action": "CommitCharge",
+      "hook": {"action_id": "payment.charge.commit", "file": "common/receiver.py", "function": "add_remote_routes.command"}
+    },
+    "InFlight": {
+      "kind": "post_send", "action": "SendRequest",
+      "hook": {"action_id": "transport.in_flight", "origin": "synthetic"}
+    }
+  },
+  "restarts": {
+    "order": {"action_id": "order.process.start", "file": "common/runtime.py", "function": "Trial.start"},
+    "payment": {"action_id": "payment.process.start", "file": "common/runtime.py", "function": "Trial.start"}
+  },
   "actions": {
     "CreateOrder": {
       "owner": "order",
@@ -83,13 +122,29 @@
         {"action_id": "order.create.commit", "file": "services/order/repository.py", "function": "Orders.create"},
         {"action_id": "outbox.intent.persist", "file": "services/order/outbox.py", "function": "persist"}
       ],
-      "guards": [["=", "$phase", "new"]],
+      "guards": ["$atomicCreation", ["=", "$phase", "new"]],
       "updates": {"status": "PENDING", "phase": "reserve", "reserveIntent": "READY"}
+    },
+    "CreateWithoutIntent": {
+      "owner": "order", "boundary": "commit", "group": "O1a",
+      "sources": [{"action_id": "order.create.commit", "file": "services/order/repository.py", "function": "Orders.create"}],
+      "guards": [["not", "$atomicCreation"], ["=", "$phase", "new"]],
+      "updates": {"status": "PENDING", "phase": "reserve", "worker": "writingIntent"}
+    },
+    "PersistIntent": {
+      "owner": "order", "boundary": "commit", "group": "O1b",
+      "sources": [
+        {"action_id": "outbox.intent.commit", "file": "services/order/repository.py", "function": "Orders.create"},
+        {"action_id": "outbox.intent.persist", "file": "services/order/outbox.py", "function": "persist"}
+      ],
+      "guards": [["=", "$worker", "writingIntent"]],
+      "updates": {"reserveIntent": "READY", "worker": "idle"}
     },
     "SelectIntent": {
       "owner": "order",
       "boundary": "local",
       "sources": [
+        {"action_id": "order.recovery.resume", "file": "services/order/recovery.py", "function": "recover"},
         {"action_id": "outbox.pending.read", "file": "services/order/outbox.py", "function": "pending"},
         {"action_id": "order.compensation.start", "file": "services/order/saga.py", "function": "Saga.advance"}
       ],
@@ -119,7 +174,7 @@
               ["if", ["=", "$phase", "refund"], "$refundKey", "$releaseKey"]
             ]
           ],
-          "attempt": ["+", "$dispatches", 1]
+          "attempt": ["+", "$dispatches", 1], "generation": "$generation"
         }
       }
     },
@@ -127,21 +182,24 @@
       "owner": "order",
       "boundary": "local",
       "sources": [
+        {"action_id": "order.recovery.resume", "file": "services/order/recovery.py", "function": "recover"},
         {"action_id": "outbox.pending.read", "file": "services/order/outbox.py", "function": "pending"},
         {"action_id": "order.retry", "file": "services/order/saga.py", "function": "Saga.advance"},
         {"action_id": "order.compensation.start", "file": "services/order/saga.py", "function": "Saga.advance"}
       ],
       "guards": [
-        ["=", "$worker", "timedOut"],
-        ["=", "$observation", "Unknown(timeout)"],
+        ["or",
+          ["and", ["=", "$worker", "idle"], [">", "$dispatches", 0]],
+          ["and", ["=", "$worker", "timedOut"], ["=", "$observation", "Unknown(timeout)"],
+            ["not", ["and", "$assumeTimeoutFailed", ["or", ["=", "$phase", "reserve"], ["=", "$phase", "charge"]]]]]
+        ],
         [
           "or",
           ["and", ["=", "$phase", "reserve"], ["=", "$reserveIntent", "READY"]],
           ["and", ["=", "$phase", "charge"], ["=", "$chargeIntent", "READY"]],
           ["and", ["=", "$phase", "refund"], ["=", "$refundIntent", "READY"]],
           ["and", ["=", "$phase", "release"], ["=", "$releaseIntent", "READY"]]
-        ],
-        ["not", ["and", "$assumeTimeoutFailed", ["or", ["=", "$phase", "reserve"], ["=", "$phase", "charge"]]]]
+        ]
       ],
       "updates": {
         "worker": "selected",
@@ -158,7 +216,7 @@
               ["if", ["=", "$phase", "refund"], "$refundKey", "$releaseKey"]
             ]
           ],
-          "attempt": ["+", "$dispatches", 1]
+          "attempt": ["+", "$dispatches", 1], "generation": "$generation"
         }
       }
     },
@@ -174,7 +232,13 @@
         }
       ],
       "guards": [["=", "$worker", "selected"]],
-      "updates": {"worker": "prepared", "dispatches": ["+", "$dispatches", 1]}
+      "updates": {
+        "worker": "prepared", "dispatches": ["+", "$dispatches", 1],
+        "reserveIntent": ["if", ["and", "$claimOnce", ["=", "$phase", "reserve"]], "CLAIMED", "$reserveIntent"],
+        "chargeIntent": ["if", ["and", "$claimOnce", ["=", "$phase", "charge"]], "CLAIMED", "$chargeIntent"],
+        "refundIntent": ["if", ["and", "$claimOnce", ["=", "$phase", "refund"]], "CLAIMED", "$refundIntent"],
+        "releaseIntent": ["if", ["and", "$claimOnce", ["=", "$phase", "release"]], "CLAIMED", "$releaseIntent"]
+      }
     },
     "SendRequest": {
       "owner": "order",
@@ -580,7 +644,7 @@
     },
     "DeliverResponse": {
       "owner": "order",
-      "boundary": "receive",
+      "boundary": "receive_response",
       "sources": [
         {"action_id": "order.inventory.response", "file": "common/transport.py", "function": "Transport.exchange"},
         {"action_id": "order.payment.response", "file": "common/transport.py", "function": "Transport.exchange"}
@@ -601,6 +665,18 @@
         "observation": ["if", ["=", "$raw.outcome", "Accepted"], "Known(Accepted)", "Known(Rejected)"],
         "raw": "$noReply"
       }
+    },
+    "DiscardOldResponse": {
+      "owner": "order", "boundary": "discard",
+      "sources": [{"action_id": "transport.closed_exchange", "origin": "synthetic"}],
+      "guards": [["#", "$response", "$noReply"], ["<", "$response.exchange.generation", "$generation"]],
+      "updates": {"response": "$noReply"}
+    },
+    "DiscardOldTimeout": {
+      "owner": "order", "boundary": "discard",
+      "sources": [{"action_id": "transport.closed_exchange", "origin": "synthetic"}],
+      "guards": [["#", "$suppressedExchange", "$noExchange"], ["<", "$suppressedExchange.generation", "$generation"]],
+      "updates": {"suppressedExchange": "$noExchange"}
     },
     "Timeout": {
       "owner": "order",
@@ -664,7 +740,7 @@
       "guards": [
         ["=", "$phase", "reserve"],
         ["=", "$attempt.operationId", "$reserveKey"],
-        ["=", "$reserveIntent", "READY"],
+        ["=", "$reserveIntent", ["if", "$claimOnce", "CLAIMED", "READY"]],
         [
           "or",
           ["and", ["=", "$worker", "known"], ["=", "$observation", "Known(Rejected)"]],
@@ -699,7 +775,7 @@
       "guards": [
         ["=", "$phase", "charge"],
         ["=", "$attempt.operationId", "$chargeKey"],
-        ["=", "$chargeIntent", "READY"],
+        ["=", "$chargeIntent", ["if", "$claimOnce", "CLAIMED", "READY"]],
         [
           "or",
           ["and", ["=", "$worker", "known"], ["=", "$observation", "Known(Rejected)"]],
@@ -765,7 +841,7 @@
       "guards": [
         ["=", "$phase", "refund"],
         ["=", "$attempt.operationId", "$refundKey"],
-        ["=", "$refundIntent", "READY"],
+        ["=", "$refundIntent", ["if", "$claimOnce", "CLAIMED", "READY"]],
         ["=", "$worker", "known"],
         ["=", "$observation", "Known(Accepted)"]
       ],
@@ -795,7 +871,7 @@
       "guards": [
         ["=", "$phase", "release"],
         ["=", "$attempt.operationId", "$releaseKey"],
-        ["=", "$releaseIntent", "READY"],
+        ["=", "$releaseIntent", ["if", "$claimOnce", "CLAIMED", "READY"]],
         ["=", "$worker", "known"],
         ["=", "$observation", "Known(Accepted)"]
       ],
@@ -819,6 +895,20 @@
       "guards": [["=", "$phase", "cancel"], ["=", "$worker", "idle"]],
       "updates": {"status": "CANCELLED", "phase": "done"},
       "group": "O5"
+    },
+    "EmptyPoll": {
+      "owner": "order", "boundary": "environment",
+      "sources": [{"action_id": "outbox.pending.read", "file": "services/order/outbox.py", "function": "pending"}],
+      "guards": [
+        ["or", ["=", "$worker", "idle"], ["=", "$worker", "timedOut"]],
+        ["or",
+          ["and", ["=", "$phase", "reserve"], ["#", "$reserveIntent", "READY"]],
+          ["and", ["=", "$phase", "charge"], ["#", "$chargeIntent", "READY"]],
+          ["and", ["=", "$phase", "refund"], ["#", "$refundIntent", "READY"]],
+          ["and", ["=", "$phase", "release"], ["#", "$releaseIntent", "READY"]]
+        ]
+      ],
+      "updates": {}
     },
     "TerminalIdle": {"owner": "network", "boundary": "environment", "sources": [], "guards": [["=", "$phase", "done"]], "updates": {}}
   },

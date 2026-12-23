@@ -5,7 +5,7 @@ EXTENDS Integers, Sequences, FiniteSets
 RECURSIVE Sum_(_)
 Sum_(xs_) == IF xs_ = <<>> THEN 0 ELSE Head(xs_) + Sum_(Tail(xs_))
 
-CONSTANTS initialStock, initialBalance, rejectConfirmation, idempotentCharge, assumeTimeoutFailed, refundOnRejection
+CONSTANTS initialStock, initialBalance, rejectConfirmation, idempotentCharge, assumeTimeoutFailed, refundOnRejection, atomicCreation, claimOnce
 
 quantity == 2
 
@@ -15,7 +15,7 @@ reserveKey == "saga-1:reserve"
 
 chargeKey == "saga-1:charge"
 
-noExchange == [operationId |-> "", attempt |-> 0]
+noExchange == [operationId |-> "", attempt |-> 0, generation |-> 0]
 
 noReply == [exchange |-> noExchange, outcome |-> "None"]
 
@@ -27,7 +27,15 @@ refundKey == "saga-1:refund"
 
 releaseKey == "saga-1:release"
 
+requestBudget == 0
+
+requestsLeft == 0
+
 faultBudget == 0
+
+crashBudget == 0
+
+crashesLeft == 0
 
 VARIABLES status, phase, dispatches, reserveIntent, chargeIntent, worker, attempt, raw, observation, stock, reservation, reserveReceipt, inventoryPc, reserveExchange, reserveOutcome, balance, charges, chargeReceipt, paymentPc, chargeExchange, chargeOutcome, chargeReceiptReplayed, request, response, suppressedExchange, reason, refunds, releaseOperationId, refundIntent, refundReceipt, refundExchange, refundOutcome, releaseIntent, releaseReceipt, releaseExchange, releaseOutcome, lossesLeft
 
@@ -76,47 +84,62 @@ TypeOK ==
     /\ status \in {"ABSENT", "PENDING", "COMPENSATING", "CONFIRMED", "CANCELLED"}
     /\ phase \in {"new", "reserve", "charge", "confirm", "refund", "release", "cancel", "done"}
     /\ dispatches \in Int
-    /\ reserveIntent \in {"ABSENT", "READY", "DONE"}
-    /\ chargeIntent \in {"ABSENT", "READY", "DONE"}
-    /\ worker \in {"idle", "selected", "prepared", "waiting", "received", "known", "timedOut", "syntheticRejected"}
-    /\ attempt \in [operationId : {"", "saga-1:reserve", "saga-1:charge", "saga-1:refund", "saga-1:release"}, attempt : Int]
-    /\ raw \in [exchange : [operationId : {"", "saga-1:reserve", "saga-1:charge", "saga-1:refund", "saga-1:release"}, attempt : Int], outcome : {"None", "Accepted", "Rejected"}]
+    /\ reserveIntent \in {"ABSENT", "READY", "CLAIMED", "DONE"}
+    /\ chargeIntent \in {"ABSENT", "READY", "CLAIMED", "DONE"}
+    /\ worker \in {"idle", "writingIntent", "selected", "prepared", "waiting", "received", "known", "timedOut", "syntheticRejected"}
+    /\ attempt \in [operationId : {"", "saga-1:reserve", "saga-1:charge", "saga-1:refund", "saga-1:release"}, attempt : Int, generation : Int]
+    /\ raw \in [exchange : [operationId : {"", "saga-1:reserve", "saga-1:charge", "saga-1:refund", "saga-1:release"}, attempt : Int, generation : Int], outcome : {"None", "Accepted", "Rejected"}]
     /\ observation \in {"None", "Unknown(timeout)", "Known(Accepted)", "Known(Rejected)"}
     /\ stock \in Int
     /\ reservation \in [operationId : {"", "saga-1:reserve", "saga-1:charge", "saga-1:refund", "saga-1:release"}, sku : {"", "book"}, quantity : Int]
     /\ reserveReceipt \in {"None", "Accepted", "Rejected"}
     /\ inventoryPc \in {"idle", "received", "committed", "replayed", "refundCommitted", "releaseCommitted"}
-    /\ reserveExchange \in [operationId : {"", "saga-1:reserve", "saga-1:charge", "saga-1:refund", "saga-1:release"}, attempt : Int]
+    /\ reserveExchange \in [operationId : {"", "saga-1:reserve", "saga-1:charge", "saga-1:refund", "saga-1:release"}, attempt : Int, generation : Int]
     /\ reserveOutcome \in {"None", "Accepted", "Rejected"}
     /\ balance \in Int
     /\ charges \in Seq([effectId : Int, operationId : {"", "saga-1:reserve", "saga-1:charge", "saga-1:refund", "saga-1:release"}, account : {"alice"}, amount : Int])
     /\ chargeReceipt \in {"None", "Accepted", "Rejected"}
     /\ paymentPc \in {"idle", "received", "committed", "replayed", "refundCommitted", "releaseCommitted"}
-    /\ chargeExchange \in [operationId : {"", "saga-1:reserve", "saga-1:charge", "saga-1:refund", "saga-1:release"}, attempt : Int]
+    /\ chargeExchange \in [operationId : {"", "saga-1:reserve", "saga-1:charge", "saga-1:refund", "saga-1:release"}, attempt : Int, generation : Int]
     /\ chargeOutcome \in {"None", "Accepted", "Rejected"}
     /\ chargeReceiptReplayed \in BOOLEAN
-    /\ request \in [operationId : {"", "saga-1:reserve", "saga-1:charge", "saga-1:refund", "saga-1:release"}, attempt : Int]
-    /\ response \in [exchange : [operationId : {"", "saga-1:reserve", "saga-1:charge", "saga-1:refund", "saga-1:release"}, attempt : Int], outcome : {"None", "Accepted", "Rejected"}]
-    /\ suppressedExchange \in [operationId : {"", "saga-1:reserve", "saga-1:charge", "saga-1:refund", "saga-1:release"}, attempt : Int]
+    /\ request \in [operationId : {"", "saga-1:reserve", "saga-1:charge", "saga-1:refund", "saga-1:release"}, attempt : Int, generation : Int]
+    /\ response \in [exchange : [operationId : {"", "saga-1:reserve", "saga-1:charge", "saga-1:refund", "saga-1:release"}, attempt : Int, generation : Int], outcome : {"None", "Accepted", "Rejected"}]
+    /\ suppressedExchange \in [operationId : {"", "saga-1:reserve", "saga-1:charge", "saga-1:refund", "saga-1:release"}, attempt : Int, generation : Int]
     /\ reason \in {"None", "insufficient_stock", "insufficient_funds", "confirmation_rejected", "assumed_timeout"}
     /\ refunds \in Seq([effectId : Int, operationId : {"", "saga-1:reserve", "saga-1:charge", "saga-1:refund", "saga-1:release"}, chargeEffectId : Int, account : {"alice"}, amount : Int])
     /\ releaseOperationId \in {"", "saga-1:reserve", "saga-1:charge", "saga-1:refund", "saga-1:release"}
-    /\ refundIntent \in {"ABSENT", "READY", "DONE"}
+    /\ refundIntent \in {"ABSENT", "READY", "CLAIMED", "DONE"}
     /\ refundReceipt \in {"None", "Accepted", "Rejected"}
-    /\ refundExchange \in [operationId : {"", "saga-1:reserve", "saga-1:charge", "saga-1:refund", "saga-1:release"}, attempt : Int]
+    /\ refundExchange \in [operationId : {"", "saga-1:reserve", "saga-1:charge", "saga-1:refund", "saga-1:release"}, attempt : Int, generation : Int]
     /\ refundOutcome \in {"None", "Accepted", "Rejected"}
-    /\ releaseIntent \in {"ABSENT", "READY", "DONE"}
+    /\ releaseIntent \in {"ABSENT", "READY", "CLAIMED", "DONE"}
     /\ releaseReceipt \in {"None", "Accepted", "Rejected"}
-    /\ releaseExchange \in [operationId : {"", "saga-1:reserve", "saga-1:charge", "saga-1:refund", "saga-1:release"}, attempt : Int]
+    /\ releaseExchange \in [operationId : {"", "saga-1:reserve", "saga-1:charge", "saga-1:refund", "saga-1:release"}, attempt : Int, generation : Int]
     /\ releaseOutcome \in {"None", "Accepted", "Rejected"}
     /\ lossesLeft \in 0..faultBudget
 
 Step_CreateOrder ==
+    /\ atomicCreation
     /\ (phase = "new")
     /\ status' = "PENDING"
     /\ phase' = "reserve"
     /\ reserveIntent' = "READY"
     /\ UNCHANGED <<dispatches, chargeIntent, worker, attempt, raw, observation, stock, reservation, reserveReceipt, inventoryPc, reserveExchange, reserveOutcome, balance, charges, chargeReceipt, paymentPc, chargeExchange, chargeOutcome, chargeReceiptReplayed, request, response, suppressedExchange, reason, refunds, releaseOperationId, refundIntent, refundReceipt, refundExchange, refundOutcome, releaseIntent, releaseReceipt, releaseExchange, releaseOutcome, lossesLeft>>
+
+Step_CreateWithoutIntent ==
+    /\ ~(atomicCreation)
+    /\ (phase = "new")
+    /\ status' = "PENDING"
+    /\ phase' = "reserve"
+    /\ worker' = "writingIntent"
+    /\ UNCHANGED <<dispatches, reserveIntent, chargeIntent, attempt, raw, observation, stock, reservation, reserveReceipt, inventoryPc, reserveExchange, reserveOutcome, balance, charges, chargeReceipt, paymentPc, chargeExchange, chargeOutcome, chargeReceiptReplayed, request, response, suppressedExchange, reason, refunds, releaseOperationId, refundIntent, refundReceipt, refundExchange, refundOutcome, releaseIntent, releaseReceipt, releaseExchange, releaseOutcome, lossesLeft>>
+
+Step_PersistIntent ==
+    /\ (worker = "writingIntent")
+    /\ reserveIntent' = "READY"
+    /\ worker' = "idle"
+    /\ UNCHANGED <<status, phase, dispatches, chargeIntent, attempt, raw, observation, stock, reservation, reserveReceipt, inventoryPc, reserveExchange, reserveOutcome, balance, charges, chargeReceipt, paymentPc, chargeExchange, chargeOutcome, chargeReceiptReplayed, request, response, suppressedExchange, reason, refunds, releaseOperationId, refundIntent, refundReceipt, refundExchange, refundOutcome, releaseIntent, releaseReceipt, releaseExchange, releaseOutcome, lossesLeft>>
 
 Step_SelectIntent ==
     /\ (worker = "idle")
@@ -124,24 +147,26 @@ Step_SelectIntent ==
     /\ (((phase = "reserve") /\ (reserveIntent = "READY")) \/ ((phase = "charge") /\ (chargeIntent = "READY")) \/ ((phase = "refund") /\ (refundIntent = "READY")) \/ ((phase = "release") /\ (releaseIntent = "READY")))
     /\ worker' = "selected"
     /\ observation' = "None"
-    /\ attempt' = [operationId |-> (IF (phase = "reserve") THEN reserveKey ELSE (IF (phase = "charge") THEN chargeKey ELSE (IF (phase = "refund") THEN refundKey ELSE releaseKey))), attempt |-> (dispatches + 1)]
+    /\ attempt' = [operationId |-> (IF (phase = "reserve") THEN reserveKey ELSE (IF (phase = "charge") THEN chargeKey ELSE (IF (phase = "refund") THEN refundKey ELSE releaseKey))), attempt |-> (dispatches + 1), generation |-> 0]
     /\ UNCHANGED <<status, phase, dispatches, reserveIntent, chargeIntent, raw, stock, reservation, reserveReceipt, inventoryPc, reserveExchange, reserveOutcome, balance, charges, chargeReceipt, paymentPc, chargeExchange, chargeOutcome, chargeReceiptReplayed, request, response, suppressedExchange, reason, refunds, releaseOperationId, refundIntent, refundReceipt, refundExchange, refundOutcome, releaseIntent, releaseReceipt, releaseExchange, releaseOutcome, lossesLeft>>
 
 Step_Retry ==
-    /\ (worker = "timedOut")
-    /\ (observation = "Unknown(timeout)")
+    /\ (((worker = "idle") /\ (dispatches > 0)) \/ ((worker = "timedOut") /\ (observation = "Unknown(timeout)") /\ ~((assumeTimeoutFailed /\ ((phase = "reserve") \/ (phase = "charge"))))))
     /\ (((phase = "reserve") /\ (reserveIntent = "READY")) \/ ((phase = "charge") /\ (chargeIntent = "READY")) \/ ((phase = "refund") /\ (refundIntent = "READY")) \/ ((phase = "release") /\ (releaseIntent = "READY")))
-    /\ ~((assumeTimeoutFailed /\ ((phase = "reserve") \/ (phase = "charge"))))
     /\ worker' = "selected"
     /\ observation' = "None"
-    /\ attempt' = [operationId |-> (IF (phase = "reserve") THEN reserveKey ELSE (IF (phase = "charge") THEN chargeKey ELSE (IF (phase = "refund") THEN refundKey ELSE releaseKey))), attempt |-> (dispatches + 1)]
+    /\ attempt' = [operationId |-> (IF (phase = "reserve") THEN reserveKey ELSE (IF (phase = "charge") THEN chargeKey ELSE (IF (phase = "refund") THEN refundKey ELSE releaseKey))), attempt |-> (dispatches + 1), generation |-> 0]
     /\ UNCHANGED <<status, phase, dispatches, reserveIntent, chargeIntent, raw, stock, reservation, reserveReceipt, inventoryPc, reserveExchange, reserveOutcome, balance, charges, chargeReceipt, paymentPc, chargeExchange, chargeOutcome, chargeReceiptReplayed, request, response, suppressedExchange, reason, refunds, releaseOperationId, refundIntent, refundReceipt, refundExchange, refundOutcome, releaseIntent, releaseReceipt, releaseExchange, releaseOutcome, lossesLeft>>
 
 Step_PrepareDispatch ==
     /\ (worker = "selected")
     /\ worker' = "prepared"
     /\ dispatches' = (dispatches + 1)
-    /\ UNCHANGED <<status, phase, reserveIntent, chargeIntent, attempt, raw, observation, stock, reservation, reserveReceipt, inventoryPc, reserveExchange, reserveOutcome, balance, charges, chargeReceipt, paymentPc, chargeExchange, chargeOutcome, chargeReceiptReplayed, request, response, suppressedExchange, reason, refunds, releaseOperationId, refundIntent, refundReceipt, refundExchange, refundOutcome, releaseIntent, releaseReceipt, releaseExchange, releaseOutcome, lossesLeft>>
+    /\ reserveIntent' = (IF (claimOnce /\ (phase = "reserve")) THEN "CLAIMED" ELSE reserveIntent)
+    /\ chargeIntent' = (IF (claimOnce /\ (phase = "charge")) THEN "CLAIMED" ELSE chargeIntent)
+    /\ refundIntent' = (IF (claimOnce /\ (phase = "refund")) THEN "CLAIMED" ELSE refundIntent)
+    /\ releaseIntent' = (IF (claimOnce /\ (phase = "release")) THEN "CLAIMED" ELSE releaseIntent)
+    /\ UNCHANGED <<status, phase, attempt, raw, observation, stock, reservation, reserveReceipt, inventoryPc, reserveExchange, reserveOutcome, balance, charges, chargeReceipt, paymentPc, chargeExchange, chargeOutcome, chargeReceiptReplayed, request, response, suppressedExchange, reason, refunds, releaseOperationId, refundReceipt, refundExchange, refundOutcome, releaseReceipt, releaseExchange, releaseOutcome, lossesLeft>>
 
 Step_SendRequest ==
     /\ (worker = "prepared")
@@ -318,6 +343,18 @@ Step_LearnResponse ==
     /\ raw' = noReply
     /\ UNCHANGED <<status, phase, dispatches, reserveIntent, chargeIntent, attempt, stock, reservation, reserveReceipt, inventoryPc, reserveExchange, reserveOutcome, balance, charges, chargeReceipt, paymentPc, chargeExchange, chargeOutcome, chargeReceiptReplayed, request, response, suppressedExchange, reason, refunds, releaseOperationId, refundIntent, refundReceipt, refundExchange, refundOutcome, releaseIntent, releaseReceipt, releaseExchange, releaseOutcome, lossesLeft>>
 
+Step_DiscardOldResponse ==
+    /\ (response # noReply)
+    /\ (response.exchange.generation < 0)
+    /\ response' = noReply
+    /\ UNCHANGED <<status, phase, dispatches, reserveIntent, chargeIntent, worker, attempt, raw, observation, stock, reservation, reserveReceipt, inventoryPc, reserveExchange, reserveOutcome, balance, charges, chargeReceipt, paymentPc, chargeExchange, chargeOutcome, chargeReceiptReplayed, request, suppressedExchange, reason, refunds, releaseOperationId, refundIntent, refundReceipt, refundExchange, refundOutcome, releaseIntent, releaseReceipt, releaseExchange, releaseOutcome, lossesLeft>>
+
+Step_DiscardOldTimeout ==
+    /\ (suppressedExchange # noExchange)
+    /\ (suppressedExchange.generation < 0)
+    /\ suppressedExchange' = noExchange
+    /\ UNCHANGED <<status, phase, dispatches, reserveIntent, chargeIntent, worker, attempt, raw, observation, stock, reservation, reserveReceipt, inventoryPc, reserveExchange, reserveOutcome, balance, charges, chargeReceipt, paymentPc, chargeExchange, chargeOutcome, chargeReceiptReplayed, request, response, reason, refunds, releaseOperationId, refundIntent, refundReceipt, refundExchange, refundOutcome, releaseIntent, releaseReceipt, releaseExchange, releaseOutcome, lossesLeft>>
+
 Step_Timeout ==
     /\ (worker = "waiting")
     /\ (suppressedExchange = attempt)
@@ -350,7 +387,7 @@ Step_SettleResult ==
 Step_RejectReserve ==
     /\ (phase = "reserve")
     /\ (attempt.operationId = reserveKey)
-    /\ (reserveIntent = "READY")
+    /\ (reserveIntent = (IF claimOnce THEN "CLAIMED" ELSE "READY"))
     /\ (((worker = "known") /\ (observation = "Known(Rejected)")) \/ ((worker = "syntheticRejected") /\ (observation = "Unknown(timeout)")))
     /\ reserveIntent' = "DONE"
     /\ phase' = "cancel"
@@ -365,7 +402,7 @@ Step_RejectReserve ==
 Step_RejectCharge ==
     /\ (phase = "charge")
     /\ (attempt.operationId = chargeKey)
-    /\ (chargeIntent = "READY")
+    /\ (chargeIntent = (IF claimOnce THEN "CLAIMED" ELSE "READY"))
     /\ (((worker = "known") /\ (observation = "Known(Rejected)")) \/ ((worker = "syntheticRejected") /\ (observation = "Unknown(timeout)")))
     /\ chargeIntent' = "DONE"
     /\ phase' = "release"
@@ -400,7 +437,7 @@ Step_RejectConfirmation ==
 Step_SettleRefund ==
     /\ (phase = "refund")
     /\ (attempt.operationId = refundKey)
-    /\ (refundIntent = "READY")
+    /\ (refundIntent = (IF claimOnce THEN "CLAIMED" ELSE "READY"))
     /\ (worker = "known")
     /\ (observation = "Known(Accepted)")
     /\ refundIntent' = "DONE"
@@ -415,7 +452,7 @@ Step_SettleRefund ==
 Step_SettleRelease ==
     /\ (phase = "release")
     /\ (attempt.operationId = releaseKey)
-    /\ (releaseIntent = "READY")
+    /\ (releaseIntent = (IF claimOnce THEN "CLAIMED" ELSE "READY"))
     /\ (worker = "known")
     /\ (observation = "Known(Accepted)")
     /\ releaseIntent' = "DONE"
@@ -433,12 +470,19 @@ Step_CancelOrder ==
     /\ phase' = "done"
     /\ UNCHANGED <<dispatches, reserveIntent, chargeIntent, worker, attempt, raw, observation, stock, reservation, reserveReceipt, inventoryPc, reserveExchange, reserveOutcome, balance, charges, chargeReceipt, paymentPc, chargeExchange, chargeOutcome, chargeReceiptReplayed, request, response, suppressedExchange, reason, refunds, releaseOperationId, refundIntent, refundReceipt, refundExchange, refundOutcome, releaseIntent, releaseReceipt, releaseExchange, releaseOutcome, lossesLeft>>
 
+Step_EmptyPoll ==
+    /\ ((worker = "idle") \/ (worker = "timedOut"))
+    /\ (((phase = "reserve") /\ (reserveIntent # "READY")) \/ ((phase = "charge") /\ (chargeIntent # "READY")) \/ ((phase = "refund") /\ (refundIntent # "READY")) \/ ((phase = "release") /\ (releaseIntent # "READY")))
+    /\ UNCHANGED <<status, phase, dispatches, reserveIntent, chargeIntent, worker, attempt, raw, observation, stock, reservation, reserveReceipt, inventoryPc, reserveExchange, reserveOutcome, balance, charges, chargeReceipt, paymentPc, chargeExchange, chargeOutcome, chargeReceiptReplayed, request, response, suppressedExchange, reason, refunds, releaseOperationId, refundIntent, refundReceipt, refundExchange, refundOutcome, releaseIntent, releaseReceipt, releaseExchange, releaseOutcome, lossesLeft>>
+
 Step_TerminalIdle ==
     /\ (phase = "done")
     /\ UNCHANGED <<status, phase, dispatches, reserveIntent, chargeIntent, worker, attempt, raw, observation, stock, reservation, reserveReceipt, inventoryPc, reserveExchange, reserveOutcome, balance, charges, chargeReceipt, paymentPc, chargeExchange, chargeOutcome, chargeReceiptReplayed, request, response, suppressedExchange, reason, refunds, releaseOperationId, refundIntent, refundReceipt, refundExchange, refundOutcome, releaseIntent, releaseReceipt, releaseExchange, releaseOutcome, lossesLeft>>
 
 Next ==
     \/ Step_CreateOrder
+    \/ Step_CreateWithoutIntent
+    \/ Step_PersistIntent
     \/ Step_SelectIntent
     \/ Step_Retry
     \/ Step_PrepareDispatch
@@ -461,6 +505,8 @@ Next ==
     \/ Step_SendReleaseResponse
     \/ Step_DeliverResponse
     \/ Step_LearnResponse
+    \/ Step_DiscardOldResponse
+    \/ Step_DiscardOldTimeout
     \/ Step_Timeout
     \/ Step_AssumeFailure
     \/ Step_SettleResult
@@ -471,6 +517,7 @@ Next ==
     \/ Step_SettleRefund
     \/ Step_SettleRelease
     \/ Step_CancelOrder
+    \/ Step_EmptyPoll
     \/ Step_TerminalIdle
 
 Spec == Init /\ [][Next]_vars
@@ -516,5 +563,100 @@ Unreachable_NoFunds == ~(((business.status = "CANCELLED") /\ (phase = "done") /\
 Unreachable_Compensated == ~(((business.status = "CANCELLED") /\ (phase = "done") /\ (business.reservation = noReservation) /\ (business.stock = initialStock) /\ (business.balance = initialBalance) /\ (reserveIntent = "DONE") /\ (chargeIntent = "DONE") /\ (releaseIntent = "DONE") /\ (releaseReceipt = "Accepted") /\ (releaseOperationId = releaseKey) /\ (reason = "confirmation_rejected") /\ (refundReceipt = "Accepted") /\ (refundIntent = "DONE") /\ (Len(business.charges) = 1) /\ (Len(business.refunds) = 1) /\ (business.refunded = amount)))
 
 Unreachable_CompensationRecovery == ~(((business.status = "CANCELLED") /\ (phase = "done") /\ (business.reservation = noReservation) /\ (business.stock = initialStock) /\ (business.balance = initialBalance) /\ (reserveIntent = "DONE") /\ (chargeIntent = "DONE") /\ (releaseIntent = "DONE") /\ (releaseReceipt = "Accepted") /\ (releaseOperationId = releaseKey) /\ (reason = "confirmation_rejected") /\ (refundReceipt = "Accepted") /\ (refundIntent = "DONE") /\ (Len(business.charges) = 1) /\ (Len(business.refunds) = 1) /\ (business.refunded = amount) /\ (lossesLeft = 0) /\ (faultBudget > 0)))
+
+Unreachable_RequestRecovery == ~(((business.status = "CONFIRMED") /\ (requestBudget > 0) /\ (requestsLeft = 0) /\ (Len(business.charges) = 1)))
+
+Unreachable_CrashRecovery == ~(((business.status = "CONFIRMED") /\ (crashBudget > 0) /\ (crashesLeft = 0) /\ (Len(business.charges) = 1)))
+
+Unreachable_CrashReplay == ~(((business.status = "CONFIRMED") /\ (crashBudget > 0) /\ (crashesLeft = 0) /\ (Len(business.charges) = 1) /\ chargeReceiptReplayed))
+
+Unreachable_AllFaults == ~(((business.status = "CONFIRMED") /\ (crashBudget > 0) /\ (requestBudget > 0) /\ (faultBudget > 0) /\ (requestsLeft = 0) /\ (lossesLeft = 0) /\ (crashesLeft = 0) /\ chargeReceiptReplayed))
+
+Created == (business.status # "ABSENT")
+
+Terminal == ((business.status = "CONFIRMED") \/ (business.status = "CANCELLED"))
+
+Work ==
+    \/ Step_CreateOrder
+    \/ Step_CreateWithoutIntent
+    \/ Step_PersistIntent
+    \/ Step_SelectIntent
+    \/ Step_Retry
+    \/ Step_PrepareDispatch
+    \/ Step_SendRequest
+    \/ Step_ReceiveReserve
+    \/ Step_CommitReserve
+    \/ Step_ReplayReserve
+    \/ Step_SendReserveResponse
+    \/ Step_ReceiveCharge
+    \/ Step_CommitCharge
+    \/ Step_ReplayCharge
+    \/ Step_SendChargeResponse
+    \/ Step_ReceiveRefund
+    \/ Step_CommitRefund
+    \/ Step_ReplayRefund
+    \/ Step_SendRefundResponse
+    \/ Step_ReceiveRelease
+    \/ Step_CommitRelease
+    \/ Step_ReplayRelease
+    \/ Step_SendReleaseResponse
+    \/ Step_DeliverResponse
+    \/ Step_LearnResponse
+    \/ Step_DiscardOldResponse
+    \/ Step_DiscardOldTimeout
+    \/ Step_Timeout
+    \/ Step_AssumeFailure
+    \/ Step_SettleResult
+    \/ Step_RejectReserve
+    \/ Step_RejectCharge
+    \/ Step_ConfirmOrder
+    \/ Step_RejectConfirmation
+    \/ Step_SettleRefund
+    \/ Step_SettleRelease
+    \/ Step_CancelOrder
+
+WorkAvailable == (Created /\ ~Terminal) => ENABLED <<Work>>_vars
+
+FairSpec ==
+    /\ Spec
+    /\ WF_vars(Step_CreateOrder)
+    /\ WF_vars(Step_CreateWithoutIntent)
+    /\ WF_vars(Step_PersistIntent)
+    /\ WF_vars(Step_SelectIntent)
+    /\ WF_vars(Step_Retry)
+    /\ WF_vars(Step_PrepareDispatch)
+    /\ WF_vars(Step_SendRequest)
+    /\ WF_vars(Step_ReceiveReserve)
+    /\ WF_vars(Step_CommitReserve)
+    /\ WF_vars(Step_ReplayReserve)
+    /\ WF_vars(Step_SendReserveResponse)
+    /\ WF_vars(Step_ReceiveCharge)
+    /\ WF_vars(Step_CommitCharge)
+    /\ WF_vars(Step_ReplayCharge)
+    /\ WF_vars(Step_SendChargeResponse)
+    /\ WF_vars(Step_ReceiveRefund)
+    /\ WF_vars(Step_CommitRefund)
+    /\ WF_vars(Step_ReplayRefund)
+    /\ WF_vars(Step_SendRefundResponse)
+    /\ WF_vars(Step_ReceiveRelease)
+    /\ WF_vars(Step_CommitRelease)
+    /\ WF_vars(Step_ReplayRelease)
+    /\ WF_vars(Step_SendReleaseResponse)
+    /\ WF_vars(Step_DeliverResponse)
+    /\ WF_vars(Step_LearnResponse)
+    /\ WF_vars(Step_DiscardOldResponse)
+    /\ WF_vars(Step_DiscardOldTimeout)
+    /\ WF_vars(Step_Timeout)
+    /\ WF_vars(Step_AssumeFailure)
+    /\ WF_vars(Step_SettleResult)
+    /\ WF_vars(Step_RejectReserve)
+    /\ WF_vars(Step_RejectCharge)
+    /\ WF_vars(Step_ConfirmOrder)
+    /\ WF_vars(Step_RejectConfirmation)
+    /\ WF_vars(Step_SettleRefund)
+    /\ WF_vars(Step_SettleRelease)
+    /\ WF_vars(Step_CancelOrder)
+
+Live01 == Created ~> Terminal
 
 ====

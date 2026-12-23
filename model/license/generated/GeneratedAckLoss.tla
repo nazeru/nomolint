@@ -11,7 +11,15 @@ empty == [key |-> "", attempt |-> 0]
 
 grantKey == "grant:17"
 
+requestBudget == 0
+
+requestsLeft == 0
+
 faultBudget == 1
+
+crashBudget == 0
+
+crashesLeft == 0
 
 VARIABLES accessState, caller, pending, ack, assignments, savedKey, handler, incoming, request, reply, lost, lossesLeft
 

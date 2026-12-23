@@ -204,6 +204,19 @@
       ["=", "$business.refunded", "$amount"],
       ["=", "$lossesLeft", 0],
       [">", "$faultBudget", 0]
-    ]
+    ],
+    "RequestRecovery": ["and", ["=", "$business.status", "CONFIRMED"], [">", "$requestBudget", 0],
+      ["=", "$requestsLeft", 0], ["=", ["len", "$business.charges"], 1]],
+    "CrashRecovery": ["and", ["=", "$business.status", "CONFIRMED"], [">", "$crashBudget", 0],
+      ["=", "$crashesLeft", 0], ["=", ["len", "$business.charges"], 1]],
+    "CrashReplay": ["and", ["=", "$business.status", "CONFIRMED"], [">", "$crashBudget", 0],
+      ["=", "$crashesLeft", 0], ["=", ["len", "$business.charges"], 1], "$chargeReceiptReplayed"],
+    "AllFaults": ["and", ["=", "$business.status", "CONFIRMED"], [">", "$crashBudget", 0],
+      [">", "$requestBudget", 0], [">", "$faultBudget", 0],
+      ["=", "$requestsLeft", 0], ["=", "$lossesLeft", 0], ["=", "$crashesLeft", 0], "$chargeReceiptReplayed"]
+  },
+  "progress": {
+    "created": ["#", "$business.status", "ABSENT"],
+    "terminal": ["or", ["=", "$business.status", "CONFIRMED"], ["=", "$business.status", "CANCELLED"]]
   }
 }

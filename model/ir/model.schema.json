@@ -17,9 +17,11 @@
             "replay",
             "send",
             "receive",
+            "receive_response",
             "reply",
             "await",
             "timeout",
+            "discard",
             "environment"
           ],
           "title": "Boundary",
@@ -141,6 +143,48 @@
       "title": "Candidate",
       "type": "object"
     },
+    "CrashSite": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "post_commit",
+            "between_commits",
+            "post_receive",
+            "post_send"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "action": {
+          "pattern": "^[A-Z][a-zA-Z0-9]*$",
+          "title": "Action",
+          "type": "string"
+        },
+        "condition": {
+          "$ref": "#/$defs/Expr",
+          "default": true
+        },
+        "hook": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "$ref": "#/$defs/Synthetic"
+            }
+          ],
+          "title": "Hook"
+        }
+      },
+      "required": [
+        "kind",
+        "action",
+        "hook"
+      ],
+      "title": "CrashSite",
+      "type": "object"
+    },
     "Expr": {
       "anyOf": [
         {
@@ -168,6 +212,67 @@
           "additionalProperties": false
         }
       ]
+    },
+    "RequestSite": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "pre_delivery",
+          "title": "Kind",
+          "type": "string"
+        },
+        "action": {
+          "pattern": "^[A-Z][a-zA-Z0-9]*$",
+          "title": "Action",
+          "type": "string"
+        },
+        "condition": {
+          "$ref": "#/$defs/Expr",
+          "default": true
+        },
+        "hook": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "$ref": "#/$defs/Synthetic"
+            }
+          ],
+          "title": "Hook"
+        },
+        "suppressed": {
+          "pattern": "^[a-z][A-Za-z0-9]*$",
+          "title": "Suppressed",
+          "type": "string"
+        },
+        "timeout": {
+          "pattern": "^[A-Z][a-zA-Z0-9]*$",
+          "title": "Timeout",
+          "type": "string"
+        },
+        "pc": {
+          "pattern": "^[a-z][A-Za-z0-9]*$",
+          "title": "Pc",
+          "type": "string"
+        },
+        "exchange": {
+          "pattern": "^[a-z][A-Za-z0-9]*$",
+          "title": "Exchange",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "action",
+        "hook",
+        "suppressed",
+        "timeout",
+        "pc",
+        "exchange"
+      ],
+      "title": "RequestSite",
+      "type": "object"
     },
     "Source": {
       "additionalProperties": false,
@@ -388,6 +493,40 @@
         }
       },
       "title": "Actions",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "sites": {
+      "patternProperties": {
+        "^[A-Z][a-zA-Z0-9]*$": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequestSite"
+            },
+            {
+              "$ref": "#/$defs/CrashSite"
+            }
+          ]
+        }
+      },
+      "title": "Sites",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "restarts": {
+      "patternProperties": {
+        "^[a-z][A-Za-z0-9]*$": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "$ref": "#/$defs/Synthetic"
+            }
+          ]
+        }
+      },
+      "title": "Restarts",
       "type": "object",
       "additionalProperties": false
     },

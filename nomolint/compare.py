@@ -74,6 +74,12 @@ def flatten(manual):
         state[op + "Receipt"] = state[op + "Outcome"] = "None"
         state[op + "Intent"] = "ABSENT"
         state[op + "Exchange"] = {"operationId": "", "attempt": 0}
+    # The reference has no process restarts. Compare every exchange at epoch zero.
+    for value in state.values():
+        if isinstance(value, dict):
+            exchange = value.get("exchange", value)
+            if "attempt" in exchange:
+                exchange["generation"] = 0
     return state
 
 
