@@ -1,0 +1,365 @@
+{
+  "$defs": {
+    "Action": {
+      "additionalProperties": false,
+      "properties": {
+        "owner": {
+          "pattern": "^[a-z][A-Za-z0-9]*$",
+          "title": "Owner",
+          "type": "string"
+        },
+        "boundary": {
+          "enum": [
+            "local",
+            "commit",
+            "result_commit",
+            "command_commit",
+            "replay",
+            "send",
+            "receive",
+            "reply",
+            "await",
+            "timeout",
+            "environment"
+          ],
+          "title": "Boundary",
+          "type": "string"
+        },
+        "group": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z][a-zA-Z0-9]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/Source"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "guards": {
+          "items": {
+            "$ref": "#/$defs/Expr"
+          },
+          "minItems": 1,
+          "title": "Guards",
+          "type": "array"
+        },
+        "updates": {
+          "patternProperties": {
+            "^[a-z][A-Za-z0-9]*$": {
+              "$ref": "#/$defs/Expr"
+            }
+          },
+          "title": "Updates",
+          "type": "object",
+          "additionalProperties": false
+        },
+        "candidate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Candidate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "owner",
+        "boundary",
+        "sources",
+        "guards",
+        "updates"
+      ],
+      "title": "Action",
+      "type": "object"
+    },
+    "Candidate": {
+      "additionalProperties": false,
+      "properties": {
+        "reply": {
+          "pattern": "^[A-Z][a-zA-Z0-9]*$",
+          "title": "Reply",
+          "type": "string"
+        },
+        "pc": {
+          "pattern": "^[a-z][A-Za-z0-9]*$",
+          "title": "Pc",
+          "type": "string"
+        },
+        "exchange": {
+          "pattern": "^[a-z][A-Za-z0-9]*$",
+          "title": "Exchange",
+          "type": "string"
+        },
+        "suppressed": {
+          "pattern": "^[a-z][A-Za-z0-9]*$",
+          "title": "Suppressed",
+          "type": "string"
+        },
+        "condition": {
+          "$ref": "#/$defs/Expr"
+        },
+        "hook": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "reply",
+        "pc",
+        "exchange",
+        "suppressed",
+        "condition",
+        "hook"
+      ],
+      "title": "Candidate",
+      "type": "object"
+    },
+    "Expr": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/Expr"
+          },
+          "type": "array"
+        },
+        {
+          "patternProperties": {
+            "^[a-z][A-Za-z0-9]*$": {
+              "$ref": "#/$defs/Expr"
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "action_id": {
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$",
+          "title": "Action Id",
+          "type": "string"
+        },
+        "file": {
+          "pattern": "^([a-z_]+/)+[a-z_]+\\.py$",
+          "title": "File",
+          "type": "string"
+        },
+        "function": {
+          "pattern": "^[a-zA-Z_]+(\\.[a-zA-Z_]+)*$",
+          "title": "Function",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action_id",
+        "file",
+        "function"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "Value": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "pattern": "^[A-Z][a-zA-Z0-9]*$",
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/$defs/Expr"
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ],
+      "title": "Value",
+      "type": "object"
+    },
+    "Variable": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "pattern": "^[A-Z][a-zA-Z0-9]*$",
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/$defs/Expr"
+        },
+        "owner": {
+          "pattern": "^[a-z][A-Za-z0-9]*$",
+          "title": "Owner",
+          "type": "string"
+        },
+        "storage": {
+          "enum": [
+            "durable",
+            "volatile",
+            "channel",
+            "monitor"
+          ],
+          "title": "Storage",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "value",
+        "owner",
+        "storage"
+      ],
+      "title": "Variable",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "maximum": 1,
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "participants": {
+      "items": {
+        "pattern": "^[a-z][A-Za-z0-9]*$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Participants",
+      "type": "array"
+    },
+    "enums": {
+      "patternProperties": {
+        "^[A-Z][a-zA-Z0-9]*$": {
+          "items": {
+            "pattern": "^[a-zA-Z0-9_:() -]*$",
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "title": "Enums",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "records": {
+      "patternProperties": {
+        "^[A-Z][a-zA-Z0-9]*$": {
+          "patternProperties": {
+            "^[a-z][A-Za-z0-9]*$": {
+              "pattern": "^[A-Z][a-zA-Z0-9]*$",
+              "type": "string"
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        }
+      },
+      "title": "Records",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "sequences": {
+      "patternProperties": {
+        "^[A-Z][a-zA-Z0-9]*$": {
+          "pattern": "^[A-Z][a-zA-Z0-9]*$",
+          "type": "string"
+        }
+      },
+      "title": "Sequences",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "constants": {
+      "patternProperties": {
+        "^[a-z][A-Za-z0-9]*$": {
+          "$ref": "#/$defs/Value"
+        }
+      },
+      "title": "Constants",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "policies": {
+      "items": {
+        "pattern": "^[a-z][A-Za-z0-9]*$",
+        "type": "string"
+      },
+      "title": "Policies",
+      "type": "array"
+    },
+    "variables": {
+      "minProperties": 1,
+      "patternProperties": {
+        "^[a-z][A-Za-z0-9]*$": {
+          "$ref": "#/$defs/Variable"
+        }
+      },
+      "title": "Variables",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "actions": {
+      "minProperties": 1,
+      "patternProperties": {
+        "^[A-Z][a-zA-Z0-9]*$": {
+          "$ref": "#/$defs/Action"
+        }
+      },
+      "title": "Actions",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "projection": {
+      "minProperties": 1,
+      "patternProperties": {
+        "^[a-z][A-Za-z0-9]*$": {
+          "$ref": "#/$defs/Value"
+        }
+      },
+      "title": "Projection",
+      "type": "object",
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "participants",
+    "enums",
+    "records",
+    "sequences",
+    "constants",
+    "policies",
+    "variables",
+    "actions",
+    "projection"
+  ],
+  "title": "Model",
+  "type": "object"
+}

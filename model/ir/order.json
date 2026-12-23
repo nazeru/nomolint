@@ -1,0 +1,288 @@
+{
+  "version": 1,
+  "participants": ["order", "inventory", "payment", "network"],
+  "enums": {
+    "Status": ["ABSENT", "PENDING", "CONFIRMED", "CANCELLED"],
+    "Phase": ["new", "reserve", "charge", "confirm", "done"],
+    "Mark": ["ABSENT", "READY", "DONE"],
+    "Key": ["", "saga-1:reserve", "saga-1:charge"],
+    "Sku": ["", "book"],
+    "Account": ["alice"],
+    "Worker": ["idle", "selected", "prepared", "waiting", "received", "known", "timedOut"],
+    "Handler": ["idle", "received", "committed", "replayed"],
+    "Outcome": ["None", "Accepted"],
+    "Observation": ["None", "Unknown(timeout)", "Known(Accepted)"]
+  },
+  "records": {
+    "Exchange": {"operationId": "Key", "attempt": "Int"},
+    "Reply": {"exchange": "Exchange", "outcome": "Outcome"},
+    "Reservation": {"operationId": "Key", "sku": "Sku", "quantity": "Int"},
+    "Charge": {"effectId": "Int", "operationId": "Key", "account": "Account", "amount": "Int"}
+  },
+  "sequences": {"Charges": "Charge"},
+  "constants": {
+    "initialStock": {"type": "Int", "value": 10},
+    "quantity": {"type": "Int", "value": 2},
+    "initialBalance": {"type": "Int", "value": 10000},
+    "amount": {"type": "Int", "value": 1000},
+    "reserveKey": {"type": "Key", "value": "saga-1:reserve"},
+    "chargeKey": {"type": "Key", "value": "saga-1:charge"},
+    "noExchange": {"type": "Exchange", "value": {"operationId": "", "attempt": 0}},
+    "noReply": {"type": "Reply", "value": {"exchange": "$noExchange", "outcome": "None"}},
+    "noReservation": {"type": "Reservation", "value": {"operationId": "", "sku": "", "quantity": 0}},
+    "reservedStock": {"type": "Reservation", "value": {"operationId": "$reserveKey", "sku": "book", "quantity": "$quantity"}}
+  },
+  "policies": ["idempotentCharge"],
+  "variables": {
+    "status": {"owner": "order", "storage": "durable", "type": "Status", "value": "ABSENT"},
+    "phase": {"owner": "order", "storage": "durable", "type": "Phase", "value": "new"},
+    "dispatches": {"owner": "order", "storage": "durable", "type": "Int", "value": 0},
+    "reserveIntent": {"owner": "order", "storage": "durable", "type": "Mark", "value": "ABSENT"},
+    "chargeIntent": {"owner": "order", "storage": "durable", "type": "Mark", "value": "ABSENT"},
+    "worker": {"owner": "order", "storage": "volatile", "type": "Worker", "value": "idle"},
+    "attempt": {"owner": "order", "storage": "volatile", "type": "Exchange", "value": "$noExchange"},
+    "raw": {"owner": "order", "storage": "volatile", "type": "Reply", "value": "$noReply"},
+    "observation": {"owner": "order", "storage": "volatile", "type": "Observation", "value": "None"},
+
+    "stock": {"owner": "inventory", "storage": "durable", "type": "Int", "value": "$initialStock"},
+    "reservation": {"owner": "inventory", "storage": "durable", "type": "Reservation", "value": "$noReservation"},
+    "reserveReceipt": {"owner": "inventory", "storage": "durable", "type": "Outcome", "value": "None"},
+    "inventoryPc": {"owner": "inventory", "storage": "volatile", "type": "Handler", "value": "idle"},
+    "reserveExchange": {"owner": "inventory", "storage": "volatile", "type": "Exchange", "value": "$noExchange"},
+    "reserveOutcome": {"owner": "inventory", "storage": "volatile", "type": "Outcome", "value": "None"},
+
+    "balance": {"owner": "payment", "storage": "durable", "type": "Int", "value": "$initialBalance"},
+    "charges": {"owner": "payment", "storage": "durable", "type": "Charges", "value": []},
+    "chargeReceipt": {"owner": "payment", "storage": "durable", "type": "Outcome", "value": "None"},
+    "paymentPc": {"owner": "payment", "storage": "volatile", "type": "Handler", "value": "idle"},
+    "chargeExchange": {"owner": "payment", "storage": "volatile", "type": "Exchange", "value": "$noExchange"},
+    "chargeOutcome": {"owner": "payment", "storage": "volatile", "type": "Outcome", "value": "None"},
+    "chargeReceiptReplayed": {"owner": "payment", "storage": "monitor", "type": "Bool", "value": false},
+
+    "request": {"owner": "network", "storage": "channel", "type": "Exchange", "value": "$noExchange"},
+    "response": {"owner": "network", "storage": "channel", "type": "Reply", "value": "$noReply"},
+    "suppressedExchange": {"owner": "network", "storage": "channel", "type": "Exchange", "value": "$noExchange"}
+  },
+  "actions": {
+    "CreateOrder": {
+      "owner": "order", "boundary": "commit", "group": "O1",
+      "sources": [
+        {"action_id": "order.create.commit", "file": "services/order/repository.py", "function": "Orders.create"},
+        {"action_id": "outbox.intent.persist", "file": "services/order/outbox.py", "function": "persist"}
+      ],
+      "guards": [["=", "$phase", "new"]],
+      "updates": {"status": "PENDING", "phase": "reserve", "reserveIntent": "READY"}
+    },
+    "SelectIntent": {
+      "owner": "order", "boundary": "local",
+      "sources": [{"action_id": "outbox.pending.read", "file": "services/order/outbox.py", "function": "pending"}],
+      "guards": [
+        ["=", "$worker", "idle"], ["=", "$dispatches", 0],
+        ["or", ["and", ["=", "$phase", "reserve"], ["=", "$reserveIntent", "READY"]],
+               ["and", ["=", "$phase", "charge"], ["=", "$chargeIntent", "READY"]]]
+      ],
+      "updates": {
+        "worker": "selected", "observation": "None",
+        "attempt": {"operationId": ["if", ["=", "$phase", "reserve"], "$reserveKey", "$chargeKey"], "attempt": ["+", "$dispatches", 1]}
+      }
+    },
+    "Retry": {
+      "owner": "order", "boundary": "local",
+      "sources": [
+        {"action_id": "outbox.pending.read", "file": "services/order/outbox.py", "function": "pending"},
+        {"action_id": "order.retry", "file": "services/order/saga.py", "function": "Saga.advance"}
+      ],
+      "guards": [
+        ["=", "$worker", "timedOut"], ["=", "$observation", "Unknown(timeout)"],
+        ["or", ["and", ["=", "$phase", "reserve"], ["=", "$reserveIntent", "READY"]],
+               ["and", ["=", "$phase", "charge"], ["=", "$chargeIntent", "READY"]]]
+      ],
+      "updates": {
+        "worker": "selected", "observation": "None",
+        "attempt": {"operationId": ["if", ["=", "$phase", "reserve"], "$reserveKey", "$chargeKey"], "attempt": ["+", "$dispatches", 1]}
+      }
+    },
+    "PrepareDispatch": {
+      "owner": "order", "boundary": "commit", "group": "O2",
+      "sources": [{"action_id": "order.dispatch.commit", "file": "services/order/repository.py", "function": "Orders.prepare_dispatch"}],
+      "guards": [["=", "$worker", "selected"]],
+      "updates": {"worker": "prepared", "dispatches": ["+", "$dispatches", 1]}
+    },
+    "SendRequest": {
+      "owner": "order", "boundary": "send",
+      "sources": [
+        {"action_id": "outbox.dispatch.send", "file": "services/order/saga.py", "function": "Saga.advance"},
+        {"action_id": "order.inventory.send", "file": "common/transport.py", "function": "Transport.send_command"},
+        {"action_id": "order.payment.send", "file": "common/transport.py", "function": "Transport.send_command"}
+      ],
+      "guards": [["=", "$worker", "prepared"], ["=", "$request", "$noExchange"]],
+      "updates": {"request": "$attempt", "worker": "waiting"}
+    },
+    "ReceiveReserve": {
+      "owner": "inventory", "boundary": "receive",
+      "sources": [{"action_id": "inventory.reserve.receive", "file": "common/receiver.py", "function": "add_remote_routes.command"}],
+      "guards": [["=", "$request.operationId", "$reserveKey"], ["=", "$inventoryPc", "idle"]],
+      "updates": {"inventoryPc": "received", "reserveExchange": "$request", "request": "$noExchange"}
+    },
+    "CommitReserve": {
+      "owner": "inventory", "boundary": "command_commit", "group": "I1",
+      "sources": [
+        {"action_id": "inventory.reserve.commit", "file": "services/inventory/repository.py", "function": "Inventory.apply"},
+        {"action_id": "inventory.reserve.commit", "file": "common/runtime.py", "function": "Trial.transaction"},
+        {"action_id": "inventory.reserve.effect", "file": "services/inventory/repository.py", "function": "Inventory.reserve"},
+        {"action_id": "inventory.reserve.effect", "file": "services/inventory/repository.py", "function": "Inventory.apply"}
+      ],
+      "guards": [
+        ["=", "$inventoryPc", "received"], ["=", "$reserveExchange.operationId", "$reserveKey"],
+        ["=", "$reserveReceipt", "None"], [">=", "$stock", "$quantity"]
+      ],
+      "updates": {
+        "stock": ["-", "$stock", "$quantity"], "reservation": "$reservedStock",
+        "reserveReceipt": "Accepted",
+        "inventoryPc": "committed", "reserveOutcome": "Accepted"
+      },
+      "candidate": {
+        "reply": "SendReserveResponse", "pc": "inventoryPc", "exchange": "reserveExchange",
+        "suppressed": "suppressedExchange", "condition": ["=", "$reserveOutcome", "Accepted"],
+        "hook": {"action_id": "inventory.reserve.commit", "file": "common/receiver.py", "function": "add_remote_routes.command"}
+      }
+    },
+    "ReplayReserve": {
+      "owner": "inventory", "boundary": "replay", "group": "I1",
+      "sources": [{"action_id": "inventory.reserve.commit", "file": "services/inventory/repository.py", "function": "Inventory.apply"}],
+      "guards": [["=", "$inventoryPc", "received"], ["#", "$reserveReceipt", "None"]],
+      "updates": {"inventoryPc": "replayed", "reserveOutcome": "$reserveReceipt"}
+    },
+    "SendReserveResponse": {
+      "owner": "inventory", "boundary": "reply",
+      "sources": [
+        {"action_id": "inventory.reserve.before_response", "file": "common/receiver.py", "function": "send_outcome"},
+        {"action_id": "inventory.reserve.response", "file": "common/receiver.py", "function": "send_outcome"}
+      ],
+      "guards": [
+        ["or", ["=", "$inventoryPc", "committed"], ["=", "$inventoryPc", "replayed"]],
+        ["=", "$response", "$noReply"]
+      ],
+      "updates": {
+        "response": {"exchange": "$reserveExchange", "outcome": "$reserveOutcome"},
+        "inventoryPc": "idle", "reserveExchange": "$noExchange", "reserveOutcome": "None"
+      }
+    },
+    "ReceiveCharge": {
+      "owner": "payment", "boundary": "receive",
+      "sources": [{"action_id": "payment.charge.receive", "file": "common/receiver.py", "function": "add_remote_routes.command"}],
+      "guards": [["=", "$request.operationId", "$chargeKey"], ["=", "$paymentPc", "idle"]],
+      "updates": {"paymentPc": "received", "chargeExchange": "$request", "request": "$noExchange"}
+    },
+    "CommitCharge": {
+      "owner": "payment", "boundary": "command_commit", "group": "P1",
+      "sources": [
+        {"action_id": "payment.charge.commit", "file": "services/payment/repository.py", "function": "Payment.apply"},
+        {"action_id": "payment.charge.commit", "file": "common/runtime.py", "function": "Trial.transaction"},
+        {"action_id": "payment.charge.effect", "file": "services/payment/repository.py", "function": "Payment.charge"},
+        {"action_id": "payment.charge.effect", "file": "services/payment/repository.py", "function": "Payment.apply"}
+      ],
+      "guards": [
+        ["=", "$paymentPc", "received"], ["=", "$chargeExchange.operationId", "$chargeKey"],
+        ["not", ["and", "$idempotentCharge", ["#", "$chargeReceipt", "None"]]], [">=", "$balance", "$amount"]
+      ],
+      "updates": {
+        "balance": ["-", "$balance", "$amount"],
+        "charges": ["append", "$charges", {
+          "effectId": ["+", ["len", "$charges"], 1], "operationId": "$chargeKey",
+          "account": "alice", "amount": "$amount"
+        }],
+        "chargeReceipt": ["if", "$idempotentCharge", "Accepted", "$chargeReceipt"],
+        "paymentPc": "committed", "chargeOutcome": "Accepted"
+      },
+      "candidate": {
+        "reply": "SendChargeResponse", "pc": "paymentPc", "exchange": "chargeExchange",
+        "suppressed": "suppressedExchange", "condition": ["=", "$chargeOutcome", "Accepted"],
+        "hook": {"action_id": "payment.charge.commit", "file": "common/receiver.py", "function": "add_remote_routes.command"}
+      }
+    },
+    "ReplayCharge": {
+      "owner": "payment", "boundary": "replay", "group": "P1",
+      "sources": [{"action_id": "payment.charge.commit", "file": "services/payment/repository.py", "function": "Payment.apply"}],
+      "guards": [["=", "$paymentPc", "received"], "$idempotentCharge", ["#", "$chargeReceipt", "None"]],
+      "updates": {"paymentPc": "replayed", "chargeOutcome": "$chargeReceipt", "chargeReceiptReplayed": true}
+    },
+    "SendChargeResponse": {
+      "owner": "payment", "boundary": "reply",
+      "sources": [
+        {"action_id": "payment.charge.before_response", "file": "common/receiver.py", "function": "send_outcome"},
+        {"action_id": "payment.charge.response", "file": "common/receiver.py", "function": "send_outcome"}
+      ],
+      "guards": [
+        ["or", ["=", "$paymentPc", "committed"], ["=", "$paymentPc", "replayed"]],
+        ["=", "$response", "$noReply"]
+      ],
+      "updates": {
+        "response": {"exchange": "$chargeExchange", "outcome": "$chargeOutcome"},
+        "paymentPc": "idle", "chargeExchange": "$noExchange", "chargeOutcome": "None"
+      }
+    },
+    "DeliverResponse": {
+      "owner": "order", "boundary": "receive",
+      "sources": [
+        {"action_id": "order.inventory.response", "file": "common/transport.py", "function": "Transport.exchange"},
+        {"action_id": "order.payment.response", "file": "common/transport.py", "function": "Transport.exchange"}
+      ],
+      "guards": [["=", "$worker", "waiting"], ["#", "$response", "$noReply"], ["=", "$response.exchange", "$attempt"]],
+      "updates": {"worker": "received", "raw": "$response", "response": "$noReply"}
+    },
+    "LearnResponse": {
+      "owner": "order", "boundary": "await",
+      "sources": [
+        {"action_id": "order.inventory.response", "file": "common/transport.py", "function": "Transport.exchange"},
+        {"action_id": "order.payment.response", "file": "common/transport.py", "function": "Transport.exchange"}
+      ],
+      "guards": [["=", "$worker", "received"], ["=", "$raw.exchange", "$attempt"], ["=", "$raw.outcome", "Accepted"]],
+      "updates": {"worker": "known", "observation": "Known(Accepted)", "raw": "$noReply"}
+    },
+    "Timeout": {
+      "owner": "order", "boundary": "timeout",
+      "sources": [
+        {"action_id": "order.inventory.timeout", "file": "common/transport.py", "function": "Transport.failed"},
+        {"action_id": "order.payment.timeout", "file": "common/transport.py", "function": "Transport.failed"}
+      ],
+      "guards": [["=", "$worker", "waiting"], ["=", "$suppressedExchange", "$attempt"]],
+      "updates": {"worker": "timedOut", "observation": "Unknown(timeout)", "suppressedExchange": "$noExchange"}
+    },
+    "SettleResult": {
+      "owner": "order", "boundary": "result_commit", "group": "O3",
+      "sources": [
+        {"action_id": "order.reserve.result.commit", "file": "services/order/saga.py", "function": "Saga.settle"},
+        {"action_id": "order.charge.result.commit", "file": "services/order/saga.py", "function": "Saga.settle"}
+      ],
+      "guards": [
+        ["=", "$worker", "known"], ["=", "$observation", "Known(Accepted)"],
+        ["=", "$attempt.operationId", ["if", ["=", "$phase", "reserve"], "$reserveKey", "$chargeKey"]]
+      ],
+      "updates": {
+        "phase": ["if", ["=", "$phase", "reserve"], "charge", "confirm"], "dispatches": 0,
+        "reserveIntent": ["if", ["=", "$attempt.operationId", "$reserveKey"], "DONE", "$reserveIntent"],
+        "chargeIntent": ["if", ["=", "$attempt.operationId", "$reserveKey"], "READY", "DONE"],
+        "worker": "idle", "observation": "None", "attempt": "$noExchange"
+      }
+    },
+    "ConfirmOrder": {
+      "owner": "order", "boundary": "commit", "group": "O4",
+      "sources": [{"action_id": "order.confirm.commit", "file": "services/order/saga.py", "function": "Saga.confirm"}],
+      "guards": [["=", "$phase", "confirm"], ["=", "$worker", "idle"]],
+      "updates": {"status": "CONFIRMED", "phase": "done"}
+    },
+    "TerminalIdle": {
+      "owner": "network", "boundary": "environment", "sources": [],
+      "guards": [["=", "$status", "CONFIRMED"]], "updates": {}
+    }
+  },
+  "projection": {
+    "status": {"type": "Status", "value": "$status"},
+    "stock": {"type": "Int", "value": "$stock"},
+    "reservation": {"type": "Reservation", "value": "$reservation"},
+    "balance": {"type": "Int", "value": "$balance"},
+    "charges": {"type": "Charges", "value": "$charges"},
+    "refunded": {"type": "Int", "value": 0}
+  }
+}

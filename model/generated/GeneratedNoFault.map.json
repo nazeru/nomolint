@@ -1,0 +1,342 @@
+{
+  "Step_CreateOrder": {
+    "ir_action": "CreateOrder",
+    "owner": "order",
+    "boundary": "commit",
+    "atomic_group": "O1",
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "order.create.commit",
+        "file": "services/order/repository.py",
+        "function": "Orders.create"
+      },
+      {
+        "action_id": "outbox.intent.persist",
+        "file": "services/order/outbox.py",
+        "function": "persist"
+      }
+    ]
+  },
+  "Step_SelectIntent": {
+    "ir_action": "SelectIntent",
+    "owner": "order",
+    "boundary": "local",
+    "atomic_group": null,
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "outbox.pending.read",
+        "file": "services/order/outbox.py",
+        "function": "pending"
+      }
+    ]
+  },
+  "Step_Retry": {
+    "ir_action": "Retry",
+    "owner": "order",
+    "boundary": "local",
+    "atomic_group": null,
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "outbox.pending.read",
+        "file": "services/order/outbox.py",
+        "function": "pending"
+      },
+      {
+        "action_id": "order.retry",
+        "file": "services/order/saga.py",
+        "function": "Saga.advance"
+      }
+    ]
+  },
+  "Step_PrepareDispatch": {
+    "ir_action": "PrepareDispatch",
+    "owner": "order",
+    "boundary": "commit",
+    "atomic_group": "O2",
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "order.dispatch.commit",
+        "file": "services/order/repository.py",
+        "function": "Orders.prepare_dispatch"
+      }
+    ]
+  },
+  "Step_SendRequest": {
+    "ir_action": "SendRequest",
+    "owner": "order",
+    "boundary": "send",
+    "atomic_group": null,
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "outbox.dispatch.send",
+        "file": "services/order/saga.py",
+        "function": "Saga.advance"
+      },
+      {
+        "action_id": "order.inventory.send",
+        "file": "common/transport.py",
+        "function": "Transport.send_command"
+      },
+      {
+        "action_id": "order.payment.send",
+        "file": "common/transport.py",
+        "function": "Transport.send_command"
+      }
+    ]
+  },
+  "Step_ReceiveReserve": {
+    "ir_action": "ReceiveReserve",
+    "owner": "inventory",
+    "boundary": "receive",
+    "atomic_group": null,
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "inventory.reserve.receive",
+        "file": "common/receiver.py",
+        "function": "add_remote_routes.command"
+      }
+    ]
+  },
+  "Step_CommitReserve": {
+    "ir_action": "CommitReserve",
+    "owner": "inventory",
+    "boundary": "command_commit",
+    "atomic_group": "I1",
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "inventory.reserve.commit",
+        "file": "services/inventory/repository.py",
+        "function": "Inventory.apply"
+      },
+      {
+        "action_id": "inventory.reserve.commit",
+        "file": "common/runtime.py",
+        "function": "Trial.transaction"
+      },
+      {
+        "action_id": "inventory.reserve.effect",
+        "file": "services/inventory/repository.py",
+        "function": "Inventory.reserve"
+      },
+      {
+        "action_id": "inventory.reserve.effect",
+        "file": "services/inventory/repository.py",
+        "function": "Inventory.apply"
+      }
+    ]
+  },
+  "Step_ReplayReserve": {
+    "ir_action": "ReplayReserve",
+    "owner": "inventory",
+    "boundary": "replay",
+    "atomic_group": "I1",
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "inventory.reserve.commit",
+        "file": "services/inventory/repository.py",
+        "function": "Inventory.apply"
+      }
+    ]
+  },
+  "Step_SendReserveResponse": {
+    "ir_action": "SendReserveResponse",
+    "owner": "inventory",
+    "boundary": "reply",
+    "atomic_group": null,
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "inventory.reserve.before_response",
+        "file": "common/receiver.py",
+        "function": "send_outcome"
+      },
+      {
+        "action_id": "inventory.reserve.response",
+        "file": "common/receiver.py",
+        "function": "send_outcome"
+      }
+    ]
+  },
+  "Step_ReceiveCharge": {
+    "ir_action": "ReceiveCharge",
+    "owner": "payment",
+    "boundary": "receive",
+    "atomic_group": null,
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "payment.charge.receive",
+        "file": "common/receiver.py",
+        "function": "add_remote_routes.command"
+      }
+    ]
+  },
+  "Step_CommitCharge": {
+    "ir_action": "CommitCharge",
+    "owner": "payment",
+    "boundary": "command_commit",
+    "atomic_group": "P1",
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "payment.charge.commit",
+        "file": "services/payment/repository.py",
+        "function": "Payment.apply"
+      },
+      {
+        "action_id": "payment.charge.commit",
+        "file": "common/runtime.py",
+        "function": "Trial.transaction"
+      },
+      {
+        "action_id": "payment.charge.effect",
+        "file": "services/payment/repository.py",
+        "function": "Payment.charge"
+      },
+      {
+        "action_id": "payment.charge.effect",
+        "file": "services/payment/repository.py",
+        "function": "Payment.apply"
+      }
+    ]
+  },
+  "Step_ReplayCharge": {
+    "ir_action": "ReplayCharge",
+    "owner": "payment",
+    "boundary": "replay",
+    "atomic_group": "P1",
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "payment.charge.commit",
+        "file": "services/payment/repository.py",
+        "function": "Payment.apply"
+      }
+    ]
+  },
+  "Step_SendChargeResponse": {
+    "ir_action": "SendChargeResponse",
+    "owner": "payment",
+    "boundary": "reply",
+    "atomic_group": null,
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "payment.charge.before_response",
+        "file": "common/receiver.py",
+        "function": "send_outcome"
+      },
+      {
+        "action_id": "payment.charge.response",
+        "file": "common/receiver.py",
+        "function": "send_outcome"
+      }
+    ]
+  },
+  "Step_DeliverResponse": {
+    "ir_action": "DeliverResponse",
+    "owner": "order",
+    "boundary": "receive",
+    "atomic_group": null,
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "order.inventory.response",
+        "file": "common/transport.py",
+        "function": "Transport.exchange"
+      },
+      {
+        "action_id": "order.payment.response",
+        "file": "common/transport.py",
+        "function": "Transport.exchange"
+      }
+    ]
+  },
+  "Step_LearnResponse": {
+    "ir_action": "LearnResponse",
+    "owner": "order",
+    "boundary": "await",
+    "atomic_group": null,
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "order.inventory.response",
+        "file": "common/transport.py",
+        "function": "Transport.exchange"
+      },
+      {
+        "action_id": "order.payment.response",
+        "file": "common/transport.py",
+        "function": "Transport.exchange"
+      }
+    ]
+  },
+  "Step_Timeout": {
+    "ir_action": "Timeout",
+    "owner": "order",
+    "boundary": "timeout",
+    "atomic_group": null,
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "order.inventory.timeout",
+        "file": "common/transport.py",
+        "function": "Transport.failed"
+      },
+      {
+        "action_id": "order.payment.timeout",
+        "file": "common/transport.py",
+        "function": "Transport.failed"
+      }
+    ]
+  },
+  "Step_SettleResult": {
+    "ir_action": "SettleResult",
+    "owner": "order",
+    "boundary": "result_commit",
+    "atomic_group": "O3",
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "order.reserve.result.commit",
+        "file": "services/order/saga.py",
+        "function": "Saga.settle"
+      },
+      {
+        "action_id": "order.charge.result.commit",
+        "file": "services/order/saga.py",
+        "function": "Saga.settle"
+      }
+    ]
+  },
+  "Step_ConfirmOrder": {
+    "ir_action": "ConfirmOrder",
+    "owner": "order",
+    "boundary": "commit",
+    "atomic_group": "O4",
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "order.confirm.commit",
+        "file": "services/order/saga.py",
+        "function": "Saga.confirm"
+      }
+    ]
+  },
+  "Step_TerminalIdle": {
+    "ir_action": "TerminalIdle",
+    "owner": "network",
+    "boundary": "environment",
+    "atomic_group": null,
+    "abstract": true,
+    "sources": []
+  }
+}

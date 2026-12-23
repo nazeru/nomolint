@@ -1,0 +1,20 @@
+{
+  "invariants": {
+    "PaymentConsistency": ["=>", ["=", "$business.status", "CONFIRMED"],
+      ["exists", "$business.charges", {"operationId": "$chargeKey", "account": "alice", "amount": "$amount"}]],
+    "InventoryConsistency": ["=>", ["=", "$business.status", "CONFIRMED"], ["=", "$business.reservation", "$reservedStock"]],
+    "NoDoubleCharge": ["unique", "$business.charges", "operationId"],
+    "NonNegativeStock": [">=", "$business.stock", 0],
+    "CompensationConsistency": ["=>", ["=", "$business.status", "CANCELLED"],
+      ["and", ["=", "$business.reservation", "$noReservation"], [">=", "$business.refunded", ["sum", "$business.charges", "amount"]]]],
+    "NoDoubleRefund": ["<=", "$business.refunded", ["sum", "$business.charges", "amount"]],
+    "NonNegativeBalance": [">=", "$business.balance", 0],
+    "StockConservation": ["=", ["+", "$business.stock", "$business.reservation.quantity"], "$initialStock"],
+    "BalanceConservation": ["=", ["+", "$business.balance", ["sum", "$business.charges", "amount"]], "$initialBalance"]
+  },
+  "witnesses": {
+    "Recovery": ["and", ["=", "$business.status", "CONFIRMED"], ["=", ["len", "$business.charges"], 1],
+      ["=", "$business.reservation", "$reservedStock"], ["=", "$business.stock", ["-", "$initialStock", "$quantity"]],
+      ["=", "$business.balance", ["-", "$initialBalance", "$amount"]], ["<", "$lossesLeft", "$faultBudget"], "$chargeReceiptReplayed"]
+  }
+}

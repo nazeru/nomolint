@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "V8": {"idempotentCharge": true},
+    "V3": {"idempotentCharge": false}
+  },
+  "plans": {
+    "NoFault": {"rule": "F2", "budget": 0, "boundaries": []},
+    "ResponseLoss": {"rule": "F2", "budget": 1, "boundaries": ["CommitCharge"]}
+  }
+}

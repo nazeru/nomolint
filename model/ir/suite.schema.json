@@ -1,0 +1,72 @@
+{
+  "$defs": {
+    "FaultPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "rule": {
+          "const": "F2",
+          "title": "Rule",
+          "type": "string"
+        },
+        "budget": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Budget",
+          "type": "integer"
+        },
+        "boundaries": {
+          "items": {
+            "pattern": "^[A-Z][a-zA-Z0-9]*$",
+            "type": "string"
+          },
+          "title": "Boundaries",
+          "type": "array"
+        }
+      },
+      "required": [
+        "rule",
+        "budget",
+        "boundaries"
+      ],
+      "title": "FaultPlan",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "variants": {
+      "minProperties": 1,
+      "patternProperties": {
+        "^[A-Z][a-zA-Z0-9]*$": {
+          "patternProperties": {
+            "^[a-z][A-Za-z0-9]*$": {
+              "type": "boolean"
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        }
+      },
+      "title": "Variants",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "plans": {
+      "minProperties": 1,
+      "patternProperties": {
+        "^[A-Z][a-zA-Z0-9]*$": {
+          "$ref": "#/$defs/FaultPlan"
+        }
+      },
+      "title": "Plans",
+      "type": "object",
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "variants",
+    "plans"
+  ],
+  "title": "Suite",
+  "type": "object"
+}
