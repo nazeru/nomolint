@@ -1,0 +1,640 @@
+{
+  "V8NoFault": {
+    "safety": {
+      "status": "passed",
+      "reports": {},
+      "exitCode": 0,
+      "exhaustive": true,
+      "generated": 22,
+      "distinct": 21,
+      "queued": 0,
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.234,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V8NoFault.cfg",
+        "-continue",
+        "GeneratedNoFault.tla"
+      ]
+    },
+    "search": {
+      "status": "witness",
+      "reports": {
+        "Unreachable_Happy": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 21,
+      "distinct": 21,
+      "queued": 0,
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.469,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V8NoFault.cfg",
+        "-inv",
+        "Unreachable_Happy",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedNoFault.tla"
+      ],
+      "trace": "V8NoFault.json"
+    },
+    "matched": true
+  },
+  "V3NoFault": {
+    "safety": {
+      "status": "passed",
+      "reports": {},
+      "exitCode": 0,
+      "exhaustive": true,
+      "generated": 22,
+      "distinct": 21,
+      "queued": 0,
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.25,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V3NoFault.cfg",
+        "-continue",
+        "GeneratedNoFault.tla"
+      ]
+    },
+    "search": {
+      "status": "witness",
+      "reports": {
+        "Unreachable_Happy": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 21,
+      "distinct": 21,
+      "queued": 0,
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.484,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V3NoFault.cfg",
+        "-inv",
+        "Unreachable_Happy",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedNoFault.tla"
+      ],
+      "trace": "V3NoFault.json"
+    },
+    "matched": true
+  },
+  "V8NoStock": {
+    "safety": {
+      "status": "passed",
+      "reports": {},
+      "exitCode": 0,
+      "exhaustive": true,
+      "generated": 13,
+      "distinct": 12,
+      "queued": 0,
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.234,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V8NoStock.cfg",
+        "-continue",
+        "GeneratedNoFault.tla"
+      ]
+    },
+    "search": {
+      "status": "witness",
+      "reports": {
+        "Unreachable_NoStock": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 12,
+      "distinct": 12,
+      "queued": 0,
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.469,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V8NoStock.cfg",
+        "-inv",
+        "Unreachable_NoStock",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedNoFault.tla"
+      ],
+      "trace": "V8NoStock.json"
+    },
+    "matched": true
+  },
+  "V8NoFunds": {
+    "safety": {
+      "status": "passed",
+      "reports": {},
+      "exitCode": 0,
+      "exhaustive": true,
+      "generated": 31,
+      "distinct": 30,
+      "queued": 0,
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.25,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V8NoFunds.cfg",
+        "-continue",
+        "GeneratedNoFault.tla"
+      ]
+    },
+    "search": {
+      "status": "witness",
+      "reports": {
+        "Unreachable_NoFunds": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 30,
+      "distinct": 30,
+      "queued": 0,
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.484,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V8NoFunds.cfg",
+        "-inv",
+        "Unreachable_NoFunds",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedNoFault.tla"
+      ],
+      "trace": "V8NoFunds.json"
+    },
+    "matched": true
+  },
+  "V8Compensate": {
+    "safety": {
+      "status": "passed",
+      "reports": {},
+      "exitCode": 0,
+      "exhaustive": true,
+      "generated": 41,
+      "distinct": 40,
+      "queued": 0,
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.234,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V8Compensate.cfg",
+        "-continue",
+        "GeneratedNoFault.tla"
+      ]
+    },
+    "search": {
+      "status": "witness",
+      "reports": {
+        "Unreachable_Compensated": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 40,
+      "distinct": 40,
+      "queued": 0,
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.437,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V8Compensate.cfg",
+        "-inv",
+        "Unreachable_Compensated",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedNoFault.tla"
+      ],
+      "trace": "V8Compensate.json"
+    },
+    "matched": true
+  },
+  "V8ResponseLoss": {
+    "safety": {
+      "status": "passed",
+      "reports": {},
+      "exitCode": 0,
+      "exhaustive": true,
+      "generated": 35,
+      "distinct": 33,
+      "queued": 0,
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.234,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V8ResponseLoss.cfg",
+        "-continue",
+        "GeneratedResponseLoss.tla"
+      ]
+    },
+    "search": {
+      "status": "witness",
+      "reports": {
+        "Unreachable_Recovery": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 34,
+      "distinct": 33,
+      "queued": 0,
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.422,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V8ResponseLoss.cfg",
+        "-inv",
+        "Unreachable_Recovery",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedResponseLoss.tla"
+      ],
+      "trace": "V8ResponseLoss.json"
+    },
+    "matched": true
+  },
+  "V3ResponseLoss": {
+    "safety": {
+      "status": "violated",
+      "reports": {
+        "Check_NoDoubleCharge": 6
+      },
+      "exitCode": 0,
+      "exhaustive": true,
+      "generated": 35,
+      "distinct": 33,
+      "queued": 0,
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.312,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V3ResponseLoss.cfg",
+        "-continue",
+        "GeneratedResponseLoss.tla"
+      ]
+    },
+    "search": {
+      "status": "violated",
+      "reports": {
+        "Check_NoDoubleCharge": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 29,
+      "distinct": 28,
+      "queued": 0,
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.469,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V3ResponseLoss.cfg",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedResponseLoss.tla"
+      ],
+      "trace": "V3ResponseLoss.json"
+    },
+    "matched": true
+  },
+  "V6ResponseLoss": {
+    "safety": {
+      "status": "violated",
+      "reports": {
+        "Check_CompensationConsistency": 1
+      },
+      "exitCode": 0,
+      "exhaustive": true,
+      "generated": 37,
+      "distinct": 35,
+      "queued": 0,
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.281,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V6ResponseLoss.cfg",
+        "-continue",
+        "GeneratedResponseLoss.tla"
+      ]
+    },
+    "search": {
+      "status": "violated",
+      "reports": {
+        "Check_CompensationConsistency": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 36,
+      "distinct": 35,
+      "queued": 0,
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.468,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V6ResponseLoss.cfg",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedResponseLoss.tla"
+      ],
+      "trace": "V6ResponseLoss.json"
+    },
+    "matched": true
+  },
+  "V7Compensate": {
+    "safety": {
+      "status": "violated",
+      "reports": {
+        "Check_CompensationConsistency": 1
+      },
+      "exitCode": 0,
+      "exhaustive": true,
+      "generated": 32,
+      "distinct": 31,
+      "queued": 0,
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.157,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V7Compensate.cfg",
+        "-continue",
+        "GeneratedNoFault.tla"
+      ]
+    },
+    "search": {
+      "status": "violated",
+      "reports": {
+        "Check_CompensationConsistency": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 31,
+      "distinct": 31,
+      "queued": 0,
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.297,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V7Compensate.cfg",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedNoFault.tla"
+      ],
+      "trace": "V7Compensate.json"
+    },
+    "matched": true
+  },
+  "V8RefundLoss": {
+    "safety": {
+      "status": "passed",
+      "reports": {},
+      "exitCode": 0,
+      "exhaustive": true,
+      "generated": 63,
+      "distinct": 61,
+      "queued": 0,
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.125,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V8RefundLoss.cfg",
+        "-continue",
+        "GeneratedRefundLoss.tla"
+      ]
+    },
+    "search": {
+      "status": "witness",
+      "reports": {
+        "Unreachable_CompensationRecovery": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 62,
+      "distinct": 61,
+      "queued": 0,
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.344,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V8RefundLoss.cfg",
+        "-inv",
+        "Unreachable_CompensationRecovery",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedRefundLoss.tla"
+      ],
+      "trace": "V8RefundLoss.json"
+    },
+    "matched": true
+  },
+  "V8ReleaseLoss": {
+    "safety": {
+      "status": "passed",
+      "reports": {},
+      "exitCode": 0,
+      "exhaustive": true,
+      "generated": 54,
+      "distinct": 52,
+      "queued": 0,
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.125,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V8ReleaseLoss.cfg",
+        "-continue",
+        "GeneratedReleaseLoss.tla"
+      ]
+    },
+    "search": {
+      "status": "witness",
+      "reports": {
+        "Unreachable_CompensationRecovery": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 53,
+      "distinct": 52,
+      "queued": 0,
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.344,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V8ReleaseLoss.cfg",
+        "-inv",
+        "Unreachable_CompensationRecovery",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedReleaseLoss.tla"
+      ],
+      "trace": "V8ReleaseLoss.json"
+    },
+    "matched": true
+  }
+}

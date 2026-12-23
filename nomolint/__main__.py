@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 
 from .compiler import compile_model
-from .ir import Checks, Model, Suite, unique
+from .ir import Case, Checks, Model, Suite, require, unique
 
 
 def write_json(path, obj):
@@ -20,23 +20,33 @@ def read_inputs(folder):
         data = json.loads((folder / name).read_text(encoding="utf-8"), object_pairs_hook=pairs)
         return cls.model_validate(data)
 
-    return load(Model, "order.json"), load(Checks, "checks.json"), load(Suite, "suite.json")
+    filename = "model.json" if (folder / "model.json").exists() else "order.json"
+    return load(Model, filename), load(Checks, "checks.json"), load(Suite, "suite.json")
 
 
 def generate(folder, out):
     model, checks, suite = read_inputs(folder)
     files = {}
-    unique(v + p for v in suite.variants for p in suite.plans)
+    programs = {}
     for plan, settings in suite.plans.items():
         module = "Generated" + plan
         program = compile_model(model, checks, settings, module)
+        programs[plan] = program
         files[module + ".tla"] = program.tla
         files[module + ".map.json"] = json.dumps(program.mapping, indent=2) + "\n"
-        for variant, policy in suite.variants.items():
-            files[variant + plan + ".cfg"] = program.config(policy)
+    if not suite.cases:
+        unique(v + p for v in suite.variants for p in suite.plans)
+        suite.cases = {v + p: Case(variant=v, plan=p) for v in suite.variants for p in suite.plans}
+    for name, case in suite.cases.items():
+        require(case.plan in programs and case.variant in suite.variants, f"{name}: unknown plan or variant")
+        require(not (case.witness and case.violation), f"{name}: conflicting targets")
+        require(not case.witness or case.witness in checks.witnesses, f"{name}: unknown witness")
+        require(not case.violation or case.violation in checks.invariants, f"{name}: unknown invariant")
+        files[name + ".cfg"] = programs[case.plan].config(suite.variants[case.variant], case.inputs)
     out.mkdir(parents=True, exist_ok=True)
     for name, content in files.items():
         (out / name).write_text(content, encoding="utf-8")
+    return suite.cases
 
 
 def main():

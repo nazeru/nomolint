@@ -3,7 +3,7 @@ import re
 from dataclasses import dataclass
 
 from .faults import expand, validate_candidate
-from .ir import Action, Checks, Expressions, FaultPlan, Model, Types, require, unique
+from .ir import Action, Checks, Expressions, FaultPlan, Model, Scalar, Types, require, unique
 
 
 @dataclass
@@ -12,12 +12,20 @@ class Program:
     mapping: dict
     invariants: list[str]
     policies: list[str]
+    inputs: dict[str, Scalar]
 
-    def config(self, settings: dict[str, bool]) -> str:
+    def config(self, settings: dict[str, bool], inputs: dict[str, Scalar] | None = None) -> str:
         require(set(settings) == set(self.policies), "policy bindings do not match")
+        inputs = inputs or {}
+        require(inputs.keys() <= self.inputs.keys(), "unknown input binding")
         lines = ["SPECIFICATION Spec"]
-        if settings:
+        if settings or self.inputs:
             lines.append("CONSTANTS")
+            for key, default in self.inputs.items():
+                value = inputs.get(key, default)
+                require(type(value) is type(default) and 0 <= value <= 2147483647,
+                        f"invalid input {key}")
+                lines.append(f"    {key} = {str(value).upper()}")
             for key in self.policies:
                 require(type(settings[key]) is bool, f"expected Bool for {key}")
                 lines.append(f"    {key} = {str(settings[key]).upper()}")
@@ -33,14 +41,15 @@ def compile_model(model: Model, checks: Checks, plan: FaultPlan, module: str) ->
     require(re.fullmatch("[A-Z][A-Za-z0-9]*", module), "invalid module name")
     unique(model.participants)
     unique(["vars", "business", "lossesLeft", "faultBudget",
-            *model.constants, *model.policies, *model.variables])
+            *model.inputs, *model.constants, *model.policies, *model.variables])
     unique(["Init", "Spec", "Next", "TypeOK", *checks.invariants, *checks.witnesses])
     types = Types(model)
     lines = [f"---- MODULE {module} ----", "EXTENDS Integers, Sequences, FiniteSets",
              "RECURSIVE Sum_(_)\nSum_(xs_) == IF xs_ = <<>> THEN 0 ELSE Head(xs_) + Sum_(Tail(xs_))"]
-    if model.policies:
-        lines.append("CONSTANTS " + ", ".join(model.policies))
-    constants = {}
+    bindings = [*model.inputs, *model.policies]
+    if bindings:
+        lines.append("CONSTANTS " + ", ".join(bindings))
+    constants = {k: "Bool" if type(v) is bool else "Int" for k, v in model.inputs.items()}
     for name, obj in model.constants.items():
         types.domain(obj.type)
         value = Expressions(types, constants).emit(obj.value, obj.type)
@@ -153,4 +162,4 @@ def compile_model(model: Model, checks: Checks, plan: FaultPlan, module: str) ->
     for name, pred in checks.witnesses.items():
         lines.append(f"Unreachable_{name} == ~({probes.emit(pred, 'Bool')})")
     lines.append("====")
-    return Program("\n\n".join(lines) + "\n", mapping, invariants, model.policies)
+    return Program("\n\n".join(lines) + "\n", mapping, invariants, model.policies, model.inputs)

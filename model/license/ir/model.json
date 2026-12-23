@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "participants": ["access", "allocator", "network"],
+  "enums": {
+    "Access": ["REQUESTED", "GRANTED"],
+    "Seat": ["editor-1"],
+    "User": ["mira"],
+    "Request": ["", "grant:17"],
+    "Caller": ["ready", "waiting", "received", "known", "unknown", "done"],
+    "Handler": ["idle", "received", "committed", "replayed"]
+  },
+  "records": {
+    "Exchange": {"key": "Request", "attempt": "Int"},
+    "Assignment": {"serial": "Int", "seat": "Seat", "user": "User", "key": "Request"}
+  },
+  "sequences": {"Assignments": "Assignment"},
+  "constants": {
+    "empty": {"type": "Exchange", "value": {"key": "", "attempt": 0}},
+    "grantKey": {"type": "Request", "value": "grant:17"}
+  },
+  "policies": ["rememberDecision"],
+  "variables": {
+    "accessState": {"owner": "access", "storage": "durable", "type": "Access", "value": "REQUESTED"},
+    "caller": {"owner": "access", "storage": "volatile", "type": "Caller", "value": "ready"},
+    "pending": {"owner": "access", "storage": "volatile", "type": "Exchange", "value": "$empty"},
+    "ack": {"owner": "access", "storage": "volatile", "type": "Exchange", "value": "$empty"},
+    "assignments": {"owner": "allocator", "storage": "durable", "type": "Assignments", "value": []},
+    "savedKey": {"owner": "allocator", "storage": "durable", "type": "Request", "value": ""},
+    "handler": {"owner": "allocator", "storage": "volatile", "type": "Handler", "value": "idle"},
+    "incoming": {"owner": "allocator", "storage": "volatile", "type": "Exchange", "value": "$empty"},
+    "request": {"owner": "network", "storage": "channel", "type": "Exchange", "value": "$empty"},
+    "reply": {"owner": "network", "storage": "channel", "type": "Exchange", "value": "$empty"},
+    "lost": {"owner": "network", "storage": "channel", "type": "Exchange", "value": "$empty"}
+  },
+  "actions": {
+    "RequestSeat": {
+      "owner": "access", "boundary": "send",
+      "sources": [{"origin": "synthetic", "action_id": "access.request"}],
+      "guards": [["=", "$caller", "ready"], ["=", "$request", "$empty"]],
+      "updates": {
+        "pending": {"key": "$grantKey", "attempt": ["+", "$pending.attempt", 1]},
+        "request": {"key": "$grantKey", "attempt": ["+", "$pending.attempt", 1]},
+        "caller": "waiting"
+      }
+    },
+    "TakeRequest": {
+      "owner": "allocator", "boundary": "receive",
+      "sources": [{"origin": "synthetic", "action_id": "allocator.receive"}],
+      "guards": [["=", "$handler", "idle"], ["=", "$request.key", "$grantKey"]],
+      "updates": {"incoming": "$request", "request": "$empty", "handler": "received"}
+    },
+    "AllocateSeat": {
+      "owner": "allocator", "boundary": "command_commit", "group": "Allocation",
+      "sources": [{"origin": "synthetic", "action_id": "allocator.allocate"}],
+      "guards": [["=", "$handler", "received"], ["#", "$savedKey", "$incoming.key"]],
+      "updates": {
+        "assignments": ["append", "$assignments", {
+          "serial": ["+", ["len", "$assignments"], 1], "seat": "editor-1", "user": "mira", "key": "$incoming.key"
+        }],
+        "savedKey": ["if", "$rememberDecision", "$incoming.key", "$savedKey"],
+        "handler": "committed"
+      },
+      "candidate": {
+        "reply": "Acknowledge", "pc": "handler", "exchange": "incoming", "suppressed": "lost",
+        "condition": true, "hook": {"origin": "synthetic", "action_id": "allocator.allocate"}
+      }
+    },
+    "ReplayDecision": {
+      "owner": "allocator", "boundary": "replay", "group": "Allocation",
+      "sources": [{"origin": "synthetic", "action_id": "allocator.replay"}],
+      "guards": [["=", "$handler", "received"], ["=", "$savedKey", "$incoming.key"]],
+      "updates": {"handler": "replayed"}
+    },
+    "Acknowledge": {
+      "owner": "allocator", "boundary": "reply",
+      "sources": [{"origin": "synthetic", "action_id": "allocator.ack"}],
+      "guards": [
+        ["or", ["=", "$handler", "committed"], ["=", "$handler", "replayed"]],
+        ["=", "$reply", "$empty"]
+      ],
+      "updates": {"reply": "$incoming", "handler": "idle", "incoming": "$empty"}
+    },
+    "Timeout": {
+      "owner": "access", "boundary": "timeout",
+      "sources": [{"origin": "synthetic", "action_id": "access.timeout"}],
+      "guards": [["=", "$caller", "waiting"], ["=", "$lost", "$pending"]],
+      "updates": {"caller": "unknown", "lost": "$empty"}
+    },
+    "Retry": {
+      "owner": "access", "boundary": "local",
+      "sources": [{"origin": "synthetic", "action_id": "access.retry"}],
+      "guards": [["=", "$caller", "unknown"]],
+      "updates": {"caller": "ready"}
+    },
+    "ReceiveAck": {
+      "owner": "access", "boundary": "receive",
+      "sources": [{"origin": "synthetic", "action_id": "access.receive"}],
+      "guards": [["=", "$caller", "waiting"], ["=", "$reply", "$pending"]],
+      "updates": {"ack": "$reply", "reply": "$empty", "caller": "received"}
+    },
+    "ValidateAck": {
+      "owner": "access", "boundary": "await",
+      "sources": [{"origin": "synthetic", "action_id": "access.validate"}],
+      "guards": [["=", "$caller", "received"], ["=", "$ack", "$pending"]],
+      "updates": {"caller": "known", "ack": "$empty"}
+    },
+    "GrantAccess": {
+      "owner": "access", "boundary": "result_commit", "group": "Grant",
+      "sources": [{"origin": "synthetic", "action_id": "access.grant"}],
+      "guards": [["=", "$caller", "known"]],
+      "updates": {"accessState": "GRANTED", "caller": "done"}
+    },
+    "Idle": {
+      "owner": "network", "boundary": "environment", "sources": [],
+      "guards": [["=", "$accessState", "GRANTED"]], "updates": {}
+    }
+  },
+  "projection": {
+    "access": {"type": "Access", "value": "$accessState"},
+    "assignments": {"type": "Assignments", "value": "$assignments"}
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "Step_RequestSeat": {
+    "ir_action": "RequestSeat",
+    "owner": "access",
+    "boundary": "send",
+    "atomic_group": null,
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "access.request",
+        "origin": "synthetic"
+      }
+    ]
+  },
+  "Step_TakeRequest": {
+    "ir_action": "TakeRequest",
+    "owner": "allocator",
+    "boundary": "receive",
+    "atomic_group": null,
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "allocator.receive",
+        "origin": "synthetic"
+      }
+    ]
+  },
+  "Step_AllocateSeat": {
+    "ir_action": "AllocateSeat",
+    "owner": "allocator",
+    "boundary": "command_commit",
+    "atomic_group": "Allocation",
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "allocator.allocate",
+        "origin": "synthetic"
+      }
+    ]
+  },
+  "Step_ReplayDecision": {
+    "ir_action": "ReplayDecision",
+    "owner": "allocator",
+    "boundary": "replay",
+    "atomic_group": "Allocation",
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "allocator.replay",
+        "origin": "synthetic"
+      }
+    ]
+  },
+  "Step_Acknowledge": {
+    "ir_action": "Acknowledge",
+    "owner": "allocator",
+    "boundary": "reply",
+    "atomic_group": null,
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "allocator.ack",
+        "origin": "synthetic"
+      }
+    ]
+  },
+  "Step_Timeout": {
+    "ir_action": "Timeout",
+    "owner": "access",
+    "boundary": "timeout",
+    "atomic_group": null,
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "access.timeout",
+        "origin": "synthetic"
+      }
+    ]
+  },
+  "Step_Retry": {
+    "ir_action": "Retry",
+    "owner": "access",
+    "boundary": "local",
+    "atomic_group": null,
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "access.retry",
+        "origin": "synthetic"
+      }
+    ]
+  },
+  "Step_ReceiveAck": {
+    "ir_action": "ReceiveAck",
+    "owner": "access",
+    "boundary": "receive",
+    "atomic_group": null,
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "access.receive",
+        "origin": "synthetic"
+      }
+    ]
+  },
+  "Step_ValidateAck": {
+    "ir_action": "ValidateAck",
+    "owner": "access",
+    "boundary": "await",
+    "atomic_group": null,
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "access.validate",
+        "origin": "synthetic"
+      }
+    ]
+  },
+  "Step_GrantAccess": {
+    "ir_action": "GrantAccess",
+    "owner": "access",
+    "boundary": "result_commit",
+    "atomic_group": "Grant",
+    "abstract": false,
+    "sources": [
+      {
+        "action_id": "access.grant",
+        "origin": "synthetic"
+      }
+    ]
+  },
+  "Step_Idle": {
+    "ir_action": "Idle",
+    "owner": "network",
+    "boundary": "environment",
+    "atomic_group": null,
+    "abstract": true,
+    "sources": []
+  },
+  "Step_DropAfterAllocateSeat": {
+    "ir_action": "DropAfterAllocateSeat",
+    "owner": "allocator",
+    "boundary": "post_commit_pre_reply",
+    "atomic_group": null,
+    "abstract": true,
+    "sources": [
+      {
+        "action_id": "allocator.allocate",
+        "origin": "synthetic"
+      }
+    ],
+    "rule": "F2",
+    "after": "AllocateSeat"
+  }
+}

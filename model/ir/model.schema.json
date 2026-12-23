@@ -40,7 +40,14 @@
         },
         "sources": {
           "items": {
-            "$ref": "#/$defs/Source"
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Source"
+              },
+              {
+                "$ref": "#/$defs/Synthetic"
+              }
+            ]
           },
           "title": "Sources",
           "type": "array"
@@ -112,7 +119,15 @@
           "$ref": "#/$defs/Expr"
         },
         "hook": {
-          "$ref": "#/$defs/Source"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "$ref": "#/$defs/Synthetic"
+            }
+          ],
+          "title": "Hook"
         }
       },
       "required": [
@@ -179,6 +194,27 @@
         "function"
       ],
       "title": "Source",
+      "type": "object"
+    },
+    "Synthetic": {
+      "additionalProperties": false,
+      "properties": {
+        "action_id": {
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$",
+          "title": "Action Id",
+          "type": "string"
+        },
+        "origin": {
+          "const": "synthetic",
+          "title": "Origin",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action_id",
+        "origin"
+      ],
+      "title": "Synthetic",
       "type": "object"
     },
     "Value": {
@@ -303,6 +339,25 @@
         }
       },
       "title": "Constants",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "inputs": {
+      "patternProperties": {
+        "^[a-z][A-Za-z0-9]*$": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            }
+          ]
+        }
+      },
+      "title": "Inputs",
       "type": "object",
       "additionalProperties": false
     },

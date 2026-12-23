@@ -43,6 +43,15 @@ def compile_case(inputs, plan="ResponseLoss"):
     ("actions.CommitCharge.guards", [["eval", "TRUE"]]),
     ("actions.CommitCharge.guards", [["+", 1]]),
     ("actions.CommitCharge.updates.charges", ["append", "$charges", {"amount": 1}]),
+    ("actions.CommitRefund.updates.refunds", ["concat", "$refunds", "$charges"]),
+    ("actions.CommitRefund.updates.refunds", ["map", "$charges", "row", "row", "$row"]),
+    ("actions.CommitRefund.updates.refunds", ["map", "$charges", "row", "pos", "$row"]),
+    ("actions.CommitRefund.updates.refunds", ["filter", "$refunds", "x)", True]),
+    ("actions.CommitRefund.updates.refunds", ["filter", "$refunds", "balance", True]),
+    ("actions.CommitRefund.updates.refunds", ["filter", "$refunds", "row", "$row.amount"]),
+    ("actions.CommitRefund.updates.refunds", ["filter", "$refunds", "row", "$row.missing"]),
+    ("actions.CommitRefund.updates.refunds", ["filter", "$refunds", "row", "$stock"]),
+    ("actions.CommitRefund.updates.refunds", ["filter", "$balance", "row", True]),
     ("actions.CommitCharge.updates.balance", ["if", True, 1, False]),
     ("actions.CommitCharge.updates.balance", "balance - amount"),
     ("actions.CommitCharge.updates.unknown", 1),
@@ -89,7 +98,7 @@ def test_f2_is_local_reusable_and_non_destructive(inputs):
     original = model.model_dump()
     plain = compile_case(inputs, "NoFault")
     assert "DropAfter" not in plain.tla
-    for step in ("Reserve", "Charge"):
+    for step in ("Reserve", "Charge", "Refund", "Release"):
         plan = FaultPlan(rule="F2", budget=1, boundaries=["Commit" + step])
         suite.plans["ResponseLoss"] = plan
         program = compile_case(inputs)
@@ -100,7 +109,9 @@ def test_f2_is_local_reusable_and_non_destructive(inputs):
         assert "response" not in drop.updates
         assert all(model.variables[k].storage == "volatile"
                    for k in drop.updates.keys() - {"suppressedExchange", "lossesLeft"})
-        assert ["=", "$" + ("paymentPc" if step == "Charge" else "inventoryPc"), "committed"] in drop.guards
+        commit = model.actions["Commit" + step]
+        pc = commit.candidate.pc
+        assert ["=", "$" + pc, commit.updates[pc]] in drop.guards
         assert program.mapping["Step_" + name]["abstract"]
         assert program.mapping["Step_" + name]["after"] == "Commit" + step
         assert "Step_Send" + step + "Response" in program.mapping
@@ -128,7 +139,15 @@ def test_policy_bindings(inputs):
         program.config({"idempotentCharge": 1})
     with pytest.raises(ValueError):
         program.config({})
-    assert program.config(inputs[2].variants["V3"]).replace("FALSE", "TRUE") == program.config(inputs[2].variants["V8"])
+    variants = inputs[2].variants
+    for variant, policy in (("V3", "idempotentCharge"), ("V6", "assumeTimeoutFailed"),
+                            ("V7", "refundOnRejection")):
+        diff = {k for k, v in variants[variant].items() if variants["V8"][k] != v}
+        assert diff == {policy}
+    for wrong in ({"initialBalance": True}, {"rejectConfirmation": 1}, {"initialStock": -1},
+                  {"initialStock": 2**31}, {"idempotentCharge": False}):
+        with pytest.raises(ValueError):
+            program.config(variants["V8"], wrong)
 
 
 def test_generated_frame_and_sources(inputs):

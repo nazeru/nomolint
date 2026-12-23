@@ -1,5 +1,71 @@
 {
   "$defs": {
+    "Case": {
+      "additionalProperties": false,
+      "properties": {
+        "variant": {
+          "pattern": "^[A-Z][a-zA-Z0-9]*$",
+          "title": "Variant",
+          "type": "string"
+        },
+        "plan": {
+          "pattern": "^[A-Z][a-zA-Z0-9]*$",
+          "title": "Plan",
+          "type": "string"
+        },
+        "inputs": {
+          "patternProperties": {
+            "^[a-z][A-Za-z0-9]*$": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "maximum": 2147483647,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              ]
+            }
+          },
+          "title": "Inputs",
+          "type": "object",
+          "additionalProperties": false
+        },
+        "witness": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z][a-zA-Z0-9]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Witness"
+        },
+        "violation": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z][a-zA-Z0-9]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Violation"
+        }
+      },
+      "required": [
+        "variant",
+        "plan"
+      ],
+      "title": "Case",
+      "type": "object"
+    },
     "FaultPlan": {
       "additionalProperties": false,
       "properties": {
@@ -59,6 +125,16 @@
         }
       },
       "title": "Plans",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "cases": {
+      "patternProperties": {
+        "^[A-Z][a-zA-Z0-9]*$": {
+          "$ref": "#/$defs/Case"
+        }
+      },
+      "title": "Cases",
       "type": "object",
       "additionalProperties": false
     }

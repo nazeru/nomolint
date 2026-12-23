@@ -1,4 +1,5 @@
 """Nomolint IR v1. Structural schema, nominal types and closed expression language."""
+from itertools import count
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -7,6 +8,7 @@ Name = Annotated[str, Field(pattern=r"^[a-z][A-Za-z0-9]*$")]
 Label = Annotated[str, Field(pattern=r"^[A-Z][a-zA-Z0-9]*$")]
 ActionId = Annotated[str, Field(pattern=r"^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)*$")]
 Atom = Annotated[str, Field(pattern=r"^[a-zA-Z0-9_:() -]*$")]
+Scalar = bool | Annotated[int, Field(ge=0, le=2147483647)]
 type Expr = bool | int | str | list[Expr] | dict[Name, Expr]
 
 
@@ -48,13 +50,18 @@ class Source(Schema):
     function: Annotated[str, Field(pattern=r"^[a-zA-Z_]+(\.[a-zA-Z_]+)*$")]
 
 
+class Synthetic(Schema):
+    action_id: ActionId
+    origin: Literal["synthetic"]
+
+
 class Candidate(Schema):
     reply: Label
     pc: Name
     exchange: Name
     suppressed: Name
     condition: Expr
-    hook: Source
+    hook: Source | Synthetic
 
 
 class Action(Schema):
@@ -62,7 +69,7 @@ class Action(Schema):
     boundary: Literal["local", "commit", "result_commit", "command_commit", "replay",
                       "send", "receive", "reply", "await", "timeout", "environment"]
     group: Label | None = None
-    sources: list[Source]
+    sources: list[Source | Synthetic]
     guards: list[Expr] = Field(min_length=1)
     updates: dict[Name, Expr]
     candidate: Candidate | None = None
@@ -75,6 +82,7 @@ class Model(Schema):
     records: dict[Label, dict[Name, Label]]
     sequences: dict[Label, Label]
     constants: dict[Name, Value]
+    inputs: dict[Name, Scalar] = Field(default_factory=dict)
     policies: list[Name]
     variables: dict[Name, Variable] = Field(min_length=1)
     actions: dict[Label, Action] = Field(min_length=1)
@@ -92,9 +100,18 @@ class FaultPlan(Schema):
     boundaries: list[Label]
 
 
+class Case(Schema):
+    variant: Label
+    plan: Label
+    inputs: dict[Name, Scalar] = Field(default_factory=dict)
+    witness: Label | None = None
+    violation: Label | None = None
+
+
 class Suite(Schema):
     variants: dict[Label, dict[Name, bool]] = Field(min_length=1)
     plans: dict[Label, FaultPlan] = Field(min_length=1)
+    cases: dict[Label, Case] = Field(default_factory=dict)
 
 
 def require(condition, message):
@@ -144,6 +161,8 @@ class Expressions:
     def __init__(self, types: Types, scope: dict[str, str]):
         self.types = types
         self.scope = scope
+        self.locals = {}
+        self.ids = count()
 
     def resolve(self, path):
         root, *parts = path.split(".")
@@ -154,6 +173,14 @@ class Expressions:
             require(field in fields, f"unknown field {path}")
             typ = fields[field]
         return typ
+
+    def bind(self, name, typ):
+        require(isinstance(name, str) and name.isascii() and name.isalnum()
+                and name[0].islower() and name not in self.scope, f"invalid binder {name}")
+        child = Expressions(self.types, {**self.scope, name: typ})
+        child.ids = self.ids
+        child.locals = {**self.locals, name: f"{name}_{next(self.ids)}"}
+        return child
 
     def emit(self, expr, expected):
         actual, code = self.infer(expr, expected)
@@ -168,7 +195,8 @@ class Expressions:
             return "Int", str(expr)
         if isinstance(expr, str):
             if expr.startswith("$"):
-                return self.resolve(expr[1:]), expr[1:]
+                root, dot, suffix = expr[1:].partition(".")
+                return self.resolve(expr[1:]), self.locals.get(root, root) + dot + suffix
             require(expr in self.types.model.enums.get(expected, ()),
                     f"invalid {expected} literal {expr!r}")
             return expected, f'"{expr}"'
@@ -196,6 +224,19 @@ class Expressions:
             typ, seq = self.infer(args[0])
             self.types.item(typ)
             return "Int", f"Len({seq})"
+        if op == "filter" and len(args) == 3:
+            source, row, pred = args
+            typ, seq = self.infer(source)
+            inner = self.bind(row, self.types.item(typ))
+            return typ, f"SelectSeq({seq}, LAMBDA {inner.locals[row]} : {inner.emit(pred, 'Bool')})"
+        if op == "map" and len(args) == 4:
+            source, row, index, body = args
+            typ, seq = self.infer(source)
+            inner = self.bind(row, self.types.item(typ)).bind(index, "Int")
+            value = inner.emit(body, self.types.item(expected))
+            row, index = inner.locals[row], inner.locals[index]
+            return expected, (f"[{index} \\in DOMAIN {seq} |-> "
+                              f"LET {row} == {seq}[{index}] IN {value}]")
         if len(args) == 2:
             a, b = args
             if op in ("+", "-", ">=", ">", "<=", "<", "=>"):
@@ -209,18 +250,23 @@ class Expressions:
                 typ, seq = self.infer(a)
                 item = self.emit(b, self.types.item(typ))
                 return typ, f"Append({seq}, {item})"
+            if op == "concat":
+                typ, seq = self.infer(a)
+                self.types.item(typ)
+                return typ, f"({seq} \\o {self.emit(b, typ)})"
             if op in ("unique", "exists", "sum"):
                 typ, seq = self.infer(a)
                 fields = self.types.fields(self.types.item(typ))
+                idx = f"idx_{next(self.ids)}"
                 if op == "sum":
                     require(isinstance(b, str) and fields.get(b) == "Int", f"bad sum field {b}")
-                    return "Int", f"Sum_([idx_ \\in DOMAIN {seq} |-> {seq}[idx_].{b}])"
+                    return "Int", f"Sum_([{idx} \\in DOMAIN {seq} |-> {seq}[{idx}].{b}])"
                 if op == "unique":
                     require(isinstance(b, str) and b in fields, f"unknown key {b}")
-                    return "Bool", (f"(Cardinality({{{seq}[idx_].{b} : idx_ \\in DOMAIN {seq}}})"
+                    return "Bool", (f"(Cardinality({{{seq}[{idx}].{b} : {idx} \\in DOMAIN {seq}}})"
                                     f" = Len({seq}))")
                 require(isinstance(b, dict) and b and b.keys() <= fields.keys(), "bad pattern")
-                tests = " /\\ ".join(f"{seq}[idx_].{k} = {self.emit(v, fields[k])}"
+                tests = " /\\ ".join(f"{seq}[{idx}].{k} = {self.emit(v, fields[k])}"
                                      for k, v in b.items())
-                return "Bool", f"(\\E idx_ \\in DOMAIN {seq} : {tests})"
+                return "Bool", f"(\\E {idx} \\in DOMAIN {seq} : {tests})"
         raise ValueError(f"unknown operator or arity: {op}/{len(args)}")

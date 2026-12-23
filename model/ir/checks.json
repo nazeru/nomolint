@@ -1,20 +1,209 @@
 {
   "invariants": {
-    "PaymentConsistency": ["=>", ["=", "$business.status", "CONFIRMED"],
-      ["exists", "$business.charges", {"operationId": "$chargeKey", "account": "alice", "amount": "$amount"}]],
+    "PaymentConsistency": [
+      "=>",
+      ["=", "$business.status", "CONFIRMED"],
+      [
+        ">",
+        [
+          "len",
+          [
+            "filter",
+            "$business.charges",
+            "debit",
+            [
+              "and",
+              ["=", "$debit.operationId", "$chargeKey"],
+              ["=", "$debit.account", "alice"],
+              ["=", "$debit.amount", "$amount"],
+              [
+                "=",
+                [
+                  "sum",
+                  ["filter", "$business.refunds", "credit", ["=", "$credit.chargeEffectId", "$debit.effectId"]],
+                  "amount"
+                ],
+                0
+              ]
+            ]
+          ]
+        ],
+        0
+      ]
+    ],
     "InventoryConsistency": ["=>", ["=", "$business.status", "CONFIRMED"], ["=", "$business.reservation", "$reservedStock"]],
     "NoDoubleCharge": ["unique", "$business.charges", "operationId"],
     "NonNegativeStock": [">=", "$business.stock", 0],
-    "CompensationConsistency": ["=>", ["=", "$business.status", "CANCELLED"],
-      ["and", ["=", "$business.reservation", "$noReservation"], [">=", "$business.refunded", ["sum", "$business.charges", "amount"]]]],
+    "CompensationConsistency": [
+      "=>",
+      ["=", "$business.status", "CANCELLED"],
+      [
+        "and",
+        ["=", "$business.reservation", "$noReservation"],
+        [
+          "=",
+          [
+            "len",
+            [
+              "filter",
+              "$business.charges",
+              "debit",
+              [
+                ">",
+                "$debit.amount",
+                [
+                  "sum",
+                  ["filter", "$business.refunds", "credit", ["=", "$credit.chargeEffectId", "$debit.effectId"]],
+                  "amount"
+                ]
+              ]
+            ]
+          ],
+          0
+        ]
+      ]
+    ],
     "NoDoubleRefund": ["<=", "$business.refunded", ["sum", "$business.charges", "amount"]],
     "NonNegativeBalance": [">=", "$business.balance", 0],
     "StockConservation": ["=", ["+", "$business.stock", "$business.reservation.quantity"], "$initialStock"],
-    "BalanceConservation": ["=", ["+", "$business.balance", ["sum", "$business.charges", "amount"]], "$initialBalance"]
+    "BalanceConservation": [
+      "=",
+      ["-", ["+", "$business.balance", ["sum", "$business.charges", "amount"]], "$business.refunded"],
+      "$initialBalance"
+    ],
+    "EffectIdentity": ["and", ["unique", "$business.charges", "effectId"], ["unique", "$business.refunds", "effectId"]],
+    "RefundLink": [
+      "and",
+      ["unique", "$business.refunds", "chargeEffectId"],
+      [
+        "=",
+        [
+          "len",
+          [
+            "filter",
+            "$business.refunds",
+            "credit",
+            [
+              "not",
+              [
+                "and",
+                ["=", "$credit.operationId", "$refundKey"],
+                [
+                  "exists",
+                  "$business.charges",
+                  {
+                    "effectId": "$credit.chargeEffectId",
+                    "operationId": "$chargeKey",
+                    "account": "$credit.account",
+                    "amount": "$credit.amount"
+                  }
+                ]
+              ]
+            ]
+          ]
+        ],
+        0
+      ]
+    ]
   },
   "witnesses": {
-    "Recovery": ["and", ["=", "$business.status", "CONFIRMED"], ["=", ["len", "$business.charges"], 1],
-      ["=", "$business.reservation", "$reservedStock"], ["=", "$business.stock", ["-", "$initialStock", "$quantity"]],
-      ["=", "$business.balance", ["-", "$initialBalance", "$amount"]], ["<", "$lossesLeft", "$faultBudget"], "$chargeReceiptReplayed"]
+    "Recovery": [
+      "and",
+      ["=", "$business.status", "CONFIRMED"],
+      ["=", ["len", "$business.charges"], 1],
+      ["=", "$business.reservation", "$reservedStock"],
+      ["=", "$business.stock", ["-", "$initialStock", "$quantity"]],
+      ["=", "$business.balance", ["-", "$initialBalance", "$amount"]],
+      ["=", "$phase", "done"],
+      ["=", "$chargeIntent", "DONE"],
+      ["=", "$reserveIntent", "DONE"],
+      ["=", "$business.refunded", 0],
+      ["<", "$lossesLeft", "$faultBudget"],
+      "$chargeReceiptReplayed"
+    ],
+    "Happy": [
+      "and",
+      ["=", "$business.status", "CONFIRMED"],
+      ["=", ["len", "$business.charges"], 1],
+      ["=", "$business.reservation", "$reservedStock"],
+      ["=", "$business.stock", ["-", "$initialStock", "$quantity"]],
+      ["=", "$business.balance", ["-", "$initialBalance", "$amount"]],
+      ["=", "$phase", "done"],
+      ["=", "$chargeIntent", "DONE"],
+      ["=", "$reserveIntent", "DONE"],
+      ["=", "$business.refunded", 0]
+    ],
+    "NoStock": [
+      "and",
+      ["=", "$business.status", "CANCELLED"],
+      ["=", "$phase", "done"],
+      ["=", "$business.reservation", "$noReservation"],
+      ["=", "$business.stock", "$initialStock"],
+      ["=", "$business.balance", "$initialBalance"],
+      ["=", "$reserveIntent", "DONE"],
+      ["=", "$reason", "insufficient_stock"],
+      ["=", "$reserveReceipt", "Rejected"],
+      ["=", "$chargeIntent", "ABSENT"],
+      ["=", ["len", "$business.charges"], 0],
+      ["=", ["len", "$business.refunds"], 0]
+    ],
+    "NoFunds": [
+      "and",
+      ["=", "$business.status", "CANCELLED"],
+      ["=", "$phase", "done"],
+      ["=", "$business.reservation", "$noReservation"],
+      ["=", "$business.stock", "$initialStock"],
+      ["=", "$business.balance", "$initialBalance"],
+      ["=", "$reserveIntent", "DONE"],
+      ["=", "$chargeIntent", "DONE"],
+      ["=", "$releaseIntent", "DONE"],
+      ["=", "$releaseReceipt", "Accepted"],
+      ["=", "$releaseOperationId", "$releaseKey"],
+      ["=", "$reason", "insufficient_funds"],
+      ["=", "$chargeReceipt", "Rejected"],
+      ["=", "$refundIntent", "ABSENT"],
+      ["=", ["len", "$business.charges"], 0],
+      ["=", ["len", "$business.refunds"], 0]
+    ],
+    "Compensated": [
+      "and",
+      ["=", "$business.status", "CANCELLED"],
+      ["=", "$phase", "done"],
+      ["=", "$business.reservation", "$noReservation"],
+      ["=", "$business.stock", "$initialStock"],
+      ["=", "$business.balance", "$initialBalance"],
+      ["=", "$reserveIntent", "DONE"],
+      ["=", "$chargeIntent", "DONE"],
+      ["=", "$releaseIntent", "DONE"],
+      ["=", "$releaseReceipt", "Accepted"],
+      ["=", "$releaseOperationId", "$releaseKey"],
+      ["=", "$reason", "confirmation_rejected"],
+      ["=", "$refundReceipt", "Accepted"],
+      ["=", "$refundIntent", "DONE"],
+      ["=", ["len", "$business.charges"], 1],
+      ["=", ["len", "$business.refunds"], 1],
+      ["=", "$business.refunded", "$amount"]
+    ],
+    "CompensationRecovery": [
+      "and",
+      ["=", "$business.status", "CANCELLED"],
+      ["=", "$phase", "done"],
+      ["=", "$business.reservation", "$noReservation"],
+      ["=", "$business.stock", "$initialStock"],
+      ["=", "$business.balance", "$initialBalance"],
+      ["=", "$reserveIntent", "DONE"],
+      ["=", "$chargeIntent", "DONE"],
+      ["=", "$releaseIntent", "DONE"],
+      ["=", "$releaseReceipt", "Accepted"],
+      ["=", "$releaseOperationId", "$releaseKey"],
+      ["=", "$reason", "confirmation_rejected"],
+      ["=", "$refundReceipt", "Accepted"],
+      ["=", "$refundIntent", "DONE"],
+      ["=", ["len", "$business.charges"], 1],
+      ["=", ["len", "$business.refunds"], 1],
+      ["=", "$business.refunded", "$amount"],
+      ["=", "$lossesLeft", 0],
+      [">", "$faultBudget", 0]
+    ]
   }
 }

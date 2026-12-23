@@ -1,0 +1,118 @@
+{
+  "ReplayAckLoss": {
+    "safety": {
+      "status": "passed",
+      "reports": {},
+      "exitCode": 0,
+      "exhaustive": true,
+      "generated": 20,
+      "distinct": 18,
+      "queued": 0,
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 8.828,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "ReplayAckLoss.cfg",
+        "-continue",
+        "GeneratedAckLoss.tla"
+      ]
+    },
+    "search": {
+      "status": "witness",
+      "reports": {
+        "Unreachable_RecoveredGrant": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 19,
+      "distinct": 18,
+      "queued": 0,
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 8.969,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "ReplayAckLoss.cfg",
+        "-inv",
+        "Unreachable_RecoveredGrant",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedAckLoss.tla"
+      ],
+      "trace": "ReplayAckLoss.json"
+    },
+    "matched": true
+  },
+  "RepeatAckLoss": {
+    "safety": {
+      "status": "violated",
+      "reports": {
+        "Check_UniqueSeat": 5
+      },
+      "exitCode": 0,
+      "exhaustive": true,
+      "generated": 20,
+      "distinct": 18,
+      "queued": 0,
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 8.859,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "RepeatAckLoss.cfg",
+        "-continue",
+        "GeneratedAckLoss.tla"
+      ]
+    },
+    "search": {
+      "status": "violated",
+      "reports": {
+        "Check_UniqueSeat": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 15,
+      "distinct": 14,
+      "queued": 0,
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 8.969,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "RepeatAckLoss.cfg",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedAckLoss.tla"
+      ],
+      "trace": "RepeatAckLoss.json"
+    },
+    "matched": true
+  }
+}

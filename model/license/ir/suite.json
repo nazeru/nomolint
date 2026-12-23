@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "Replay": {"rememberDecision": true},
+    "Repeat": {"rememberDecision": false}
+  },
+  "plans": {
+    "AckLoss": {"rule": "F2", "budget": 1, "boundaries": ["AllocateSeat"]}
+  },
+  "cases": {
+    "ReplayAckLoss": {"variant": "Replay", "plan": "AckLoss", "witness": "RecoveredGrant"},
+    "RepeatAckLoss": {"variant": "Repeat", "plan": "AckLoss", "violation": "UniqueSeat"}
+  }
+}

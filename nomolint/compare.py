@@ -5,7 +5,7 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from .__main__ import generate, read_inputs, write_json
+from .__main__ import generate, write_json
 from .ir import require
 from .tlc import run_tlc
 
@@ -68,6 +68,12 @@ def flatten(manual):
         state[owner + "Pc"] = remote["pc"] if active else "idle"
         state[op + "Outcome"] = remote["outcome"] if active else "None"
         state[op + "Exchange"] = remote["exchange"] if active else {"operationId": "", "attempt": 0}
+    # The reference only covers the forward path. Require the new fields to stay initial.
+    state.update(reason="None", releaseOperationId="", refunds=[])
+    for op in ("refund", "release"):
+        state[op + "Receipt"] = state[op + "Outcome"] = "None"
+        state[op + "Intent"] = "ABSENT"
+        state[op + "Exchange"] = {"operationId": "", "attempt": 0}
     return state
 
 
@@ -86,9 +92,8 @@ def main():
     if not os.getenv("TLA2TOOLS"):
         raise SystemExit("Set TLA2TOOLS to the path of tla2tools.jar")
     generate(MODEL / "ir", OUTPUT)
-    _, _, suite = read_inputs(MODEL / "ir")
     java, jar = os.getenv("TLC_JAVA", "java"), Path(os.environ["TLA2TOOLS"])
-    cases = {v + p: p for p in suite.plans for v in suite.variants}
+    cases = {v + p: p for p in ("NoFault", "ResponseLoss") for v in ("V8", "V3")}
     runs, graphs = {}, {}
     with ThreadPoolExecutor(max_workers=4) as pool:
         for case, plan in cases.items():

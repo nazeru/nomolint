@@ -1,0 +1,12 @@
+{
+  "invariants": {
+    "UniqueSeat": ["unique", "$business.assignments", "seat"],
+    "GrantBacked": ["=>", ["=", "$business.access", "GRANTED"],
+      ["exists", "$business.assignments", {"key": "$grantKey", "user": "mira", "seat": "editor-1"}]]
+  },
+  "witnesses": {
+    "RecoveredGrant": ["and", ["=", "$business.access", "GRANTED"],
+      ["=", ["len", "$business.assignments"], 1], ["=", "$pending.attempt", 2],
+      ["<", "$lossesLeft", "$faultBudget"]]
+  }
+}
