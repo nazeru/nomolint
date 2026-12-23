@@ -71,6 +71,7 @@ uv run pytest tests/integration -q -k "double-charge or outbox-recovery"
 - [Архитектура, C4 и ограничения](docs/architecture.md)
 - [Бизнес-процесс, последовательности и состояния Saga](docs/business-process.md)
 - [Safety и liveness](docs/business-invariants.md)
+- [Базовая бизнес-модель TLA+ и запуск TLC](model/README.md)
 - [Локальные транзакции](docs/transaction-boundaries.md)
 - [Каталог семантических действий](docs/semantic-actions.md)
 - [Модель отказов и архитектурные мутации](docs/failure-model.md)
