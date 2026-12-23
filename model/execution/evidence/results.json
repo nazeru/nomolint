@@ -1,0 +1,166 @@
+{
+  "tlcVersion": "2026.12.16.022133",
+  "tlcRevision": "7c00e6c",
+  "javaVersion": "Eclipse Adoptium Temurin 17.0.9+9 (64-bit)",
+  "platform": "Windows 11 amd64",
+  "workingDirectory": "model",
+  "jvmArguments": [
+    "-Xmx512m",
+    "-XX:+UseParallelGC"
+  ],
+  "commonTlcArguments": [
+    "-workers",
+    "1",
+    "-fp",
+    "0",
+    "-seed",
+    "1",
+    "-noGenerateSpecTE"
+  ],
+  "metadirTemplate": "../.bench/order-execution/{run}",
+  "moduleArgument": "OrderExecution.tla",
+  "search": "breadth-first",
+  "deadlockCheck": true,
+  "runs": [
+    {
+      "run": "V8NoFault",
+      "config": "execution/V8NoFault.cfg",
+      "extraArguments": [],
+      "exhaustive": true,
+      "result": "invariants-held",
+      "violatedPredicate": null,
+      "violationReports": 0,
+      "wallSeconds": 9.69,
+      "exitCode": 0,
+      "generatedStates": 22,
+      "distinctStates": 21,
+      "queuedStates": 0,
+      "searchDepth": 21
+    },
+    {
+      "run": "V3NoFault",
+      "config": "execution/V3NoFault.cfg",
+      "extraArguments": [],
+      "exhaustive": true,
+      "result": "invariants-held",
+      "violatedPredicate": null,
+      "violationReports": 0,
+      "wallSeconds": 9.672,
+      "exitCode": 0,
+      "generatedStates": 22,
+      "distinctStates": 21,
+      "queuedStates": 0,
+      "searchDepth": 21
+    },
+    {
+      "run": "V8ResponseLoss",
+      "config": "execution/V8ResponseLoss.cfg",
+      "extraArguments": [],
+      "exhaustive": true,
+      "result": "invariants-held",
+      "violatedPredicate": null,
+      "violationReports": 0,
+      "wallSeconds": 9.7,
+      "exitCode": 0,
+      "generatedStates": 35,
+      "distinctStates": 33,
+      "queuedStates": 0,
+      "searchDepth": 28
+    },
+    {
+      "run": "V3ResponseLoss",
+      "config": "execution/V3ResponseLoss.cfg",
+      "extraArguments": [
+        "-continue"
+      ],
+      "exhaustive": true,
+      "result": "invariant-violated",
+      "violatedPredicate": "NoDoubleCharge",
+      "violationReports": 6,
+      "wallSeconds": 9.728,
+      "exitCode": 0,
+      "generatedStates": 35,
+      "distinctStates": 33,
+      "queuedStates": 0,
+      "searchDepth": 28
+    },
+    {
+      "run": "V3Counterexample",
+      "config": "execution/V3ResponseLoss.cfg",
+      "extraArguments": [
+        "-dumpTrace",
+        "json",
+        "execution/evidence/V3Counterexample.json"
+      ],
+      "exhaustive": false,
+      "result": "invariant-violated",
+      "violatedPredicate": "NoDoubleCharge",
+      "violationReports": 1,
+      "wallSeconds": 9.723,
+      "exitCode": 12,
+      "generatedStates": 29,
+      "distinctStates": 28,
+      "queuedStates": 0,
+      "searchDepth": 23,
+      "trace": "V3Counterexample.json"
+    },
+    {
+      "run": "V8Confirmation",
+      "config": "execution/V8NoFault.cfg",
+      "extraArguments": [
+        "-inv",
+        "ConfirmationUnreachable"
+      ],
+      "exhaustive": false,
+      "result": "witness-found",
+      "violatedPredicate": "ConfirmationUnreachable",
+      "violationReports": 1,
+      "wallSeconds": 9.685,
+      "exitCode": 12,
+      "generatedStates": 21,
+      "distinctStates": 21,
+      "queuedStates": 0,
+      "searchDepth": 21
+    },
+    {
+      "run": "V3Confirmation",
+      "config": "execution/V3NoFault.cfg",
+      "extraArguments": [
+        "-inv",
+        "ConfirmationUnreachable"
+      ],
+      "exhaustive": false,
+      "result": "witness-found",
+      "violatedPredicate": "ConfirmationUnreachable",
+      "violationReports": 1,
+      "wallSeconds": 9.765,
+      "exitCode": 12,
+      "generatedStates": 21,
+      "distinctStates": 21,
+      "queuedStates": 0,
+      "searchDepth": 21
+    },
+    {
+      "run": "V8Recovery",
+      "config": "execution/V8ResponseLoss.cfg",
+      "extraArguments": [
+        "-inv",
+        "RecoveredConfirmationUnreachable",
+        "-dumpTrace",
+        "json",
+        "execution/evidence/V8Recovery.json"
+      ],
+      "exhaustive": false,
+      "result": "witness-found",
+      "violatedPredicate": "RecoveredConfirmationUnreachable",
+      "violationReports": 1,
+      "wallSeconds": 9.685,
+      "exitCode": 12,
+      "generatedStates": 34,
+      "distinctStates": 33,
+      "queuedStates": 0,
+      "searchDepth": 28,
+      "trace": "V8Recovery.json"
+    }
+  ]
+}
