@@ -1,0 +1,87 @@
+{
+  "verdict": "INCONCLUSIVE",
+  "model": {
+    "case": "V8ResponseLoss",
+    "variant": "V8",
+    "plan": "ResponseLoss",
+    "inputs": {
+      "initialStock": 10,
+      "initialBalance": 10000,
+      "rejectConfirmation": false
+    },
+    "policies": {
+      "idempotentCharge": true,
+      "assumeTimeoutFailed": false,
+      "refundOnRejection": true,
+      "atomicCreation": true,
+      "claimOnce": false
+    },
+    "module": "GeneratedResponseLoss",
+    "moduleSha256": "febdb680728c461d61c09a1ea20a617183eb1eed11ac4ea98a395c3c54949e49",
+    "faultRules": [
+      {
+        "rule": "F2",
+        "budget": 1,
+        "boundaries": [
+          "CommitCharge"
+        ],
+        "counter": "lossesLeft",
+        "limit": "faultBudget"
+      }
+    ]
+  },
+  "run": {
+    "id": "4b7c0b5a-f823-448c-bc7d-d76c0b51368a",
+    "saga": "316a5196-5529-449b-96d3-25d8cda18667",
+    "implementation": "V3",
+    "provenance": {
+      "kind": "real",
+      "files": {
+        "observations.json": "fab154144af5dcfb34da620ea57df726dc8f75c480fbd96bed9ff5d93ad4912b",
+        "inventory.jsonl": "3db657550cdf2695f546298aa020fdfa935c81c8e6b6a61ca360ae195b662aa9",
+        "order.jsonl": "fb96cc8a7dcd86e31c825c866027e0e0d08b900aaa71f87e80b597f10dc02cd7",
+        "payment.jsonl": "44524839c2b1f634d97eceac49c6dba89cf36c348bc051de50dcee3b7a984e91"
+      },
+      "scenario": {
+        "scenario": "v3-double-charge",
+        "variant": "V3",
+        "faults": [
+          {
+            "action": "payment.charge.commit",
+            "type": "drop_response",
+            "occurrence": 1
+          }
+        ]
+      }
+    }
+  },
+  "issues": [
+    "implementation variant differs from the model. Use --compare-variant for an intentional comparison."
+  ],
+  "contradictions": [],
+  "ambiguities": [],
+  "observations": [],
+  "path": [],
+  "conflict": null,
+  "business": {
+    "observed": {
+      "status": "violated",
+      "violations": [
+        {
+          "invariant": "INV-03",
+          "subject": "316a5196-5529-449b-96d3-25d8cda18667:charge",
+          "detail": "2 charge effects"
+        }
+      ]
+    },
+    "witness": {
+      "status": "unavailable"
+    }
+  },
+  "search": {
+    "seconds": 0,
+    "timeoutSeconds": 90,
+    "maxObservations": 300,
+    "runs": []
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "scenario": "v6-timeout",
+  "variant": "V6",
+  "faults": [
+    {
+      "action": "payment.charge.commit",
+      "type": "drop_response",
+      "occurrence": 1
+    }
+  ]
+}

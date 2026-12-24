@@ -1,0 +1,155 @@
+{
+  "capture_version": 1,
+  "run_id": "2b225d60-2d95-4e66-a7eb-31a5f660686c",
+  "kind": "real",
+  "scenario": {
+    "scenario": "v8-compensate",
+    "variant": "V8",
+    "faults": []
+  },
+  "order_request": {
+    "sku": "book",
+    "quantity": 2,
+    "account_id": "alice",
+    "amount": 1000,
+    "reject_confirmation": true
+  },
+  "restarts": [],
+  "initial_http": {
+    "inventory": {
+      "stock": [
+        {
+          "sku": "book",
+          "available": 10
+        }
+      ],
+      "reservations": []
+    },
+    "payment": {
+      "accounts": [
+        {
+          "account_id": "alice",
+          "balance": 10000
+        }
+      ],
+      "charges": [],
+      "refunds": []
+    },
+    "order": {
+      "orders": [],
+      "outbox": []
+    }
+  },
+  "creation": {
+    "status": 202,
+    "body": {
+      "order_id": "9a761fd9-dc9d-46d5-9bcf-dcc18c3afc75",
+      "saga_id": "8721ac2e-ee29-4f1b-86c3-6ad8c1f286d5",
+      "sku": "book",
+      "quantity": 2,
+      "account_id": "alice",
+      "amount": 1000,
+      "reject_confirmation": 1,
+      "status": "PENDING",
+      "phase": "reserve",
+      "dispatches": 0,
+      "reason": null
+    }
+  },
+  "final_http": {
+    "inventory": {
+      "stock": [
+        {
+          "sku": "book",
+          "available": 10
+        }
+      ],
+      "reservations": [
+        {
+          "effect_id": 1,
+          "saga_id": "8721ac2e-ee29-4f1b-86c3-6ad8c1f286d5",
+          "order_id": "9a761fd9-dc9d-46d5-9bcf-dcc18c3afc75",
+          "operation_id": "8721ac2e-ee29-4f1b-86c3-6ad8c1f286d5:reserve",
+          "sku": "book",
+          "quantity": 2,
+          "status": "RELEASED",
+          "release_operation_id": "8721ac2e-ee29-4f1b-86c3-6ad8c1f286d5:release"
+        }
+      ]
+    },
+    "payment": {
+      "accounts": [
+        {
+          "account_id": "alice",
+          "balance": 10000
+        }
+      ],
+      "charges": [
+        {
+          "effect_id": 1,
+          "saga_id": "8721ac2e-ee29-4f1b-86c3-6ad8c1f286d5",
+          "order_id": "9a761fd9-dc9d-46d5-9bcf-dcc18c3afc75",
+          "operation_id": "8721ac2e-ee29-4f1b-86c3-6ad8c1f286d5:charge",
+          "account_id": "alice",
+          "amount": 1000
+        }
+      ],
+      "refunds": [
+        {
+          "effect_id": 1,
+          "saga_id": "8721ac2e-ee29-4f1b-86c3-6ad8c1f286d5",
+          "order_id": "9a761fd9-dc9d-46d5-9bcf-dcc18c3afc75",
+          "operation_id": "8721ac2e-ee29-4f1b-86c3-6ad8c1f286d5:refund",
+          "charge_effect_id": 1,
+          "account_id": "alice",
+          "amount": 1000
+        }
+      ]
+    },
+    "order": {
+      "orders": [
+        {
+          "order_id": "9a761fd9-dc9d-46d5-9bcf-dcc18c3afc75",
+          "saga_id": "8721ac2e-ee29-4f1b-86c3-6ad8c1f286d5",
+          "sku": "book",
+          "quantity": 2,
+          "account_id": "alice",
+          "amount": 1000,
+          "reject_confirmation": 1,
+          "status": "CANCELLED",
+          "phase": "done",
+          "dispatches": 0,
+          "reason": "confirmation_rejected"
+        }
+      ],
+      "outbox": [
+        {
+          "operation_id": "8721ac2e-ee29-4f1b-86c3-6ad8c1f286d5:reserve",
+          "order_id": "9a761fd9-dc9d-46d5-9bcf-dcc18c3afc75",
+          "step": "reserve",
+          "status": "DONE"
+        },
+        {
+          "operation_id": "8721ac2e-ee29-4f1b-86c3-6ad8c1f286d5:charge",
+          "order_id": "9a761fd9-dc9d-46d5-9bcf-dcc18c3afc75",
+          "step": "charge",
+          "status": "DONE"
+        },
+        {
+          "operation_id": "8721ac2e-ee29-4f1b-86c3-6ad8c1f286d5:refund",
+          "order_id": "9a761fd9-dc9d-46d5-9bcf-dcc18c3afc75",
+          "step": "refund",
+          "status": "DONE"
+        },
+        {
+          "operation_id": "8721ac2e-ee29-4f1b-86c3-6ad8c1f286d5:release",
+          "order_id": "9a761fd9-dc9d-46d5-9bcf-dcc18c3afc75",
+          "step": "release",
+          "status": "DONE"
+        }
+      ]
+    }
+  },
+  "complete": true,
+  "quiescent": true
+}

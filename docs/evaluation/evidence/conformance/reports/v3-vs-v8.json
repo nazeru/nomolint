@@ -1,0 +1,5463 @@
+{
+  "verdict": "INCONSISTENT",
+  "model": {
+    "case": "V8ResponseLoss",
+    "variant": "V8",
+    "plan": "ResponseLoss",
+    "inputs": {
+      "initialStock": 10,
+      "initialBalance": 10000,
+      "rejectConfirmation": false
+    },
+    "policies": {
+      "idempotentCharge": true,
+      "assumeTimeoutFailed": false,
+      "refundOnRejection": true,
+      "atomicCreation": true,
+      "claimOnce": false
+    },
+    "module": "GeneratedResponseLoss",
+    "moduleSha256": "febdb680728c461d61c09a1ea20a617183eb1eed11ac4ea98a395c3c54949e49",
+    "faultRules": [
+      {
+        "rule": "F2",
+        "budget": 1,
+        "boundaries": [
+          "CommitCharge"
+        ],
+        "counter": "lossesLeft",
+        "limit": "faultBudget"
+      }
+    ]
+  },
+  "run": {
+    "id": "4b7c0b5a-f823-448c-bc7d-d76c0b51368a",
+    "saga": "316a5196-5529-449b-96d3-25d8cda18667",
+    "implementation": "V3",
+    "provenance": {
+      "kind": "real",
+      "files": {
+        "observations.json": "fab154144af5dcfb34da620ea57df726dc8f75c480fbd96bed9ff5d93ad4912b",
+        "inventory.jsonl": "3db657550cdf2695f546298aa020fdfa935c81c8e6b6a61ca360ae195b662aa9",
+        "order.jsonl": "fb96cc8a7dcd86e31c825c866027e0e0d08b900aaa71f87e80b597f10dc02cd7",
+        "payment.jsonl": "44524839c2b1f634d97eceac49c6dba89cf36c348bc051de50dcee3b7a984e91"
+      },
+      "scenario": {
+        "scenario": "v3-double-charge",
+        "variant": "V3",
+        "faults": [
+          {
+            "action": "payment.charge.commit",
+            "type": "drop_response",
+            "occurrence": 1
+          }
+        ]
+      }
+    }
+  },
+  "issues": [],
+  "ambiguities": [],
+  "contradictions": [],
+  "auxiliary": [
+    {
+      "ref": "inventory.jsonl:1",
+      "service": "inventory",
+      "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+      "action_id": "inventory.process.start",
+      "event": "process_started",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {
+        "start": 1
+      },
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "inventory.jsonl:2",
+      "service": "inventory",
+      "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+      "action_id": "inventory.stock.seed.commit.begin",
+      "event": "transaction_started",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "inventory.jsonl:3",
+      "service": "inventory",
+      "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+      "action_id": "inventory.stock.seed.commit",
+      "event": "transaction_committed",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {
+        "sku": "book",
+        "available": 10
+      },
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "inventory.jsonl:4",
+      "service": "inventory",
+      "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "inventory.jsonl:5",
+      "service": "inventory",
+      "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "inventory.jsonl:6",
+      "service": "inventory",
+      "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "inventory.jsonl:8",
+      "service": "inventory",
+      "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+      "action_id": "inventory.reserve.commit.begin",
+      "event": "transaction_started",
+      "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+      "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+      "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:reserve",
+      "attempt_id": "51ff0831-1ed3-48e1-bb3d-cf0831924b93",
+      "request_id": "85142bb9-ad17-4b82-b376-03f2637bb249",
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "inventory.jsonl:12",
+      "service": "inventory",
+      "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "inventory.jsonl:13",
+      "service": "inventory",
+      "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "inventory.jsonl:14",
+      "service": "inventory",
+      "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "inventory.jsonl:15",
+      "service": "inventory",
+      "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "inventory.jsonl:16",
+      "service": "inventory",
+      "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "inventory.jsonl:17",
+      "service": "inventory",
+      "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "inventory.jsonl:18",
+      "service": "inventory",
+      "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "inventory.jsonl:19",
+      "service": "inventory",
+      "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "inventory.jsonl:20",
+      "service": "inventory",
+      "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "inventory.jsonl:21",
+      "service": "inventory",
+      "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "inventory.jsonl:22",
+      "service": "inventory",
+      "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "inventory.jsonl:23",
+      "service": "inventory",
+      "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "inventory.jsonl:24",
+      "service": "inventory",
+      "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "inventory.jsonl:25",
+      "service": "inventory",
+      "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "inventory.jsonl:26",
+      "service": "inventory",
+      "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "inventory.jsonl:27",
+      "service": "inventory",
+      "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "inventory.jsonl:28",
+      "service": "inventory",
+      "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "inventory.jsonl:29",
+      "service": "inventory",
+      "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "inventory.jsonl:30",
+      "service": "inventory",
+      "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:1",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.process.start",
+      "event": "process_started",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {
+        "start": 1
+      },
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:2",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "outbox.pending.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:3",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "outbox.pending.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:4",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:5",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "outbox.pending.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:6",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.create.receive",
+      "event": "request_received",
+      "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+      "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+      "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:create",
+      "attempt_id": "de4702a2-02da-48e0-8819-8622918bece9",
+      "request_id": "d09524d4-0e45-4f19-b81c-e3fffb6035a0",
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:7",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.create.commit.begin",
+      "event": "transaction_started",
+      "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+      "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+      "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:create",
+      "attempt_id": "de4702a2-02da-48e0-8819-8622918bece9",
+      "request_id": "d09524d4-0e45-4f19-b81c-e3fffb6035a0",
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:10",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.order.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:11",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.create.response",
+      "event": "response_sending",
+      "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+      "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+      "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:create",
+      "attempt_id": "de4702a2-02da-48e0-8819-8622918bece9",
+      "request_id": "d09524d4-0e45-4f19-b81c-e3fffb6035a0",
+      "response_id": "8be87753-f484-4d7e-8b62-898e01bd35fc",
+      "effects": {
+        "status": 202
+      },
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:12",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:13",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "outbox.pending.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:15",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.dispatch.commit.begin",
+      "event": "transaction_started",
+      "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+      "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+      "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:reserve",
+      "attempt_id": "51ff0831-1ed3-48e1-bb3d-cf0831924b93",
+      "request_id": "85142bb9-ad17-4b82-b376-03f2637bb249",
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:19",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:21",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.reserve.result.commit.begin",
+      "event": "transaction_started",
+      "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+      "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+      "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:reserve",
+      "attempt_id": "51ff0831-1ed3-48e1-bb3d-cf0831924b93",
+      "request_id": "85142bb9-ad17-4b82-b376-03f2637bb249",
+      "response_id": "989a05b9-8f51-48f0-92ed-5ad3a0637043",
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:24",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:25",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "outbox.pending.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:27",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.dispatch.commit.begin",
+      "event": "transaction_started",
+      "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+      "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+      "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:charge",
+      "attempt_id": "776b1cff-4ef4-4129-96dd-1b581ab31902",
+      "request_id": "d653169c-5369-44df-b8ed-0c30d27c82b9",
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:31",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:32",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:33",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:34",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:35",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:36",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:37",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:38",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:39",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:40",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:41",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:42",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:43",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:45",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:46",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:47",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "outbox.pending.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:50",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.dispatch.commit.begin",
+      "event": "transaction_started",
+      "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+      "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+      "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:charge",
+      "attempt_id": "0b983dec-7c30-4b63-8068-96963986bc38",
+      "request_id": "d1659b62-0599-4fa2-9f34-8d519d9b34ea",
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:55",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.charge.result.commit.begin",
+      "event": "transaction_started",
+      "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+      "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+      "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:charge",
+      "attempt_id": "0b983dec-7c30-4b63-8068-96963986bc38",
+      "request_id": "d1659b62-0599-4fa2-9f34-8d519d9b34ea",
+      "response_id": "93caf86d-c9bd-4114-bf2a-6a6628df758d",
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:57",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:58",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "outbox.pending.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:59",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.recovery.resume",
+      "event": "recovery_attempt",
+      "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+      "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+      "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:confirm",
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {
+        "phase": "confirm",
+        "strategy": "outbox"
+      },
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:60",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.confirm.commit.begin",
+      "event": "transaction_started",
+      "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+      "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+      "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:confirm",
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:62",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:63",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "outbox.pending.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:64",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "outbox.pending.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:65",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "outbox.pending.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "order.jsonl:66",
+      "service": "order",
+      "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "payment.jsonl:1",
+      "service": "payment",
+      "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+      "action_id": "payment.process.start",
+      "event": "process_started",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {
+        "start": 1
+      },
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "payment.jsonl:2",
+      "service": "payment",
+      "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+      "action_id": "payment.account.seed.commit.begin",
+      "event": "transaction_started",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "payment.jsonl:3",
+      "service": "payment",
+      "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+      "action_id": "payment.account.seed.commit",
+      "event": "transaction_committed",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {
+        "account_id": "alice",
+        "balance": 10000
+      },
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "payment.jsonl:4",
+      "service": "payment",
+      "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "payment.jsonl:5",
+      "service": "payment",
+      "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "payment.jsonl:6",
+      "service": "payment",
+      "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "payment.jsonl:7",
+      "service": "payment",
+      "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "payment.jsonl:8",
+      "service": "payment",
+      "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "payment.jsonl:10",
+      "service": "payment",
+      "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+      "action_id": "payment.charge.commit.begin",
+      "event": "transaction_started",
+      "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+      "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+      "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:charge",
+      "attempt_id": "776b1cff-4ef4-4129-96dd-1b581ab31902",
+      "request_id": "d653169c-5369-44df-b8ed-0c30d27c82b9",
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "payment.jsonl:14",
+      "service": "payment",
+      "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "payment.jsonl:15",
+      "service": "payment",
+      "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "payment.jsonl:16",
+      "service": "payment",
+      "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "payment.jsonl:17",
+      "service": "payment",
+      "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "payment.jsonl:18",
+      "service": "payment",
+      "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "payment.jsonl:19",
+      "service": "payment",
+      "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "payment.jsonl:20",
+      "service": "payment",
+      "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "payment.jsonl:21",
+      "service": "payment",
+      "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "payment.jsonl:22",
+      "service": "payment",
+      "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "payment.jsonl:23",
+      "service": "payment",
+      "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "payment.jsonl:24",
+      "service": "payment",
+      "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "payment.jsonl:25",
+      "service": "payment",
+      "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "payment.jsonl:26",
+      "service": "payment",
+      "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "payment.jsonl:27",
+      "service": "payment",
+      "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "payment.jsonl:29",
+      "service": "payment",
+      "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+      "action_id": "payment.charge.commit.begin",
+      "event": "transaction_started",
+      "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+      "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+      "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:charge",
+      "attempt_id": "0b983dec-7c30-4b63-8068-96963986bc38",
+      "request_id": "d1659b62-0599-4fa2-9f34-8d519d9b34ea",
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "payment.jsonl:33",
+      "service": "payment",
+      "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "payment.jsonl:34",
+      "service": "payment",
+      "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    },
+    {
+      "ref": "payment.jsonl:35",
+      "service": "payment",
+      "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v3-double-charge",
+      "variant": "V3"
+    }
+  ],
+  "observations": [
+    {
+      "id": "order.jsonl:9",
+      "after": [],
+      "action_id": "order.create.commit",
+      "actions": [
+        "Step_CreateOrder",
+        "Step_CreateWithoutIntent"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.status": "PENDING",
+        "after.phase": "reserve",
+        "after.reserveIntent": "READY",
+        "before.reserveIntent": "ABSENT"
+      },
+      "events": [
+        {
+          "ref": "order.jsonl:9",
+          "service": "order",
+          "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+          "action_id": "order.create.commit",
+          "event": "transaction_committed",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:create",
+          "attempt_id": "de4702a2-02da-48e0-8819-8622918bece9",
+          "request_id": "d09524d4-0e45-4f19-b81c-e3fffb6035a0",
+          "response_id": null,
+          "effects": {
+            "status": "PENDING",
+            "phase": "reserve"
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        },
+        {
+          "ref": "order.jsonl:8",
+          "service": "order",
+          "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+          "action_id": "outbox.intent.persist",
+          "event": "intent_written",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:reserve",
+          "attempt_id": null,
+          "request_id": null,
+          "response_id": null,
+          "effects": {
+            "step": "reserve",
+            "status": "READY"
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        }
+      ],
+      "candidates": {
+        "Step_CreateOrder": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.create.commit",
+              "file": "services/order/repository.py",
+              "function": "Orders.create"
+            },
+            {
+              "action_id": "outbox.intent.persist",
+              "file": "services/order/outbox.py",
+              "function": "persist"
+            }
+          ],
+          "owner": "order",
+          "boundary": "commit",
+          "ir_action": "CreateOrder",
+          "atomic_group": "O1",
+          "abstract": false
+        },
+        "Step_CreateWithoutIntent": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "order.create.commit",
+              "file": "services/order/repository.py",
+              "function": "Orders.create"
+            }
+          ],
+          "owner": "order",
+          "boundary": "commit",
+          "ir_action": "CreateWithoutIntent",
+          "atomic_group": "O1a",
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "status' = \"PENDING\"",
+        "phase' = \"reserve\"",
+        "reserveIntent' = \"READY\"",
+        "reserveIntent = \"ABSENT\""
+      ]
+    },
+    {
+      "id": "order.jsonl:14",
+      "after": [
+        "order.jsonl:9"
+      ],
+      "action_id": "order.recovery.resume",
+      "actions": [
+        "Step_SelectIntent",
+        "Step_Retry"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "before.phase": "reserve"
+      },
+      "events": [
+        {
+          "ref": "order.jsonl:14",
+          "service": "order",
+          "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+          "action_id": "order.recovery.resume",
+          "event": "recovery_attempt",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:reserve",
+          "attempt_id": null,
+          "request_id": null,
+          "response_id": null,
+          "effects": {
+            "phase": "reserve",
+            "strategy": "outbox"
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        }
+      ],
+      "candidates": {
+        "Step_SelectIntent": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.recovery.resume",
+              "file": "services/order/recovery.py",
+              "function": "recover"
+            },
+            {
+              "action_id": "outbox.pending.read",
+              "file": "services/order/outbox.py",
+              "function": "pending"
+            },
+            {
+              "action_id": "order.compensation.start",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            }
+          ],
+          "owner": "order",
+          "boundary": "local",
+          "ir_action": "SelectIntent",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "Step_Retry": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.recovery.resume",
+              "file": "services/order/recovery.py",
+              "function": "recover"
+            },
+            {
+              "action_id": "outbox.pending.read",
+              "file": "services/order/outbox.py",
+              "function": "pending"
+            },
+            {
+              "action_id": "order.retry",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            },
+            {
+              "action_id": "order.compensation.start",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            }
+          ],
+          "owner": "order",
+          "boundary": "local",
+          "ir_action": "Retry",
+          "atomic_group": null,
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "phase = \"reserve\""
+      ]
+    },
+    {
+      "id": "order.jsonl:16",
+      "after": [
+        "order.jsonl:14"
+      ],
+      "action_id": "order.dispatch.commit",
+      "actions": [
+        "Step_PrepareDispatch"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.dispatches": 1,
+        "after.attempt.operationId": "saga-1:reserve",
+        "after.attempt.attempt": 1
+      },
+      "events": [
+        {
+          "ref": "order.jsonl:16",
+          "service": "order",
+          "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+          "action_id": "order.dispatch.commit",
+          "event": "transaction_committed",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:reserve",
+          "attempt_id": "51ff0831-1ed3-48e1-bb3d-cf0831924b93",
+          "request_id": "85142bb9-ad17-4b82-b376-03f2637bb249",
+          "response_id": null,
+          "effects": {
+            "dispatches": 1
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        }
+      ],
+      "candidates": {
+        "Step_PrepareDispatch": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "order.dispatch.commit",
+              "file": "services/order/repository.py",
+              "function": "Orders.prepare_dispatch"
+            }
+          ],
+          "owner": "order",
+          "boundary": "commit",
+          "ir_action": "PrepareDispatch",
+          "atomic_group": "O2",
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "dispatches' = 1",
+        "attempt'.operationId = \"saga-1:reserve\"",
+        "attempt'.attempt = 1"
+      ]
+    },
+    {
+      "id": "order.jsonl:18",
+      "after": [
+        "order.jsonl:16"
+      ],
+      "action_id": "order.inventory.send",
+      "actions": [
+        "Step_SendRequest"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "before.attempt.operationId": "saga-1:reserve",
+        "before.attempt.attempt": 1
+      },
+      "events": [
+        {
+          "ref": "order.jsonl:18",
+          "service": "order",
+          "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+          "action_id": "order.inventory.send",
+          "event": "request_sending",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:reserve",
+          "attempt_id": "51ff0831-1ed3-48e1-bb3d-cf0831924b93",
+          "request_id": "85142bb9-ad17-4b82-b376-03f2637bb249",
+          "response_id": null,
+          "effects": {
+            "method": "POST",
+            "url": "http://127.0.0.1:59741/commands/reserve"
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        },
+        {
+          "ref": "order.jsonl:17",
+          "service": "order",
+          "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+          "action_id": "outbox.dispatch.send",
+          "event": "dispatch_attempt",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:reserve",
+          "attempt_id": "51ff0831-1ed3-48e1-bb3d-cf0831924b93",
+          "request_id": "85142bb9-ad17-4b82-b376-03f2637bb249",
+          "response_id": null,
+          "effects": {
+            "step": "reserve"
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        }
+      ],
+      "candidates": {
+        "Step_SendRequest": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "outbox.dispatch.send",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            },
+            {
+              "action_id": "order.inventory.send",
+              "file": "common/transport.py",
+              "function": "Transport.send_command"
+            },
+            {
+              "action_id": "order.payment.send",
+              "file": "common/transport.py",
+              "function": "Transport.send_command"
+            }
+          ],
+          "owner": "order",
+          "boundary": "send",
+          "ir_action": "SendRequest",
+          "atomic_group": null,
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "attempt.operationId = \"saga-1:reserve\"",
+        "attempt.attempt = 1"
+      ]
+    },
+    {
+      "id": "inventory.jsonl:7",
+      "after": [
+        "order.jsonl:18"
+      ],
+      "action_id": "inventory.reserve.receive",
+      "actions": [
+        "Step_ReceiveReserve"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.reserveExchange.operationId": "saga-1:reserve",
+        "after.reserveExchange.attempt": 1
+      },
+      "events": [
+        {
+          "ref": "inventory.jsonl:7",
+          "service": "inventory",
+          "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+          "action_id": "inventory.reserve.receive",
+          "event": "request_received",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:reserve",
+          "attempt_id": "51ff0831-1ed3-48e1-bb3d-cf0831924b93",
+          "request_id": "85142bb9-ad17-4b82-b376-03f2637bb249",
+          "response_id": null,
+          "effects": {},
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        }
+      ],
+      "candidates": {
+        "Step_ReceiveReserve": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "inventory.reserve.receive",
+              "file": "common/receiver.py",
+              "function": "add_remote_routes.command"
+            }
+          ],
+          "owner": "inventory",
+          "boundary": "receive",
+          "ir_action": "ReceiveReserve",
+          "atomic_group": null,
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "reserveExchange'.operationId = \"saga-1:reserve\"",
+        "reserveExchange'.attempt = 1"
+      ]
+    },
+    {
+      "id": "inventory.jsonl:10",
+      "after": [
+        "inventory.jsonl:7"
+      ],
+      "action_id": "inventory.reserve.commit",
+      "actions": [
+        "Step_CommitReserve"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "before.reserveExchange.operationId": "saga-1:reserve",
+        "before.reserveExchange.attempt": 1,
+        "after.reserveOutcome": "Accepted",
+        "after.stock": 8,
+        "after.reservation.sku": "book",
+        "after.reservation.quantity": 2,
+        "after.reserveReceipt": "Accepted",
+        "after.releaseOperationId": ""
+      },
+      "events": [
+        {
+          "ref": "inventory.jsonl:10",
+          "service": "inventory",
+          "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+          "action_id": "inventory.reserve.commit",
+          "event": "transaction_committed",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:reserve",
+          "attempt_id": "51ff0831-1ed3-48e1-bb3d-cf0831924b93",
+          "request_id": "85142bb9-ad17-4b82-b376-03f2637bb249",
+          "response_id": null,
+          "effects": {
+            "effect_id": 1,
+            "reservation_status": "ACTIVE",
+            "sku": "book",
+            "quantity": 2,
+            "available": 8,
+            "accepted": true,
+            "reason": null,
+            "receipt": true
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        },
+        {
+          "ref": "inventory.jsonl:9",
+          "service": "inventory",
+          "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+          "action_id": "inventory.reserve.effect",
+          "event": "effect_written",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:reserve",
+          "attempt_id": "51ff0831-1ed3-48e1-bb3d-cf0831924b93",
+          "request_id": "85142bb9-ad17-4b82-b376-03f2637bb249",
+          "response_id": null,
+          "effects": {
+            "effect_id": 1,
+            "reservation_status": "ACTIVE",
+            "sku": "book",
+            "quantity": 2,
+            "available": 8
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        }
+      ],
+      "candidates": {
+        "Step_CommitReserve": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "inventory.reserve.commit",
+              "file": "services/inventory/repository.py",
+              "function": "Inventory.apply"
+            },
+            {
+              "action_id": "inventory.reserve.commit",
+              "file": "common/runtime.py",
+              "function": "Trial.transaction"
+            },
+            {
+              "action_id": "inventory.reserve.effect",
+              "file": "services/inventory/repository.py",
+              "function": "Inventory.reserve"
+            },
+            {
+              "action_id": "inventory.reserve.effect",
+              "file": "services/inventory/repository.py",
+              "function": "Inventory.apply"
+            }
+          ],
+          "owner": "inventory",
+          "boundary": "command_commit",
+          "ir_action": "CommitReserve",
+          "atomic_group": "I1",
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "reserveExchange.operationId = \"saga-1:reserve\"",
+        "reserveExchange.attempt = 1",
+        "reserveOutcome' = \"Accepted\"",
+        "stock' = 8",
+        "reservation'.sku = \"book\"",
+        "reservation'.quantity = 2",
+        "reserveReceipt' = \"Accepted\"",
+        "releaseOperationId' = \"\""
+      ]
+    },
+    {
+      "id": "inventory.jsonl:11",
+      "after": [
+        "inventory.jsonl:10",
+        "inventory.jsonl:7"
+      ],
+      "action_id": "inventory.reserve.response",
+      "actions": [
+        "Step_SendReserveResponse"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.response.exchange.operationId": "saga-1:reserve",
+        "after.response.exchange.attempt": 1
+      },
+      "events": [
+        {
+          "ref": "inventory.jsonl:11",
+          "service": "inventory",
+          "process_id": "1accdca0-1e60-469f-b7a3-3d2e49279e3e",
+          "action_id": "inventory.reserve.response",
+          "event": "response_sending",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:reserve",
+          "attempt_id": "51ff0831-1ed3-48e1-bb3d-cf0831924b93",
+          "request_id": "85142bb9-ad17-4b82-b376-03f2637bb249",
+          "response_id": "989a05b9-8f51-48f0-92ed-5ad3a0637043",
+          "effects": {
+            "known": true
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        }
+      ],
+      "candidates": {
+        "Step_SendReserveResponse": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "inventory.reserve.before_response",
+              "file": "common/receiver.py",
+              "function": "send_outcome"
+            },
+            {
+              "action_id": "inventory.reserve.response",
+              "file": "common/receiver.py",
+              "function": "send_outcome"
+            }
+          ],
+          "owner": "inventory",
+          "boundary": "reply",
+          "ir_action": "SendReserveResponse",
+          "atomic_group": null,
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "response'.exchange.operationId = \"saga-1:reserve\"",
+        "response'.exchange.attempt = 1"
+      ]
+    },
+    {
+      "id": "order.jsonl:20",
+      "after": [
+        "inventory.jsonl:11",
+        "order.jsonl:18"
+      ],
+      "action_id": "order.inventory.response",
+      "actions": [
+        "Step_DeliverResponse"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.raw.exchange.operationId": "saga-1:reserve",
+        "after.raw.exchange.attempt": 1
+      },
+      "events": [
+        {
+          "ref": "order.jsonl:20",
+          "service": "order",
+          "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+          "action_id": "order.inventory.response",
+          "event": "response_received",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:reserve",
+          "attempt_id": "51ff0831-1ed3-48e1-bb3d-cf0831924b93",
+          "request_id": "85142bb9-ad17-4b82-b376-03f2637bb249",
+          "response_id": "989a05b9-8f51-48f0-92ed-5ad3a0637043",
+          "effects": {
+            "status": 200
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        }
+      ],
+      "candidates": {
+        "Step_DeliverResponse": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.inventory.response",
+              "file": "common/transport.py",
+              "function": "Transport.exchange"
+            },
+            {
+              "action_id": "order.payment.response",
+              "file": "common/transport.py",
+              "function": "Transport.exchange"
+            }
+          ],
+          "owner": "order",
+          "boundary": "receive_response",
+          "ir_action": "DeliverResponse",
+          "atomic_group": null,
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "raw'.exchange.operationId = \"saga-1:reserve\"",
+        "raw'.exchange.attempt = 1"
+      ]
+    },
+    {
+      "id": "order.jsonl:23",
+      "after": [
+        "order.jsonl:20"
+      ],
+      "action_id": "order.reserve.result.commit",
+      "actions": [
+        "Step_SettleResult",
+        "Step_RejectReserve"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.status": "PENDING",
+        "after.phase": "charge",
+        "after.reason": "None",
+        "after.reserveIntent": "DONE",
+        "before.attempt.operationId": "saga-1:reserve",
+        "before.attempt.attempt": 1,
+        "after.chargeIntent": "READY",
+        "before.chargeIntent": "ABSENT"
+      },
+      "events": [
+        {
+          "ref": "order.jsonl:23",
+          "service": "order",
+          "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+          "action_id": "order.reserve.result.commit",
+          "event": "transaction_committed",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:reserve",
+          "attempt_id": "51ff0831-1ed3-48e1-bb3d-cf0831924b93",
+          "request_id": "85142bb9-ad17-4b82-b376-03f2637bb249",
+          "response_id": "989a05b9-8f51-48f0-92ed-5ad3a0637043",
+          "effects": {
+            "outbox_status": "DONE",
+            "status": "PENDING",
+            "phase": "charge",
+            "reason": null
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        },
+        {
+          "ref": "order.jsonl:22",
+          "service": "order",
+          "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+          "action_id": "outbox.intent.persist",
+          "event": "intent_written",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:charge",
+          "attempt_id": null,
+          "request_id": null,
+          "response_id": null,
+          "effects": {
+            "step": "charge",
+            "status": "READY"
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        }
+      ],
+      "candidates": {
+        "Step_SettleResult": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.reserve.result.commit",
+              "file": "services/order/saga.py",
+              "function": "Saga.settle"
+            },
+            {
+              "action_id": "order.charge.result.commit",
+              "file": "services/order/saga.py",
+              "function": "Saga.settle"
+            },
+            {
+              "action_id": "outbox.dispatch.before_done",
+              "file": "services/order/outbox.py",
+              "function": "mark"
+            },
+            {
+              "action_id": "outbox.intent.persist",
+              "file": "services/order/outbox.py",
+              "function": "persist"
+            }
+          ],
+          "owner": "order",
+          "boundary": "result_commit",
+          "ir_action": "SettleResult",
+          "atomic_group": "O3",
+          "abstract": false
+        },
+        "Step_RejectReserve": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.reserve.result.commit",
+              "file": "services/order/saga.py",
+              "function": "Saga.settle"
+            },
+            {
+              "action_id": "order.reserve.result.commit",
+              "file": "services/order/repository.py",
+              "function": "Orders.transition"
+            },
+            {
+              "action_id": "outbox.dispatch.before_done",
+              "file": "services/order/outbox.py",
+              "function": "mark"
+            }
+          ],
+          "owner": "order",
+          "boundary": "result_commit",
+          "ir_action": "RejectReserve",
+          "atomic_group": "O3",
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "status' = \"PENDING\"",
+        "phase' = \"charge\"",
+        "reason' = \"None\"",
+        "reserveIntent' = \"DONE\"",
+        "attempt.operationId = \"saga-1:reserve\"",
+        "attempt.attempt = 1",
+        "chargeIntent' = \"READY\"",
+        "chargeIntent = \"ABSENT\""
+      ]
+    },
+    {
+      "id": "order.jsonl:26",
+      "after": [
+        "order.jsonl:23"
+      ],
+      "action_id": "order.recovery.resume",
+      "actions": [
+        "Step_SelectIntent",
+        "Step_Retry"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "before.phase": "charge"
+      },
+      "events": [
+        {
+          "ref": "order.jsonl:26",
+          "service": "order",
+          "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+          "action_id": "order.recovery.resume",
+          "event": "recovery_attempt",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:charge",
+          "attempt_id": null,
+          "request_id": null,
+          "response_id": null,
+          "effects": {
+            "phase": "charge",
+            "strategy": "outbox"
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        }
+      ],
+      "candidates": {
+        "Step_SelectIntent": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.recovery.resume",
+              "file": "services/order/recovery.py",
+              "function": "recover"
+            },
+            {
+              "action_id": "outbox.pending.read",
+              "file": "services/order/outbox.py",
+              "function": "pending"
+            },
+            {
+              "action_id": "order.compensation.start",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            }
+          ],
+          "owner": "order",
+          "boundary": "local",
+          "ir_action": "SelectIntent",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "Step_Retry": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.recovery.resume",
+              "file": "services/order/recovery.py",
+              "function": "recover"
+            },
+            {
+              "action_id": "outbox.pending.read",
+              "file": "services/order/outbox.py",
+              "function": "pending"
+            },
+            {
+              "action_id": "order.retry",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            },
+            {
+              "action_id": "order.compensation.start",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            }
+          ],
+          "owner": "order",
+          "boundary": "local",
+          "ir_action": "Retry",
+          "atomic_group": null,
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "phase = \"charge\""
+      ]
+    },
+    {
+      "id": "order.jsonl:28",
+      "after": [
+        "order.jsonl:26"
+      ],
+      "action_id": "order.dispatch.commit",
+      "actions": [
+        "Step_PrepareDispatch"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.dispatches": 1,
+        "after.attempt.operationId": "saga-1:charge",
+        "after.attempt.attempt": 1
+      },
+      "events": [
+        {
+          "ref": "order.jsonl:28",
+          "service": "order",
+          "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+          "action_id": "order.dispatch.commit",
+          "event": "transaction_committed",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:charge",
+          "attempt_id": "776b1cff-4ef4-4129-96dd-1b581ab31902",
+          "request_id": "d653169c-5369-44df-b8ed-0c30d27c82b9",
+          "response_id": null,
+          "effects": {
+            "dispatches": 1
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        }
+      ],
+      "candidates": {
+        "Step_PrepareDispatch": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "order.dispatch.commit",
+              "file": "services/order/repository.py",
+              "function": "Orders.prepare_dispatch"
+            }
+          ],
+          "owner": "order",
+          "boundary": "commit",
+          "ir_action": "PrepareDispatch",
+          "atomic_group": "O2",
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "dispatches' = 1",
+        "attempt'.operationId = \"saga-1:charge\"",
+        "attempt'.attempt = 1"
+      ]
+    },
+    {
+      "id": "order.jsonl:30",
+      "after": [
+        "order.jsonl:28"
+      ],
+      "action_id": "order.payment.send",
+      "actions": [
+        "Step_SendRequest"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "before.attempt.operationId": "saga-1:charge",
+        "before.attempt.attempt": 1
+      },
+      "events": [
+        {
+          "ref": "order.jsonl:30",
+          "service": "order",
+          "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+          "action_id": "order.payment.send",
+          "event": "request_sending",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:charge",
+          "attempt_id": "776b1cff-4ef4-4129-96dd-1b581ab31902",
+          "request_id": "d653169c-5369-44df-b8ed-0c30d27c82b9",
+          "response_id": null,
+          "effects": {
+            "method": "POST",
+            "url": "http://127.0.0.1:59742/commands/charge"
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        },
+        {
+          "ref": "order.jsonl:29",
+          "service": "order",
+          "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+          "action_id": "outbox.dispatch.send",
+          "event": "dispatch_attempt",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:charge",
+          "attempt_id": "776b1cff-4ef4-4129-96dd-1b581ab31902",
+          "request_id": "d653169c-5369-44df-b8ed-0c30d27c82b9",
+          "response_id": null,
+          "effects": {
+            "step": "charge"
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        }
+      ],
+      "candidates": {
+        "Step_SendRequest": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "outbox.dispatch.send",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            },
+            {
+              "action_id": "order.inventory.send",
+              "file": "common/transport.py",
+              "function": "Transport.send_command"
+            },
+            {
+              "action_id": "order.payment.send",
+              "file": "common/transport.py",
+              "function": "Transport.send_command"
+            }
+          ],
+          "owner": "order",
+          "boundary": "send",
+          "ir_action": "SendRequest",
+          "atomic_group": null,
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "attempt.operationId = \"saga-1:charge\"",
+        "attempt.attempt = 1"
+      ]
+    },
+    {
+      "id": "order.jsonl:44",
+      "after": [
+        "order.jsonl:30"
+      ],
+      "action_id": "order.payment.timeout",
+      "actions": [
+        "Step_Timeout"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "before.attempt.operationId": "saga-1:charge",
+        "before.attempt.attempt": 1
+      },
+      "events": [
+        {
+          "ref": "order.jsonl:44",
+          "service": "order",
+          "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+          "action_id": "order.payment.timeout",
+          "event": "result_unknown",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:charge",
+          "attempt_id": "776b1cff-4ef4-4129-96dd-1b581ab31902",
+          "request_id": "d653169c-5369-44df-b8ed-0c30d27c82b9",
+          "response_id": null,
+          "effects": {
+            "detail": "ReadTimeout"
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        }
+      ],
+      "candidates": {
+        "Step_Timeout": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.inventory.timeout",
+              "file": "common/transport.py",
+              "function": "Transport.failed"
+            },
+            {
+              "action_id": "order.payment.timeout",
+              "file": "common/transport.py",
+              "function": "Transport.failed"
+            }
+          ],
+          "owner": "order",
+          "boundary": "timeout",
+          "ir_action": "Timeout",
+          "atomic_group": null,
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "attempt.operationId = \"saga-1:charge\"",
+        "attempt.attempt = 1"
+      ]
+    },
+    {
+      "id": "payment.jsonl:9",
+      "after": [
+        "order.jsonl:30"
+      ],
+      "action_id": "payment.charge.receive",
+      "actions": [
+        "Step_ReceiveCharge"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.chargeExchange.operationId": "saga-1:charge",
+        "after.chargeExchange.attempt": 1
+      },
+      "events": [
+        {
+          "ref": "payment.jsonl:9",
+          "service": "payment",
+          "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+          "action_id": "payment.charge.receive",
+          "event": "request_received",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:charge",
+          "attempt_id": "776b1cff-4ef4-4129-96dd-1b581ab31902",
+          "request_id": "d653169c-5369-44df-b8ed-0c30d27c82b9",
+          "response_id": null,
+          "effects": {},
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        }
+      ],
+      "candidates": {
+        "Step_ReceiveCharge": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "payment.charge.receive",
+              "file": "common/receiver.py",
+              "function": "add_remote_routes.command"
+            }
+          ],
+          "owner": "payment",
+          "boundary": "receive",
+          "ir_action": "ReceiveCharge",
+          "atomic_group": null,
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "chargeExchange'.operationId = \"saga-1:charge\"",
+        "chargeExchange'.attempt = 1"
+      ]
+    },
+    {
+      "id": "order.jsonl:48",
+      "after": [
+        "order.jsonl:44"
+      ],
+      "action_id": "order.recovery.resume",
+      "actions": [
+        "Step_Retry"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "before.phase": "charge",
+        "after.attempt.operationId": "saga-1:charge",
+        "after.attempt.attempt": 2
+      },
+      "events": [
+        {
+          "ref": "order.jsonl:48",
+          "service": "order",
+          "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+          "action_id": "order.recovery.resume",
+          "event": "recovery_attempt",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:charge",
+          "attempt_id": null,
+          "request_id": null,
+          "response_id": null,
+          "effects": {
+            "phase": "charge",
+            "strategy": "outbox"
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        },
+        {
+          "ref": "order.jsonl:49",
+          "service": "order",
+          "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+          "action_id": "order.retry",
+          "event": "retry_attempt",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:charge",
+          "attempt_id": "0b983dec-7c30-4b63-8068-96963986bc38",
+          "request_id": "d1659b62-0599-4fa2-9f34-8d519d9b34ea",
+          "response_id": null,
+          "effects": {
+            "dispatch": 2
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        }
+      ],
+      "candidates": {
+        "Step_Retry": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.recovery.resume",
+              "file": "services/order/recovery.py",
+              "function": "recover"
+            },
+            {
+              "action_id": "outbox.pending.read",
+              "file": "services/order/outbox.py",
+              "function": "pending"
+            },
+            {
+              "action_id": "order.retry",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            },
+            {
+              "action_id": "order.compensation.start",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            }
+          ],
+          "owner": "order",
+          "boundary": "local",
+          "ir_action": "Retry",
+          "atomic_group": null,
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "phase = \"charge\"",
+        "attempt'.operationId = \"saga-1:charge\"",
+        "attempt'.attempt = 2"
+      ]
+    },
+    {
+      "id": "payment.jsonl:12",
+      "after": [
+        "payment.jsonl:9"
+      ],
+      "action_id": "payment.charge.commit",
+      "actions": [
+        "Step_CommitCharge"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "before.chargeExchange.operationId": "saga-1:charge",
+        "before.chargeExchange.attempt": 1,
+        "after.chargeOutcome": "Accepted",
+        "after.balance": 9000,
+        "after.charges.last.effectId": 1,
+        "after.charges.last.account": "alice",
+        "after.charges.last.amount": 1000,
+        "after.chargeReceipt": "None"
+      },
+      "events": [
+        {
+          "ref": "payment.jsonl:12",
+          "service": "payment",
+          "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+          "action_id": "payment.charge.commit",
+          "event": "transaction_committed",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:charge",
+          "attempt_id": "776b1cff-4ef4-4129-96dd-1b581ab31902",
+          "request_id": "d653169c-5369-44df-b8ed-0c30d27c82b9",
+          "response_id": null,
+          "effects": {
+            "effect_id": 1,
+            "payment_status": "PAID",
+            "account_id": "alice",
+            "amount": 1000,
+            "balance": 9000,
+            "accepted": true,
+            "reason": null,
+            "receipt": false
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        },
+        {
+          "ref": "payment.jsonl:11",
+          "service": "payment",
+          "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+          "action_id": "payment.charge.effect",
+          "event": "effect_written",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:charge",
+          "attempt_id": "776b1cff-4ef4-4129-96dd-1b581ab31902",
+          "request_id": "d653169c-5369-44df-b8ed-0c30d27c82b9",
+          "response_id": null,
+          "effects": {
+            "effect_id": 1,
+            "payment_status": "PAID",
+            "account_id": "alice",
+            "amount": 1000,
+            "balance": 9000
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        }
+      ],
+      "candidates": {
+        "Step_CommitCharge": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "payment.charge.commit",
+              "file": "services/payment/repository.py",
+              "function": "Payment.apply"
+            },
+            {
+              "action_id": "payment.charge.commit",
+              "file": "common/runtime.py",
+              "function": "Trial.transaction"
+            },
+            {
+              "action_id": "payment.charge.effect",
+              "file": "services/payment/repository.py",
+              "function": "Payment.charge"
+            },
+            {
+              "action_id": "payment.charge.effect",
+              "file": "services/payment/repository.py",
+              "function": "Payment.apply"
+            }
+          ],
+          "owner": "payment",
+          "boundary": "command_commit",
+          "ir_action": "CommitCharge",
+          "atomic_group": "P1",
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "chargeExchange.operationId = \"saga-1:charge\"",
+        "chargeExchange.attempt = 1",
+        "chargeOutcome' = \"Accepted\"",
+        "balance' = 9000",
+        "IF Len(charges') > 0 THEN charges'[Len(charges')].effectId = 1 ELSE FALSE",
+        "IF Len(charges') > 0 THEN charges'[Len(charges')].account = \"alice\" ELSE FALSE",
+        "IF Len(charges') > 0 THEN charges'[Len(charges')].amount = 1000 ELSE FALSE",
+        "chargeReceipt' = \"None\""
+      ]
+    },
+    {
+      "id": "order.jsonl:51",
+      "after": [
+        "order.jsonl:48"
+      ],
+      "action_id": "order.dispatch.commit",
+      "actions": [
+        "Step_PrepareDispatch"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.dispatches": 2,
+        "after.attempt.operationId": "saga-1:charge",
+        "after.attempt.attempt": 2
+      },
+      "events": [
+        {
+          "ref": "order.jsonl:51",
+          "service": "order",
+          "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+          "action_id": "order.dispatch.commit",
+          "event": "transaction_committed",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:charge",
+          "attempt_id": "0b983dec-7c30-4b63-8068-96963986bc38",
+          "request_id": "d1659b62-0599-4fa2-9f34-8d519d9b34ea",
+          "response_id": null,
+          "effects": {
+            "dispatches": 2
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        }
+      ],
+      "candidates": {
+        "Step_PrepareDispatch": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "order.dispatch.commit",
+              "file": "services/order/repository.py",
+              "function": "Orders.prepare_dispatch"
+            }
+          ],
+          "owner": "order",
+          "boundary": "commit",
+          "ir_action": "PrepareDispatch",
+          "atomic_group": "O2",
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "dispatches' = 2",
+        "attempt'.operationId = \"saga-1:charge\"",
+        "attempt'.attempt = 2"
+      ]
+    },
+    {
+      "id": "payment.jsonl:13",
+      "after": [
+        "payment.jsonl:12"
+      ],
+      "action_id": "payment.charge.commit",
+      "actions": [
+        "Step_DropAfterCommitCharge"
+      ],
+      "allow_absent_actions": true,
+      "values": {
+        "before.chargeExchange.operationId": "saga-1:charge",
+        "before.chargeExchange.attempt": 1
+      },
+      "events": [
+        {
+          "ref": "payment.jsonl:13",
+          "service": "payment",
+          "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+          "action_id": "payment.charge.commit",
+          "event": "fault_triggered",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:charge",
+          "attempt_id": "776b1cff-4ef4-4129-96dd-1b581ab31902",
+          "request_id": "d653169c-5369-44df-b8ed-0c30d27c82b9",
+          "response_id": null,
+          "effects": {
+            "type": "drop_response",
+            "occurrence": 1,
+            "delay_seconds": null
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        }
+      ],
+      "candidates": {
+        "Step_DropAfterCommitCharge": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "payment.charge.commit",
+              "file": "common/receiver.py",
+              "function": "add_remote_routes.command"
+            }
+          ],
+          "owner": "payment",
+          "boundary": "post_commit_pre_reply",
+          "ir_action": "DropAfterCommitCharge",
+          "atomic_group": null,
+          "abstract": true
+        }
+      },
+      "predicates": [
+        "chargeExchange.operationId = \"saga-1:charge\"",
+        "chargeExchange.attempt = 1"
+      ]
+    },
+    {
+      "id": "order.jsonl:53",
+      "after": [
+        "order.jsonl:51"
+      ],
+      "action_id": "order.payment.send",
+      "actions": [
+        "Step_SendRequest"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "before.attempt.operationId": "saga-1:charge",
+        "before.attempt.attempt": 2
+      },
+      "events": [
+        {
+          "ref": "order.jsonl:53",
+          "service": "order",
+          "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+          "action_id": "order.payment.send",
+          "event": "request_sending",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:charge",
+          "attempt_id": "0b983dec-7c30-4b63-8068-96963986bc38",
+          "request_id": "d1659b62-0599-4fa2-9f34-8d519d9b34ea",
+          "response_id": null,
+          "effects": {
+            "method": "POST",
+            "url": "http://127.0.0.1:59742/commands/charge"
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        },
+        {
+          "ref": "order.jsonl:52",
+          "service": "order",
+          "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+          "action_id": "outbox.dispatch.send",
+          "event": "dispatch_attempt",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:charge",
+          "attempt_id": "0b983dec-7c30-4b63-8068-96963986bc38",
+          "request_id": "d1659b62-0599-4fa2-9f34-8d519d9b34ea",
+          "response_id": null,
+          "effects": {
+            "step": "charge"
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        }
+      ],
+      "candidates": {
+        "Step_SendRequest": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "outbox.dispatch.send",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            },
+            {
+              "action_id": "order.inventory.send",
+              "file": "common/transport.py",
+              "function": "Transport.send_command"
+            },
+            {
+              "action_id": "order.payment.send",
+              "file": "common/transport.py",
+              "function": "Transport.send_command"
+            }
+          ],
+          "owner": "order",
+          "boundary": "send",
+          "ir_action": "SendRequest",
+          "atomic_group": null,
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "attempt.operationId = \"saga-1:charge\"",
+        "attempt.attempt = 2"
+      ]
+    },
+    {
+      "id": "payment.jsonl:28",
+      "after": [
+        "order.jsonl:53",
+        "payment.jsonl:13"
+      ],
+      "action_id": "payment.charge.receive",
+      "actions": [
+        "Step_ReceiveCharge"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.chargeExchange.operationId": "saga-1:charge",
+        "after.chargeExchange.attempt": 2
+      },
+      "events": [
+        {
+          "ref": "payment.jsonl:28",
+          "service": "payment",
+          "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+          "action_id": "payment.charge.receive",
+          "event": "request_received",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:charge",
+          "attempt_id": "0b983dec-7c30-4b63-8068-96963986bc38",
+          "request_id": "d1659b62-0599-4fa2-9f34-8d519d9b34ea",
+          "response_id": null,
+          "effects": {},
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        }
+      ],
+      "candidates": {
+        "Step_ReceiveCharge": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "payment.charge.receive",
+              "file": "common/receiver.py",
+              "function": "add_remote_routes.command"
+            }
+          ],
+          "owner": "payment",
+          "boundary": "receive",
+          "ir_action": "ReceiveCharge",
+          "atomic_group": null,
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "chargeExchange'.operationId = \"saga-1:charge\"",
+        "chargeExchange'.attempt = 2"
+      ]
+    },
+    {
+      "id": "payment.jsonl:31",
+      "after": [
+        "payment.jsonl:28"
+      ],
+      "action_id": "payment.charge.commit",
+      "actions": [
+        "Step_CommitCharge"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "before.chargeExchange.operationId": "saga-1:charge",
+        "before.chargeExchange.attempt": 2,
+        "after.chargeOutcome": "Accepted",
+        "after.balance": 8000,
+        "after.charges.last.effectId": 2,
+        "after.charges.last.account": "alice",
+        "after.charges.last.amount": 1000,
+        "after.chargeReceipt": "None"
+      },
+      "events": [
+        {
+          "ref": "payment.jsonl:31",
+          "service": "payment",
+          "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+          "action_id": "payment.charge.commit",
+          "event": "transaction_committed",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:charge",
+          "attempt_id": "0b983dec-7c30-4b63-8068-96963986bc38",
+          "request_id": "d1659b62-0599-4fa2-9f34-8d519d9b34ea",
+          "response_id": null,
+          "effects": {
+            "effect_id": 2,
+            "payment_status": "PAID",
+            "account_id": "alice",
+            "amount": 1000,
+            "balance": 8000,
+            "accepted": true,
+            "reason": null,
+            "receipt": false
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        },
+        {
+          "ref": "payment.jsonl:30",
+          "service": "payment",
+          "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+          "action_id": "payment.charge.effect",
+          "event": "effect_written",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:charge",
+          "attempt_id": "0b983dec-7c30-4b63-8068-96963986bc38",
+          "request_id": "d1659b62-0599-4fa2-9f34-8d519d9b34ea",
+          "response_id": null,
+          "effects": {
+            "effect_id": 2,
+            "payment_status": "PAID",
+            "account_id": "alice",
+            "amount": 1000,
+            "balance": 8000
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        }
+      ],
+      "candidates": {
+        "Step_CommitCharge": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "payment.charge.commit",
+              "file": "services/payment/repository.py",
+              "function": "Payment.apply"
+            },
+            {
+              "action_id": "payment.charge.commit",
+              "file": "common/runtime.py",
+              "function": "Trial.transaction"
+            },
+            {
+              "action_id": "payment.charge.effect",
+              "file": "services/payment/repository.py",
+              "function": "Payment.charge"
+            },
+            {
+              "action_id": "payment.charge.effect",
+              "file": "services/payment/repository.py",
+              "function": "Payment.apply"
+            }
+          ],
+          "owner": "payment",
+          "boundary": "command_commit",
+          "ir_action": "CommitCharge",
+          "atomic_group": "P1",
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "chargeExchange.operationId = \"saga-1:charge\"",
+        "chargeExchange.attempt = 2",
+        "chargeOutcome' = \"Accepted\"",
+        "balance' = 8000",
+        "IF Len(charges') > 0 THEN charges'[Len(charges')].effectId = 2 ELSE FALSE",
+        "IF Len(charges') > 0 THEN charges'[Len(charges')].account = \"alice\" ELSE FALSE",
+        "IF Len(charges') > 0 THEN charges'[Len(charges')].amount = 1000 ELSE FALSE",
+        "chargeReceipt' = \"None\""
+      ]
+    },
+    {
+      "id": "payment.jsonl:32",
+      "after": [
+        "payment.jsonl:28",
+        "payment.jsonl:31"
+      ],
+      "action_id": "payment.charge.response",
+      "actions": [
+        "Step_SendChargeResponse"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.response.exchange.operationId": "saga-1:charge",
+        "after.response.exchange.attempt": 2
+      },
+      "events": [
+        {
+          "ref": "payment.jsonl:32",
+          "service": "payment",
+          "process_id": "8d5fcf40-38c4-498b-a155-c089de7852d3",
+          "action_id": "payment.charge.response",
+          "event": "response_sending",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:charge",
+          "attempt_id": "0b983dec-7c30-4b63-8068-96963986bc38",
+          "request_id": "d1659b62-0599-4fa2-9f34-8d519d9b34ea",
+          "response_id": "93caf86d-c9bd-4114-bf2a-6a6628df758d",
+          "effects": {
+            "known": true
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        }
+      ],
+      "candidates": {
+        "Step_SendChargeResponse": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "payment.charge.before_response",
+              "file": "common/receiver.py",
+              "function": "send_outcome"
+            },
+            {
+              "action_id": "payment.charge.response",
+              "file": "common/receiver.py",
+              "function": "send_outcome"
+            }
+          ],
+          "owner": "payment",
+          "boundary": "reply",
+          "ir_action": "SendChargeResponse",
+          "atomic_group": null,
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "response'.exchange.operationId = \"saga-1:charge\"",
+        "response'.exchange.attempt = 2"
+      ]
+    },
+    {
+      "id": "order.jsonl:54",
+      "after": [
+        "order.jsonl:53",
+        "payment.jsonl:32"
+      ],
+      "action_id": "order.payment.response",
+      "actions": [
+        "Step_DeliverResponse"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.raw.exchange.operationId": "saga-1:charge",
+        "after.raw.exchange.attempt": 2
+      },
+      "events": [
+        {
+          "ref": "order.jsonl:54",
+          "service": "order",
+          "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+          "action_id": "order.payment.response",
+          "event": "response_received",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:charge",
+          "attempt_id": "0b983dec-7c30-4b63-8068-96963986bc38",
+          "request_id": "d1659b62-0599-4fa2-9f34-8d519d9b34ea",
+          "response_id": "93caf86d-c9bd-4114-bf2a-6a6628df758d",
+          "effects": {
+            "status": 200
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        }
+      ],
+      "candidates": {
+        "Step_DeliverResponse": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.inventory.response",
+              "file": "common/transport.py",
+              "function": "Transport.exchange"
+            },
+            {
+              "action_id": "order.payment.response",
+              "file": "common/transport.py",
+              "function": "Transport.exchange"
+            }
+          ],
+          "owner": "order",
+          "boundary": "receive_response",
+          "ir_action": "DeliverResponse",
+          "atomic_group": null,
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "raw'.exchange.operationId = \"saga-1:charge\"",
+        "raw'.exchange.attempt = 2"
+      ]
+    },
+    {
+      "id": "order.jsonl:56",
+      "after": [
+        "order.jsonl:54"
+      ],
+      "action_id": "order.charge.result.commit",
+      "actions": [
+        "Step_SettleResult",
+        "Step_RejectCharge"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.status": "PENDING",
+        "after.phase": "confirm",
+        "after.reason": "None",
+        "after.chargeIntent": "DONE",
+        "before.attempt.operationId": "saga-1:charge",
+        "before.attempt.attempt": 2
+      },
+      "events": [
+        {
+          "ref": "order.jsonl:56",
+          "service": "order",
+          "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+          "action_id": "order.charge.result.commit",
+          "event": "transaction_committed",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:charge",
+          "attempt_id": "0b983dec-7c30-4b63-8068-96963986bc38",
+          "request_id": "d1659b62-0599-4fa2-9f34-8d519d9b34ea",
+          "response_id": "93caf86d-c9bd-4114-bf2a-6a6628df758d",
+          "effects": {
+            "outbox_status": "DONE",
+            "status": "PENDING",
+            "phase": "confirm",
+            "reason": null
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        }
+      ],
+      "candidates": {
+        "Step_SettleResult": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.reserve.result.commit",
+              "file": "services/order/saga.py",
+              "function": "Saga.settle"
+            },
+            {
+              "action_id": "order.charge.result.commit",
+              "file": "services/order/saga.py",
+              "function": "Saga.settle"
+            },
+            {
+              "action_id": "outbox.dispatch.before_done",
+              "file": "services/order/outbox.py",
+              "function": "mark"
+            },
+            {
+              "action_id": "outbox.intent.persist",
+              "file": "services/order/outbox.py",
+              "function": "persist"
+            }
+          ],
+          "owner": "order",
+          "boundary": "result_commit",
+          "ir_action": "SettleResult",
+          "atomic_group": "O3",
+          "abstract": false
+        },
+        "Step_RejectCharge": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.charge.result.commit",
+              "file": "services/order/saga.py",
+              "function": "Saga.settle"
+            },
+            {
+              "action_id": "order.charge.result.commit",
+              "file": "services/order/repository.py",
+              "function": "Orders.transition"
+            },
+            {
+              "action_id": "outbox.dispatch.before_done",
+              "file": "services/order/outbox.py",
+              "function": "mark"
+            },
+            {
+              "action_id": "outbox.intent.persist",
+              "file": "services/order/outbox.py",
+              "function": "persist"
+            }
+          ],
+          "owner": "order",
+          "boundary": "result_commit",
+          "ir_action": "RejectCharge",
+          "atomic_group": "O3",
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "status' = \"PENDING\"",
+        "phase' = \"confirm\"",
+        "reason' = \"None\"",
+        "chargeIntent' = \"DONE\"",
+        "attempt.operationId = \"saga-1:charge\"",
+        "attempt.attempt = 2"
+      ]
+    },
+    {
+      "id": "order.jsonl:61",
+      "after": [
+        "order.jsonl:56"
+      ],
+      "action_id": "order.confirm.commit",
+      "actions": [
+        "Step_ConfirmOrder"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.status": "CONFIRMED",
+        "after.phase": "done",
+        "after.reason": "None"
+      },
+      "events": [
+        {
+          "ref": "order.jsonl:61",
+          "service": "order",
+          "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+          "action_id": "order.confirm.commit",
+          "event": "transaction_committed",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:confirm",
+          "attempt_id": null,
+          "request_id": null,
+          "response_id": null,
+          "effects": {
+            "status": "CONFIRMED",
+            "phase": "done",
+            "reason": null
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        }
+      ],
+      "candidates": {
+        "Step_ConfirmOrder": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "order.confirm.commit",
+              "file": "services/order/saga.py",
+              "function": "Saga.confirm"
+            }
+          ],
+          "owner": "order",
+          "boundary": "commit",
+          "ir_action": "ConfirmOrder",
+          "atomic_group": "O4",
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "status' = \"CONFIRMED\"",
+        "phase' = \"done\"",
+        "reason' = \"None\""
+      ]
+    },
+    {
+      "id": "final_http",
+      "after": [
+        "inventory.jsonl:7",
+        "inventory.jsonl:10",
+        "inventory.jsonl:11",
+        "order.jsonl:9",
+        "order.jsonl:14",
+        "order.jsonl:16",
+        "order.jsonl:18",
+        "order.jsonl:20",
+        "order.jsonl:23",
+        "order.jsonl:26",
+        "order.jsonl:28",
+        "order.jsonl:30",
+        "order.jsonl:44",
+        "order.jsonl:48",
+        "order.jsonl:51",
+        "order.jsonl:53",
+        "order.jsonl:54",
+        "order.jsonl:56",
+        "order.jsonl:61",
+        "payment.jsonl:9",
+        "payment.jsonl:12",
+        "payment.jsonl:13",
+        "payment.jsonl:28",
+        "payment.jsonl:31",
+        "payment.jsonl:32"
+      ],
+      "action_id": null,
+      "actions": [
+        "@state"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.status": "CONFIRMED",
+        "after.phase": "done",
+        "after.reason": "None",
+        "after.dispatches": 0,
+        "after.stock": 8,
+        "after.balance": 8000,
+        "after.charges": [
+          {
+            "effectId": 1,
+            "operationId": "saga-1:charge",
+            "account": "alice",
+            "amount": 1000
+          },
+          {
+            "effectId": 2,
+            "operationId": "saga-1:charge",
+            "account": "alice",
+            "amount": 1000
+          }
+        ],
+        "after.refunds": [],
+        "after.reservation": {
+          "operationId": "saga-1:reserve",
+          "sku": "book",
+          "quantity": 2
+        },
+        "after.releaseOperationId": "",
+        "after.reserveIntent": "DONE",
+        "after.chargeIntent": "DONE",
+        "after.refundIntent": "ABSENT",
+        "after.releaseIntent": "ABSENT"
+      },
+      "events": [
+        {
+          "ref": "observations.json#final_http",
+          "event": "quiescent_snapshot"
+        }
+      ],
+      "candidates": {
+        "@state": null
+      },
+      "predicates": [
+        "status' = \"CONFIRMED\"",
+        "phase' = \"done\"",
+        "reason' = \"None\"",
+        "dispatches' = 0",
+        "stock' = 8",
+        "balance' = 8000",
+        "charges' = <<[effectId |-> 1, operationId |-> \"saga-1:charge\", account |-> \"alice\", amount |-> 1000], [effectId |-> 2, operationId |-> \"saga-1:charge\", account |-> \"alice\", amount |-> 1000]>>",
+        "refunds' = <<>>",
+        "reservation' = [operationId |-> \"saga-1:reserve\", sku |-> \"book\", quantity |-> 2]",
+        "releaseOperationId' = \"\"",
+        "reserveIntent' = \"DONE\"",
+        "chargeIntent' = \"DONE\"",
+        "refundIntent' = \"ABSENT\"",
+        "releaseIntent' = \"ABSENT\""
+      ]
+    }
+  ],
+  "path": [],
+  "conflict": {
+    "prefix": [
+      "order.jsonl:9",
+      "order.jsonl:14",
+      "order.jsonl:16",
+      "order.jsonl:18",
+      "inventory.jsonl:7",
+      "inventory.jsonl:10",
+      "inventory.jsonl:11",
+      "order.jsonl:20",
+      "order.jsonl:23",
+      "order.jsonl:26",
+      "order.jsonl:28",
+      "order.jsonl:30",
+      "order.jsonl:44"
+    ],
+    "last": {
+      "id": "order.jsonl:44",
+      "after": [
+        "order.jsonl:30"
+      ],
+      "action_id": "order.payment.timeout",
+      "actions": [
+        "Step_Timeout"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "before.attempt.operationId": "saga-1:charge",
+        "before.attempt.attempt": 1
+      },
+      "events": [
+        {
+          "ref": "order.jsonl:44",
+          "service": "order",
+          "process_id": "0df80fff-462b-4007-a71c-d31dd9c5782e",
+          "action_id": "order.payment.timeout",
+          "event": "result_unknown",
+          "saga_id": "316a5196-5529-449b-96d3-25d8cda18667",
+          "order_id": "2e59a368-1990-4dac-98e6-33071734f473",
+          "operation_id": "316a5196-5529-449b-96d3-25d8cda18667:charge",
+          "attempt_id": "776b1cff-4ef4-4129-96dd-1b581ab31902",
+          "request_id": "d653169c-5369-44df-b8ed-0c30d27c82b9",
+          "response_id": null,
+          "effects": {
+            "detail": "ReadTimeout"
+          },
+          "scenario": "v3-double-charge",
+          "variant": "V3"
+        }
+      ],
+      "candidates": {
+        "Step_Timeout": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.inventory.timeout",
+              "file": "common/transport.py",
+              "function": "Transport.failed"
+            },
+            {
+              "action_id": "order.payment.timeout",
+              "file": "common/transport.py",
+              "function": "Transport.failed"
+            }
+          ],
+          "owner": "order",
+          "boundary": "timeout",
+          "ir_action": "Timeout",
+          "atomic_group": null,
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "attempt.operationId = \"saga-1:charge\"",
+        "attempt.attempt = 1"
+      ]
+    },
+    "compatiblePrefixPath": [
+      {
+        "state": 1,
+        "action": null,
+        "observation": null,
+        "binding": null,
+        "changes": [
+          {
+            "variable": "attempt",
+            "owner": "order",
+            "storage": "volatile",
+            "after": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "balance",
+            "owner": "payment",
+            "storage": "durable",
+            "after": 10000,
+            "observation": false
+          },
+          {
+            "variable": "chargeExchange",
+            "owner": "payment",
+            "storage": "volatile",
+            "after": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "chargeIntent",
+            "owner": "order",
+            "storage": "durable",
+            "after": "ABSENT",
+            "observation": false
+          },
+          {
+            "variable": "chargeOutcome",
+            "owner": "payment",
+            "storage": "volatile",
+            "after": "None",
+            "observation": false
+          },
+          {
+            "variable": "chargeReceipt",
+            "owner": "payment",
+            "storage": "durable",
+            "after": "None",
+            "observation": false
+          },
+          {
+            "variable": "chargeReceiptReplayed",
+            "owner": "payment",
+            "storage": "monitor",
+            "after": false,
+            "observation": false
+          },
+          {
+            "variable": "charges",
+            "owner": "payment",
+            "storage": "durable",
+            "after": [],
+            "observation": false
+          },
+          {
+            "variable": "dispatches",
+            "owner": "order",
+            "storage": "durable",
+            "after": 0,
+            "observation": false
+          },
+          {
+            "variable": "inventoryPc",
+            "owner": "inventory",
+            "storage": "volatile",
+            "after": "idle",
+            "observation": false
+          },
+          {
+            "variable": "lossesLeft",
+            "storage": "system",
+            "after": 1,
+            "observation": false
+          },
+          {
+            "variable": "observation",
+            "owner": "order",
+            "storage": "volatile",
+            "after": "None",
+            "observation": true
+          },
+          {
+            "variable": "paymentPc",
+            "owner": "payment",
+            "storage": "volatile",
+            "after": "idle",
+            "observation": false
+          },
+          {
+            "variable": "phase",
+            "owner": "order",
+            "storage": "durable",
+            "after": "new",
+            "observation": false
+          },
+          {
+            "variable": "raw",
+            "owner": "order",
+            "storage": "volatile",
+            "after": {
+              "exchange": {
+                "operationId": "",
+                "attempt": 0,
+                "generation": 0
+              },
+              "outcome": "None"
+            },
+            "observation": false
+          },
+          {
+            "variable": "reason",
+            "owner": "order",
+            "storage": "durable",
+            "after": "None",
+            "observation": false
+          },
+          {
+            "variable": "refundExchange",
+            "owner": "payment",
+            "storage": "volatile",
+            "after": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "refundIntent",
+            "owner": "order",
+            "storage": "durable",
+            "after": "ABSENT",
+            "observation": false
+          },
+          {
+            "variable": "refundOutcome",
+            "owner": "payment",
+            "storage": "volatile",
+            "after": "None",
+            "observation": false
+          },
+          {
+            "variable": "refundReceipt",
+            "owner": "payment",
+            "storage": "durable",
+            "after": "None",
+            "observation": false
+          },
+          {
+            "variable": "refunds",
+            "owner": "payment",
+            "storage": "durable",
+            "after": [],
+            "observation": false
+          },
+          {
+            "variable": "releaseExchange",
+            "owner": "inventory",
+            "storage": "volatile",
+            "after": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "releaseIntent",
+            "owner": "order",
+            "storage": "durable",
+            "after": "ABSENT",
+            "observation": false
+          },
+          {
+            "variable": "releaseOperationId",
+            "owner": "inventory",
+            "storage": "durable",
+            "after": "",
+            "observation": false
+          },
+          {
+            "variable": "releaseOutcome",
+            "owner": "inventory",
+            "storage": "volatile",
+            "after": "None",
+            "observation": false
+          },
+          {
+            "variable": "releaseReceipt",
+            "owner": "inventory",
+            "storage": "durable",
+            "after": "None",
+            "observation": false
+          },
+          {
+            "variable": "request",
+            "owner": "network",
+            "storage": "channel",
+            "after": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "reservation",
+            "owner": "inventory",
+            "storage": "durable",
+            "after": {
+              "quantity": 0,
+              "operationId": "",
+              "sku": ""
+            },
+            "observation": false
+          },
+          {
+            "variable": "reserveExchange",
+            "owner": "inventory",
+            "storage": "volatile",
+            "after": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "reserveIntent",
+            "owner": "order",
+            "storage": "durable",
+            "after": "ABSENT",
+            "observation": false
+          },
+          {
+            "variable": "reserveOutcome",
+            "owner": "inventory",
+            "storage": "volatile",
+            "after": "None",
+            "observation": false
+          },
+          {
+            "variable": "reserveReceipt",
+            "owner": "inventory",
+            "storage": "durable",
+            "after": "None",
+            "observation": false
+          },
+          {
+            "variable": "response",
+            "owner": "network",
+            "storage": "channel",
+            "after": {
+              "exchange": {
+                "operationId": "",
+                "attempt": 0,
+                "generation": 0
+              },
+              "outcome": "None"
+            },
+            "observation": false
+          },
+          {
+            "variable": "status",
+            "owner": "order",
+            "storage": "durable",
+            "after": "ABSENT",
+            "observation": false
+          },
+          {
+            "variable": "stock",
+            "owner": "inventory",
+            "storage": "durable",
+            "after": 10,
+            "observation": false
+          },
+          {
+            "variable": "suppressedExchange",
+            "owner": "network",
+            "storage": "channel",
+            "after": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "after": "idle",
+            "observation": false
+          }
+        ],
+        "comparisons": []
+      },
+      {
+        "state": 2,
+        "action": "Step_CreateOrder",
+        "observation": "order.jsonl:9",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.create.commit",
+              "file": "services/order/repository.py",
+              "function": "Orders.create"
+            },
+            {
+              "action_id": "outbox.intent.persist",
+              "file": "services/order/outbox.py",
+              "function": "persist"
+            }
+          ],
+          "owner": "order",
+          "boundary": "commit",
+          "ir_action": "CreateOrder",
+          "atomic_group": "O1",
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "phase",
+            "owner": "order",
+            "storage": "durable",
+            "before": "new",
+            "after": "reserve",
+            "observation": false
+          },
+          {
+            "variable": "reserveIntent",
+            "owner": "order",
+            "storage": "durable",
+            "before": "ABSENT",
+            "after": "READY",
+            "observation": false
+          },
+          {
+            "variable": "status",
+            "owner": "order",
+            "storage": "durable",
+            "before": "ABSENT",
+            "after": "PENDING",
+            "observation": false
+          }
+        ],
+        "comparisons": [
+          {
+            "projection": "after.status",
+            "modelValue": "PENDING",
+            "observed": "PENDING",
+            "matches": true
+          },
+          {
+            "projection": "after.phase",
+            "modelValue": "reserve",
+            "observed": "reserve",
+            "matches": true
+          },
+          {
+            "projection": "after.reserveIntent",
+            "modelValue": "READY",
+            "observed": "READY",
+            "matches": true
+          },
+          {
+            "projection": "before.reserveIntent",
+            "modelValue": "ABSENT",
+            "observed": "ABSENT",
+            "matches": true
+          }
+        ]
+      },
+      {
+        "state": 3,
+        "action": "Step_SelectIntent",
+        "observation": "order.jsonl:14",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.recovery.resume",
+              "file": "services/order/recovery.py",
+              "function": "recover"
+            },
+            {
+              "action_id": "outbox.pending.read",
+              "file": "services/order/outbox.py",
+              "function": "pending"
+            },
+            {
+              "action_id": "order.compensation.start",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            }
+          ],
+          "owner": "order",
+          "boundary": "local",
+          "ir_action": "SelectIntent",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "attempt",
+            "owner": "order",
+            "storage": "volatile",
+            "before": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "saga-1:reserve",
+              "attempt": 1,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "idle",
+            "after": "selected",
+            "observation": false
+          }
+        ],
+        "comparisons": [
+          {
+            "projection": "before.phase",
+            "modelValue": "reserve",
+            "observed": "reserve",
+            "matches": true
+          }
+        ]
+      },
+      {
+        "state": 4,
+        "action": "Step_PrepareDispatch",
+        "observation": "order.jsonl:16",
+        "binding": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "order.dispatch.commit",
+              "file": "services/order/repository.py",
+              "function": "Orders.prepare_dispatch"
+            }
+          ],
+          "owner": "order",
+          "boundary": "commit",
+          "ir_action": "PrepareDispatch",
+          "atomic_group": "O2",
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "dispatches",
+            "owner": "order",
+            "storage": "durable",
+            "before": 0,
+            "after": 1,
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "selected",
+            "after": "prepared",
+            "observation": false
+          }
+        ],
+        "comparisons": [
+          {
+            "projection": "after.dispatches",
+            "modelValue": 1,
+            "observed": 1,
+            "matches": true
+          },
+          {
+            "projection": "after.attempt.operationId",
+            "modelValue": "saga-1:reserve",
+            "observed": "saga-1:reserve",
+            "matches": true
+          },
+          {
+            "projection": "after.attempt.attempt",
+            "modelValue": 1,
+            "observed": 1,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "state": 5,
+        "action": "Step_SendRequest",
+        "observation": "order.jsonl:18",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "outbox.dispatch.send",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            },
+            {
+              "action_id": "order.inventory.send",
+              "file": "common/transport.py",
+              "function": "Transport.send_command"
+            },
+            {
+              "action_id": "order.payment.send",
+              "file": "common/transport.py",
+              "function": "Transport.send_command"
+            }
+          ],
+          "owner": "order",
+          "boundary": "send",
+          "ir_action": "SendRequest",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "request",
+            "owner": "network",
+            "storage": "channel",
+            "before": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "saga-1:reserve",
+              "attempt": 1,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "prepared",
+            "after": "waiting",
+            "observation": false
+          }
+        ],
+        "comparisons": [
+          {
+            "projection": "before.attempt.operationId",
+            "modelValue": "saga-1:reserve",
+            "observed": "saga-1:reserve",
+            "matches": true
+          },
+          {
+            "projection": "before.attempt.attempt",
+            "modelValue": 1,
+            "observed": 1,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "state": 6,
+        "action": "Step_ReceiveReserve",
+        "observation": "inventory.jsonl:7",
+        "binding": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "inventory.reserve.receive",
+              "file": "common/receiver.py",
+              "function": "add_remote_routes.command"
+            }
+          ],
+          "owner": "inventory",
+          "boundary": "receive",
+          "ir_action": "ReceiveReserve",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "inventoryPc",
+            "owner": "inventory",
+            "storage": "volatile",
+            "before": "idle",
+            "after": "received",
+            "observation": false
+          },
+          {
+            "variable": "request",
+            "owner": "network",
+            "storage": "channel",
+            "before": {
+              "operationId": "saga-1:reserve",
+              "attempt": 1,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "reserveExchange",
+            "owner": "inventory",
+            "storage": "volatile",
+            "before": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "saga-1:reserve",
+              "attempt": 1,
+              "generation": 0
+            },
+            "observation": false
+          }
+        ],
+        "comparisons": [
+          {
+            "projection": "after.reserveExchange.operationId",
+            "modelValue": "saga-1:reserve",
+            "observed": "saga-1:reserve",
+            "matches": true
+          },
+          {
+            "projection": "after.reserveExchange.attempt",
+            "modelValue": 1,
+            "observed": 1,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "state": 7,
+        "action": "Step_CommitReserve",
+        "observation": "inventory.jsonl:10",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "inventory.reserve.commit",
+              "file": "services/inventory/repository.py",
+              "function": "Inventory.apply"
+            },
+            {
+              "action_id": "inventory.reserve.commit",
+              "file": "common/runtime.py",
+              "function": "Trial.transaction"
+            },
+            {
+              "action_id": "inventory.reserve.effect",
+              "file": "services/inventory/repository.py",
+              "function": "Inventory.reserve"
+            },
+            {
+              "action_id": "inventory.reserve.effect",
+              "file": "services/inventory/repository.py",
+              "function": "Inventory.apply"
+            }
+          ],
+          "owner": "inventory",
+          "boundary": "command_commit",
+          "ir_action": "CommitReserve",
+          "atomic_group": "I1",
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "inventoryPc",
+            "owner": "inventory",
+            "storage": "volatile",
+            "before": "received",
+            "after": "committed",
+            "observation": false
+          },
+          {
+            "variable": "reservation",
+            "owner": "inventory",
+            "storage": "durable",
+            "before": {
+              "quantity": 0,
+              "operationId": "",
+              "sku": ""
+            },
+            "after": {
+              "quantity": 2,
+              "operationId": "saga-1:reserve",
+              "sku": "book"
+            },
+            "observation": false
+          },
+          {
+            "variable": "reserveOutcome",
+            "owner": "inventory",
+            "storage": "volatile",
+            "before": "None",
+            "after": "Accepted",
+            "observation": false
+          },
+          {
+            "variable": "reserveReceipt",
+            "owner": "inventory",
+            "storage": "durable",
+            "before": "None",
+            "after": "Accepted",
+            "observation": false
+          },
+          {
+            "variable": "stock",
+            "owner": "inventory",
+            "storage": "durable",
+            "before": 10,
+            "after": 8,
+            "observation": false
+          }
+        ],
+        "comparisons": [
+          {
+            "projection": "before.reserveExchange.operationId",
+            "modelValue": "saga-1:reserve",
+            "observed": "saga-1:reserve",
+            "matches": true
+          },
+          {
+            "projection": "before.reserveExchange.attempt",
+            "modelValue": 1,
+            "observed": 1,
+            "matches": true
+          },
+          {
+            "projection": "after.reserveOutcome",
+            "modelValue": "Accepted",
+            "observed": "Accepted",
+            "matches": true
+          },
+          {
+            "projection": "after.stock",
+            "modelValue": 8,
+            "observed": 8,
+            "matches": true
+          },
+          {
+            "projection": "after.reservation.sku",
+            "modelValue": "book",
+            "observed": "book",
+            "matches": true
+          },
+          {
+            "projection": "after.reservation.quantity",
+            "modelValue": 2,
+            "observed": 2,
+            "matches": true
+          },
+          {
+            "projection": "after.reserveReceipt",
+            "modelValue": "Accepted",
+            "observed": "Accepted",
+            "matches": true
+          },
+          {
+            "projection": "after.releaseOperationId",
+            "modelValue": "",
+            "observed": "",
+            "matches": true
+          }
+        ]
+      },
+      {
+        "state": 8,
+        "action": "Step_SendReserveResponse",
+        "observation": "inventory.jsonl:11",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "inventory.reserve.before_response",
+              "file": "common/receiver.py",
+              "function": "send_outcome"
+            },
+            {
+              "action_id": "inventory.reserve.response",
+              "file": "common/receiver.py",
+              "function": "send_outcome"
+            }
+          ],
+          "owner": "inventory",
+          "boundary": "reply",
+          "ir_action": "SendReserveResponse",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "inventoryPc",
+            "owner": "inventory",
+            "storage": "volatile",
+            "before": "committed",
+            "after": "idle",
+            "observation": false
+          },
+          {
+            "variable": "reserveExchange",
+            "owner": "inventory",
+            "storage": "volatile",
+            "before": {
+              "operationId": "saga-1:reserve",
+              "attempt": 1,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "reserveOutcome",
+            "owner": "inventory",
+            "storage": "volatile",
+            "before": "Accepted",
+            "after": "None",
+            "observation": false
+          },
+          {
+            "variable": "response",
+            "owner": "network",
+            "storage": "channel",
+            "before": {
+              "exchange": {
+                "operationId": "",
+                "attempt": 0,
+                "generation": 0
+              },
+              "outcome": "None"
+            },
+            "after": {
+              "exchange": {
+                "operationId": "saga-1:reserve",
+                "attempt": 1,
+                "generation": 0
+              },
+              "outcome": "Accepted"
+            },
+            "observation": false
+          }
+        ],
+        "comparisons": [
+          {
+            "projection": "after.response.exchange.operationId",
+            "modelValue": "saga-1:reserve",
+            "observed": "saga-1:reserve",
+            "matches": true
+          },
+          {
+            "projection": "after.response.exchange.attempt",
+            "modelValue": 1,
+            "observed": 1,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "state": 9,
+        "action": "Step_DeliverResponse",
+        "observation": "order.jsonl:20",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.inventory.response",
+              "file": "common/transport.py",
+              "function": "Transport.exchange"
+            },
+            {
+              "action_id": "order.payment.response",
+              "file": "common/transport.py",
+              "function": "Transport.exchange"
+            }
+          ],
+          "owner": "order",
+          "boundary": "receive_response",
+          "ir_action": "DeliverResponse",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "raw",
+            "owner": "order",
+            "storage": "volatile",
+            "before": {
+              "exchange": {
+                "operationId": "",
+                "attempt": 0,
+                "generation": 0
+              },
+              "outcome": "None"
+            },
+            "after": {
+              "exchange": {
+                "operationId": "saga-1:reserve",
+                "attempt": 1,
+                "generation": 0
+              },
+              "outcome": "Accepted"
+            },
+            "observation": false
+          },
+          {
+            "variable": "response",
+            "owner": "network",
+            "storage": "channel",
+            "before": {
+              "exchange": {
+                "operationId": "saga-1:reserve",
+                "attempt": 1,
+                "generation": 0
+              },
+              "outcome": "Accepted"
+            },
+            "after": {
+              "exchange": {
+                "operationId": "",
+                "attempt": 0,
+                "generation": 0
+              },
+              "outcome": "None"
+            },
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "waiting",
+            "after": "received",
+            "observation": false
+          }
+        ],
+        "comparisons": [
+          {
+            "projection": "after.raw.exchange.operationId",
+            "modelValue": "saga-1:reserve",
+            "observed": "saga-1:reserve",
+            "matches": true
+          },
+          {
+            "projection": "after.raw.exchange.attempt",
+            "modelValue": 1,
+            "observed": 1,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "state": 10,
+        "action": "Step_LearnResponse",
+        "observation": null,
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.inventory.response",
+              "file": "common/transport.py",
+              "function": "Transport.exchange"
+            },
+            {
+              "action_id": "order.payment.response",
+              "file": "common/transport.py",
+              "function": "Transport.exchange"
+            }
+          ],
+          "owner": "order",
+          "boundary": "await",
+          "ir_action": "LearnResponse",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "observation",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "None",
+            "after": "Known(Accepted)",
+            "observation": true
+          },
+          {
+            "variable": "raw",
+            "owner": "order",
+            "storage": "volatile",
+            "before": {
+              "exchange": {
+                "operationId": "saga-1:reserve",
+                "attempt": 1,
+                "generation": 0
+              },
+              "outcome": "Accepted"
+            },
+            "after": {
+              "exchange": {
+                "operationId": "",
+                "attempt": 0,
+                "generation": 0
+              },
+              "outcome": "None"
+            },
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "received",
+            "after": "known",
+            "observation": false
+          }
+        ],
+        "comparisons": []
+      },
+      {
+        "state": 11,
+        "action": "Step_SettleResult",
+        "observation": "order.jsonl:23",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.reserve.result.commit",
+              "file": "services/order/saga.py",
+              "function": "Saga.settle"
+            },
+            {
+              "action_id": "order.charge.result.commit",
+              "file": "services/order/saga.py",
+              "function": "Saga.settle"
+            },
+            {
+              "action_id": "outbox.dispatch.before_done",
+              "file": "services/order/outbox.py",
+              "function": "mark"
+            },
+            {
+              "action_id": "outbox.intent.persist",
+              "file": "services/order/outbox.py",
+              "function": "persist"
+            }
+          ],
+          "owner": "order",
+          "boundary": "result_commit",
+          "ir_action": "SettleResult",
+          "atomic_group": "O3",
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "attempt",
+            "owner": "order",
+            "storage": "volatile",
+            "before": {
+              "operationId": "saga-1:reserve",
+              "attempt": 1,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "chargeIntent",
+            "owner": "order",
+            "storage": "durable",
+            "before": "ABSENT",
+            "after": "READY",
+            "observation": false
+          },
+          {
+            "variable": "dispatches",
+            "owner": "order",
+            "storage": "durable",
+            "before": 1,
+            "after": 0,
+            "observation": false
+          },
+          {
+            "variable": "observation",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "Known(Accepted)",
+            "after": "None",
+            "observation": true
+          },
+          {
+            "variable": "phase",
+            "owner": "order",
+            "storage": "durable",
+            "before": "reserve",
+            "after": "charge",
+            "observation": false
+          },
+          {
+            "variable": "reserveIntent",
+            "owner": "order",
+            "storage": "durable",
+            "before": "READY",
+            "after": "DONE",
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "known",
+            "after": "idle",
+            "observation": false
+          }
+        ],
+        "comparisons": [
+          {
+            "projection": "after.status",
+            "modelValue": "PENDING",
+            "observed": "PENDING",
+            "matches": true
+          },
+          {
+            "projection": "after.phase",
+            "modelValue": "charge",
+            "observed": "charge",
+            "matches": true
+          },
+          {
+            "projection": "after.reason",
+            "modelValue": "None",
+            "observed": "None",
+            "matches": true
+          },
+          {
+            "projection": "after.reserveIntent",
+            "modelValue": "DONE",
+            "observed": "DONE",
+            "matches": true
+          },
+          {
+            "projection": "before.attempt.operationId",
+            "modelValue": "saga-1:reserve",
+            "observed": "saga-1:reserve",
+            "matches": true
+          },
+          {
+            "projection": "before.attempt.attempt",
+            "modelValue": 1,
+            "observed": 1,
+            "matches": true
+          },
+          {
+            "projection": "after.chargeIntent",
+            "modelValue": "READY",
+            "observed": "READY",
+            "matches": true
+          },
+          {
+            "projection": "before.chargeIntent",
+            "modelValue": "ABSENT",
+            "observed": "ABSENT",
+            "matches": true
+          }
+        ]
+      },
+      {
+        "state": 12,
+        "action": "Step_SelectIntent",
+        "observation": "order.jsonl:26",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.recovery.resume",
+              "file": "services/order/recovery.py",
+              "function": "recover"
+            },
+            {
+              "action_id": "outbox.pending.read",
+              "file": "services/order/outbox.py",
+              "function": "pending"
+            },
+            {
+              "action_id": "order.compensation.start",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            }
+          ],
+          "owner": "order",
+          "boundary": "local",
+          "ir_action": "SelectIntent",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "attempt",
+            "owner": "order",
+            "storage": "volatile",
+            "before": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "saga-1:charge",
+              "attempt": 1,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "idle",
+            "after": "selected",
+            "observation": false
+          }
+        ],
+        "comparisons": [
+          {
+            "projection": "before.phase",
+            "modelValue": "charge",
+            "observed": "charge",
+            "matches": true
+          }
+        ]
+      },
+      {
+        "state": 13,
+        "action": "Step_PrepareDispatch",
+        "observation": "order.jsonl:28",
+        "binding": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "order.dispatch.commit",
+              "file": "services/order/repository.py",
+              "function": "Orders.prepare_dispatch"
+            }
+          ],
+          "owner": "order",
+          "boundary": "commit",
+          "ir_action": "PrepareDispatch",
+          "atomic_group": "O2",
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "dispatches",
+            "owner": "order",
+            "storage": "durable",
+            "before": 0,
+            "after": 1,
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "selected",
+            "after": "prepared",
+            "observation": false
+          }
+        ],
+        "comparisons": [
+          {
+            "projection": "after.dispatches",
+            "modelValue": 1,
+            "observed": 1,
+            "matches": true
+          },
+          {
+            "projection": "after.attempt.operationId",
+            "modelValue": "saga-1:charge",
+            "observed": "saga-1:charge",
+            "matches": true
+          },
+          {
+            "projection": "after.attempt.attempt",
+            "modelValue": 1,
+            "observed": 1,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "state": 14,
+        "action": "Step_SendRequest",
+        "observation": "order.jsonl:30",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "outbox.dispatch.send",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            },
+            {
+              "action_id": "order.inventory.send",
+              "file": "common/transport.py",
+              "function": "Transport.send_command"
+            },
+            {
+              "action_id": "order.payment.send",
+              "file": "common/transport.py",
+              "function": "Transport.send_command"
+            }
+          ],
+          "owner": "order",
+          "boundary": "send",
+          "ir_action": "SendRequest",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "request",
+            "owner": "network",
+            "storage": "channel",
+            "before": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "saga-1:charge",
+              "attempt": 1,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "prepared",
+            "after": "waiting",
+            "observation": false
+          }
+        ],
+        "comparisons": [
+          {
+            "projection": "before.attempt.operationId",
+            "modelValue": "saga-1:charge",
+            "observed": "saga-1:charge",
+            "matches": true
+          },
+          {
+            "projection": "before.attempt.attempt",
+            "modelValue": 1,
+            "observed": 1,
+            "matches": true
+          }
+        ]
+      }
+    ],
+    "valueDifferences": [
+      {
+        "observation": "payment.jsonl:12",
+        "action": "Step_CommitCharge",
+        "projection": "after.chargeReceipt",
+        "modelValue": "Accepted",
+        "observed": "None",
+        "matches": false
+      }
+    ]
+  },
+  "business": {
+    "observed": {
+      "status": "violated",
+      "violations": [
+        {
+          "invariant": "INV-03",
+          "subject": "316a5196-5529-449b-96d3-25d8cda18667:charge",
+          "detail": "2 charge effects"
+        }
+      ]
+    },
+    "witness": {
+      "status": "unavailable"
+    }
+  },
+  "search": {
+    "timeoutSeconds": 90,
+    "maxObservations": 300,
+    "runs": [
+      {
+        "prefixLength": 26,
+        "purpose": "conformance",
+        "status": "unreachable",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 15,
+        "distinct": 15,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.062,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "Conformance.cfg",
+          "-inv",
+          "TCWitness",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedResponseLoss.tla"
+        ],
+        "moduleSha256": "42d86b6523622210b9db624e90fe7d72b594b886be783bc13e7b032b6c4badba",
+        "configSha256": "d5da7cd58f4d9505e8cab469c7abbc95528192b4baa1f8c110bf10fdab7d98da"
+      },
+      {
+        "prefixLength": 13,
+        "purpose": "conformance",
+        "status": "unreachable",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 15,
+        "distinct": 15,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.047,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "Conformance.cfg",
+          "-inv",
+          "TCWitness",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedResponseLoss.tla"
+        ],
+        "moduleSha256": "42d86b6523622210b9db624e90fe7d72b594b886be783bc13e7b032b6c4badba",
+        "configSha256": "3a4b6e0ce9655135b0fb74faf088e2285ad7ca4afdf386f527e3f296ecc6a07f"
+      },
+      {
+        "prefixLength": 6,
+        "purpose": "conformance",
+        "status": "witness",
+        "reports": {
+          "TCWitness": 1
+        },
+        "exitCode": 12,
+        "exhaustive": false,
+        "generated": 7,
+        "distinct": 7,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.047,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "Conformance.cfg",
+          "-inv",
+          "TCWitness",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedResponseLoss.tla"
+        ],
+        "moduleSha256": "42d86b6523622210b9db624e90fe7d72b594b886be783bc13e7b032b6c4badba",
+        "configSha256": "f37d9cd8bc1160864392617555f751f87993c583dd62810172de7e80502faf65",
+        "trace": "witness.json",
+        "traceSha256": "bb937a50ae1b4b48231c224cf6d8b79c61dbba75effc2be5dad3e615eebd6b67"
+      },
+      {
+        "prefixLength": 9,
+        "purpose": "conformance",
+        "status": "witness",
+        "reports": {
+          "TCWitness": 1
+        },
+        "exitCode": 12,
+        "exhaustive": false,
+        "generated": 11,
+        "distinct": 11,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.047,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "Conformance.cfg",
+          "-inv",
+          "TCWitness",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedResponseLoss.tla"
+        ],
+        "moduleSha256": "42d86b6523622210b9db624e90fe7d72b594b886be783bc13e7b032b6c4badba",
+        "configSha256": "9f3e53c91fadce244ae10215f278356c8e95645d51f298d42f32773785338bef",
+        "trace": "witness.json",
+        "traceSha256": "3bf7052fab744078a2b3a4177f77914a0c16adbacebc463d25b7da9fb749cbc9"
+      },
+      {
+        "prefixLength": 11,
+        "purpose": "conformance",
+        "status": "witness",
+        "reports": {
+          "TCWitness": 1
+        },
+        "exitCode": 12,
+        "exhaustive": false,
+        "generated": 13,
+        "distinct": 13,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.156,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "Conformance.cfg",
+          "-inv",
+          "TCWitness",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedResponseLoss.tla"
+        ],
+        "moduleSha256": "42d86b6523622210b9db624e90fe7d72b594b886be783bc13e7b032b6c4badba",
+        "configSha256": "c2a22c50f409acf70d7905af2c5afde3b070ed2f83f7b1d04f6aefa730f7ba9b",
+        "trace": "witness.json",
+        "traceSha256": "4a23673ac5075e38e32aa356ac5fbfc8d46c718f92b7abe62affcc8e1eb4efd9"
+      },
+      {
+        "prefixLength": 12,
+        "purpose": "conformance",
+        "status": "witness",
+        "reports": {
+          "TCWitness": 1
+        },
+        "exitCode": 12,
+        "exhaustive": false,
+        "generated": 14,
+        "distinct": 14,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.14,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "Conformance.cfg",
+          "-inv",
+          "TCWitness",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedResponseLoss.tla"
+        ],
+        "moduleSha256": "42d86b6523622210b9db624e90fe7d72b594b886be783bc13e7b032b6c4badba",
+        "configSha256": "37646a25ff11caf9cd046cb458ec97b4e0b1dde4911970b524eccecae3cc3434",
+        "trace": "witness.json",
+        "traceSha256": "f19e56784a8e95132e68c2704eb126b81dec61d7cfe37c777999bc6c5c50eed7"
+      },
+      {
+        "prefixLength": 13,
+        "purpose": "value_diagnostic",
+        "status": "witness",
+        "reports": {
+          "TCWitness": 1
+        },
+        "exitCode": 12,
+        "exhaustive": false,
+        "generated": 18,
+        "distinct": 18,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.172,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "Conformance.cfg",
+          "-inv",
+          "TCWitness",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedResponseLoss.tla"
+        ],
+        "moduleSha256": "cf3727c1681f0e80ea085ce4b1a4d01802e5ca423b7f6f2441ab755592d5d862",
+        "configSha256": "3a4b6e0ce9655135b0fb74faf088e2285ad7ca4afdf386f527e3f296ecc6a07f",
+        "trace": "witness.json",
+        "traceSha256": "5a5ebb1398948e961a3f780e1d72d956e9b03827eda07fafbc667526093cd87c"
+      }
+    ],
+    "seconds": 63.765
+  }
+}

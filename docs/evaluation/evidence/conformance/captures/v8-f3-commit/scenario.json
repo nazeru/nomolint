@@ -1,0 +1,11 @@
+{
+  "scenario": "v8-f3-commit",
+  "variant": "V8",
+  "faults": [
+    {
+      "action": "order.create.commit.after_commit",
+      "type": "crash",
+      "occurrence": 1
+    }
+  ]
+}

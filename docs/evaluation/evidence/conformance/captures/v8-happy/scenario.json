@@ -1,0 +1,5 @@
+{
+  "scenario": "v8-happy",
+  "variant": "V8",
+  "faults": []
+}

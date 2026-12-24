@@ -1,0 +1,4 @@
+plan.json text eol=lf
+runtime-plan.json text eol=lf
+evidence/**/*.jsonl -text whitespace=cr-at-eol
+evidence/**/observations.json -text whitespace=cr-at-eol

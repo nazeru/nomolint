@@ -1,0 +1,42 @@
+{
+  "V8NoFault": {
+    "banner": 0.085074,
+    "searchBanner": 8.119387,
+    "parsing": 8.171222,
+    "initialStates": 8.526113,
+    "completed": 8.551268,
+    "finished": 8.553476,
+    "process": 9.068655,
+    "stdout": "timing/V8NoFault.json",
+    "result": {
+      "status": "passed",
+      "reports": {},
+      "exitCode": 0,
+      "exhaustive": true,
+      "generated": 22,
+      "distinct": 21,
+      "queued": 0,
+      "tlcElapsed": "08s"
+    }
+  },
+  "V8Combined": {
+    "banner": 0.088855,
+    "searchBanner": 8.121408,
+    "parsing": 8.17104,
+    "initialStates": 8.515697,
+    "completed": 8.59934,
+    "finished": 8.605542,
+    "process": 9.122646,
+    "stdout": "timing/V8Combined.json",
+    "result": {
+      "status": "passed",
+      "reports": {},
+      "exitCode": 0,
+      "exhaustive": true,
+      "generated": 236,
+      "distinct": 220,
+      "queued": 0,
+      "tlcElapsed": "08s"
+    }
+  }
+}

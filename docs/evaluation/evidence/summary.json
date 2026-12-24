@@ -1,0 +1,117 @@
+{
+  "formalCases": 20,
+  "formalMatches": 20,
+  "fullSafetyTraversals": 46,
+  "formalRunsByMode": {
+    "safety": 46,
+    "work": 28,
+    "live": 28
+  },
+  "sequenceSearches": 18,
+  "httpCaptures": 20,
+  "supplementalMatches": 9,
+  "traceConformanceMatches": 22,
+  "traceConformanceMismatches": 0,
+  "referenceGraphMatches": 4,
+  "referenceSafetyMatches": 4,
+  "referenceTraceMatches": 2,
+  "stateCountCrossChecks": {
+    "V8NoFault": {
+      "fullTraversals": 9,
+      "countsAgree": true
+    },
+    "V8RequestLoss": {
+      "fullTraversals": 5,
+      "countsAgree": true
+    },
+    "V8ResponseLoss": {
+      "fullTraversals": 5,
+      "countsAgree": true
+    },
+    "V8CreationCrash": {
+      "fullTraversals": 5,
+      "countsAgree": true
+    },
+    "V8ResponseCrash": {
+      "fullTraversals": 3,
+      "countsAgree": true
+    },
+    "V8Combined": {
+      "fullTraversals": 9,
+      "countsAgree": true
+    },
+    "V8Compensate": {
+      "fullTraversals": 5,
+      "countsAgree": true
+    },
+    "V8RefundLoss": {
+      "fullTraversals": 5,
+      "countsAgree": true
+    },
+    "V8ReleaseLoss": {
+      "fullTraversals": 5,
+      "countsAgree": true
+    },
+    "V8ResponseCrashReject": {
+      "fullTraversals": 3,
+      "countsAgree": true
+    },
+    "V2NoFault": {
+      "fullTraversals": 3,
+      "countsAgree": true
+    },
+    "V2RequestLoss": {
+      "fullTraversals": 3,
+      "countsAgree": true
+    },
+    "V3NoFault": {
+      "fullTraversals": 3,
+      "countsAgree": true
+    },
+    "V3ResponseLoss": {
+      "fullTraversals": 5,
+      "countsAgree": true
+    },
+    "V4NoFault": {
+      "fullTraversals": 3,
+      "countsAgree": true
+    },
+    "V4CreationCrash": {
+      "fullTraversals": 3,
+      "countsAgree": true
+    },
+    "V6NoFault": {
+      "fullTraversals": 3,
+      "countsAgree": true
+    },
+    "V6ResponseLoss": {
+      "fullTraversals": 5,
+      "countsAgree": true
+    },
+    "V7Compensate": {
+      "fullTraversals": 5,
+      "countsAgree": true
+    },
+    "V7ReleaseLoss": {
+      "fullTraversals": 3,
+      "countsAgree": true
+    }
+  },
+  "licenseStatuses": {
+    "ReplayAckLoss": {
+      "safety": "passed",
+      "search": "witness"
+    },
+    "RepeatAckLoss": {
+      "safety": "violated",
+      "search": "violated"
+    },
+    "ReplayF1F3": {
+      "safety": "passed",
+      "work": "passed",
+      "live": "passed",
+      "search": "witness"
+    }
+  },
+  "licenseMatches": true
+}

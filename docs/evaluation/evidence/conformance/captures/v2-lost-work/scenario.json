@@ -1,0 +1,11 @@
+{
+  "scenario": "v2-lost-work",
+  "variant": "V2",
+  "faults": [
+    {
+      "action": "order.inventory.send",
+      "type": "drop_request",
+      "occurrence": 1
+    }
+  ]
+}

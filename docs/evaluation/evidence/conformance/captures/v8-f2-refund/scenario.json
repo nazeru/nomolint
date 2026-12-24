@@ -1,0 +1,11 @@
+{
+  "scenario": "v8-f2-refund",
+  "variant": "V8",
+  "faults": [
+    {
+      "action": "payment.refund.commit",
+      "type": "drop_response",
+      "occurrence": 1
+    }
+  ]
+}

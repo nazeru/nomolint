@@ -1,0 +1,311 @@
+{
+  "v2-happy": {
+    "case": "V2NoFault",
+    "expected": {
+      "status": "CONFIRMED",
+      "stock": 8,
+      "balance": 9000,
+      "charges": 1,
+      "refunds": 0,
+      "violations": []
+    },
+    "actual": {
+      "status": "CONFIRMED",
+      "stock": 8,
+      "balance": 9000,
+      "charges": 1,
+      "refunds": 0,
+      "violations": [],
+      "faults": [],
+      "restarts": [],
+      "observations": "runtime/v2-happy/observations.json",
+      "logs": [
+        "runtime/v2-happy/inventory.jsonl",
+        "runtime/v2-happy/order.jsonl",
+        "runtime/v2-happy/payment.jsonl"
+      ]
+    },
+    "matches": true
+  },
+  "v3-happy": {
+    "case": "V3NoFault",
+    "expected": {
+      "status": "CONFIRMED",
+      "stock": 8,
+      "balance": 9000,
+      "charges": 1,
+      "refunds": 0,
+      "violations": []
+    },
+    "actual": {
+      "status": "CONFIRMED",
+      "stock": 8,
+      "balance": 9000,
+      "charges": 1,
+      "refunds": 0,
+      "violations": [],
+      "faults": [],
+      "restarts": [],
+      "observations": "runtime/v3-happy/observations.json",
+      "logs": [
+        "runtime/v3-happy/inventory.jsonl",
+        "runtime/v3-happy/order.jsonl",
+        "runtime/v3-happy/payment.jsonl"
+      ]
+    },
+    "matches": true
+  },
+  "v4-happy": {
+    "case": "V4NoFault",
+    "expected": {
+      "status": "CONFIRMED",
+      "stock": 8,
+      "balance": 9000,
+      "charges": 1,
+      "refunds": 0,
+      "violations": []
+    },
+    "actual": {
+      "status": "CONFIRMED",
+      "stock": 8,
+      "balance": 9000,
+      "charges": 1,
+      "refunds": 0,
+      "violations": [],
+      "faults": [],
+      "restarts": [],
+      "observations": "runtime/v4-happy/observations.json",
+      "logs": [
+        "runtime/v4-happy/inventory.jsonl",
+        "runtime/v4-happy/order.jsonl",
+        "runtime/v4-happy/payment.jsonl"
+      ]
+    },
+    "matches": true
+  },
+  "v6-happy": {
+    "case": "V6NoFault",
+    "expected": {
+      "status": "CONFIRMED",
+      "stock": 8,
+      "balance": 9000,
+      "charges": 1,
+      "refunds": 0,
+      "violations": []
+    },
+    "actual": {
+      "status": "CONFIRMED",
+      "stock": 8,
+      "balance": 9000,
+      "charges": 1,
+      "refunds": 0,
+      "violations": [],
+      "faults": [],
+      "restarts": [],
+      "observations": "runtime/v6-happy/observations.json",
+      "logs": [
+        "runtime/v6-happy/inventory.jsonl",
+        "runtime/v6-happy/order.jsonl",
+        "runtime/v6-happy/payment.jsonl"
+      ]
+    },
+    "matches": true
+  },
+  "v8-response-crash": {
+    "case": "V8ResponseCrash",
+    "expected": {
+      "status": "CONFIRMED",
+      "stock": 8,
+      "balance": 9000,
+      "charges": 1,
+      "refunds": 0,
+      "violations": []
+    },
+    "actual": {
+      "status": "CONFIRMED",
+      "stock": 8,
+      "balance": 9000,
+      "charges": 1,
+      "refunds": 0,
+      "violations": [],
+      "faults": [
+        [
+          "order.payment.response",
+          "crash",
+          1
+        ]
+      ],
+      "restarts": [
+        {
+          "service": "order",
+          "exit_code": 87,
+          "old_pid": 17516,
+          "new_pid": 13596
+        }
+      ],
+      "observations": "runtime/v8-response-crash/observations.json",
+      "logs": [
+        "runtime/v8-response-crash/inventory.jsonl",
+        "runtime/v8-response-crash/order.jsonl",
+        "runtime/v8-response-crash/payment.jsonl"
+      ]
+    },
+    "matches": true
+  },
+  "v8-compensate": {
+    "case": "V8Compensate",
+    "expected": {
+      "status": "CANCELLED",
+      "stock": 10,
+      "balance": 10000,
+      "charges": 1,
+      "refunds": 1,
+      "violations": []
+    },
+    "actual": {
+      "status": "CANCELLED",
+      "stock": 10,
+      "balance": 10000,
+      "charges": 1,
+      "refunds": 1,
+      "violations": [],
+      "faults": [],
+      "restarts": [],
+      "observations": "runtime/v8-compensate/observations.json",
+      "logs": [
+        "runtime/v8-compensate/inventory.jsonl",
+        "runtime/v8-compensate/order.jsonl",
+        "runtime/v8-compensate/payment.jsonl"
+      ]
+    },
+    "matches": true
+  },
+  "v8-release-loss": {
+    "case": "V8ReleaseLoss",
+    "expected": {
+      "status": "CANCELLED",
+      "stock": 10,
+      "balance": 10000,
+      "charges": 1,
+      "refunds": 1,
+      "violations": []
+    },
+    "actual": {
+      "status": "CANCELLED",
+      "stock": 10,
+      "balance": 10000,
+      "charges": 1,
+      "refunds": 1,
+      "violations": [],
+      "faults": [
+        [
+          "inventory.release.commit",
+          "drop_response",
+          1
+        ]
+      ],
+      "restarts": [],
+      "observations": "runtime/v8-release-loss/observations.json",
+      "logs": [
+        "runtime/v8-release-loss/inventory.jsonl",
+        "runtime/v8-release-loss/order.jsonl",
+        "runtime/v8-release-loss/payment.jsonl"
+      ]
+    },
+    "matches": true
+  },
+  "v7-release-loss": {
+    "case": "V7ReleaseLoss",
+    "expected": {
+      "status": "CANCELLED",
+      "stock": 10,
+      "balance": 9000,
+      "charges": 1,
+      "refunds": 0,
+      "violations": [
+        "INV-05"
+      ]
+    },
+    "actual": {
+      "status": "CANCELLED",
+      "stock": 10,
+      "balance": 9000,
+      "charges": 1,
+      "refunds": 0,
+      "violations": [
+        "INV-05"
+      ],
+      "faults": [
+        [
+          "inventory.release.commit",
+          "drop_response",
+          1
+        ]
+      ],
+      "restarts": [],
+      "observations": "runtime/v7-release-loss/observations.json",
+      "logs": [
+        "runtime/v7-release-loss/inventory.jsonl",
+        "runtime/v7-release-loss/order.jsonl",
+        "runtime/v7-release-loss/payment.jsonl"
+      ]
+    },
+    "matches": true
+  },
+  "v8-combined": {
+    "case": "V8Combined",
+    "expected": {
+      "status": "CONFIRMED",
+      "stock": 8,
+      "balance": 9000,
+      "charges": 1,
+      "refunds": 0,
+      "violations": []
+    },
+    "actual": {
+      "status": "CONFIRMED",
+      "stock": 8,
+      "balance": 9000,
+      "charges": 1,
+      "refunds": 0,
+      "violations": [],
+      "faults": [
+        [
+          "order.create.commit.after_commit",
+          "crash",
+          1
+        ],
+        [
+          "order.inventory.send",
+          "drop_request",
+          1
+        ],
+        [
+          "order.payment.send",
+          "drop_request",
+          1
+        ],
+        [
+          "payment.charge.commit",
+          "drop_response",
+          1
+        ]
+      ],
+      "restarts": [
+        {
+          "service": "order",
+          "exit_code": 87,
+          "old_pid": 25772,
+          "new_pid": 13020
+        }
+      ],
+      "observations": "runtime/v8-combined/observations.json",
+      "logs": [
+        "runtime/v8-combined/inventory.jsonl",
+        "runtime/v8-combined/order.jsonl",
+        "runtime/v8-combined/payment.jsonl"
+      ]
+    },
+    "matches": true
+  }
+}

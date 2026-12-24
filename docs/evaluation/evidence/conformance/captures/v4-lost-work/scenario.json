@@ -1,0 +1,11 @@
+{
+  "scenario": "v4-lost-work",
+  "variant": "V4",
+  "faults": [
+    {
+      "action": "order.create.between_order_and_outbox",
+      "type": "crash",
+      "occurrence": 1
+    }
+  ]
+}

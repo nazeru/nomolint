@@ -1,0 +1,168 @@
+{
+  "capture_version": 1,
+  "run_id": "97ecc80b-45c9-457d-92cd-d2d52615483f",
+  "kind": "real",
+  "scenario": {
+    "scenario": "v8-f3-response",
+    "variant": "V8",
+    "faults": [
+      {
+        "action": "order.payment.response",
+        "type": "crash",
+        "occurrence": 1
+      }
+    ]
+  },
+  "order_request": {
+    "sku": "book",
+    "quantity": 2,
+    "account_id": "alice",
+    "amount": 1000,
+    "reject_confirmation": true
+  },
+  "restarts": [
+    {
+      "service": "order",
+      "exit_code": 87,
+      "old_pid": 27784,
+      "new_pid": 21644
+    }
+  ],
+  "initial_http": {
+    "inventory": {
+      "stock": [
+        {
+          "sku": "book",
+          "available": 10
+        }
+      ],
+      "reservations": []
+    },
+    "payment": {
+      "accounts": [
+        {
+          "account_id": "alice",
+          "balance": 10000
+        }
+      ],
+      "charges": [],
+      "refunds": []
+    },
+    "order": {
+      "orders": [],
+      "outbox": []
+    }
+  },
+  "creation": {
+    "status": 202,
+    "body": {
+      "order_id": "0d1539a7-8264-477c-ad82-0d6cdb6fac94",
+      "saga_id": "b6292856-54b6-400f-895e-800d25d0d446",
+      "sku": "book",
+      "quantity": 2,
+      "account_id": "alice",
+      "amount": 1000,
+      "reject_confirmation": 1,
+      "status": "PENDING",
+      "phase": "reserve",
+      "dispatches": 0,
+      "reason": null
+    }
+  },
+  "final_http": {
+    "inventory": {
+      "stock": [
+        {
+          "sku": "book",
+          "available": 10
+        }
+      ],
+      "reservations": [
+        {
+          "effect_id": 1,
+          "saga_id": "b6292856-54b6-400f-895e-800d25d0d446",
+          "order_id": "0d1539a7-8264-477c-ad82-0d6cdb6fac94",
+          "operation_id": "b6292856-54b6-400f-895e-800d25d0d446:reserve",
+          "sku": "book",
+          "quantity": 2,
+          "status": "RELEASED",
+          "release_operation_id": "b6292856-54b6-400f-895e-800d25d0d446:release"
+        }
+      ]
+    },
+    "payment": {
+      "accounts": [
+        {
+          "account_id": "alice",
+          "balance": 10000
+        }
+      ],
+      "charges": [
+        {
+          "effect_id": 1,
+          "saga_id": "b6292856-54b6-400f-895e-800d25d0d446",
+          "order_id": "0d1539a7-8264-477c-ad82-0d6cdb6fac94",
+          "operation_id": "b6292856-54b6-400f-895e-800d25d0d446:charge",
+          "account_id": "alice",
+          "amount": 1000
+        }
+      ],
+      "refunds": [
+        {
+          "effect_id": 1,
+          "saga_id": "b6292856-54b6-400f-895e-800d25d0d446",
+          "order_id": "0d1539a7-8264-477c-ad82-0d6cdb6fac94",
+          "operation_id": "b6292856-54b6-400f-895e-800d25d0d446:refund",
+          "charge_effect_id": 1,
+          "account_id": "alice",
+          "amount": 1000
+        }
+      ]
+    },
+    "order": {
+      "orders": [
+        {
+          "order_id": "0d1539a7-8264-477c-ad82-0d6cdb6fac94",
+          "saga_id": "b6292856-54b6-400f-895e-800d25d0d446",
+          "sku": "book",
+          "quantity": 2,
+          "account_id": "alice",
+          "amount": 1000,
+          "reject_confirmation": 1,
+          "status": "CANCELLED",
+          "phase": "done",
+          "dispatches": 0,
+          "reason": "confirmation_rejected"
+        }
+      ],
+      "outbox": [
+        {
+          "operation_id": "b6292856-54b6-400f-895e-800d25d0d446:reserve",
+          "order_id": "0d1539a7-8264-477c-ad82-0d6cdb6fac94",
+          "step": "reserve",
+          "status": "DONE"
+        },
+        {
+          "operation_id": "b6292856-54b6-400f-895e-800d25d0d446:charge",
+          "order_id": "0d1539a7-8264-477c-ad82-0d6cdb6fac94",
+          "step": "charge",
+          "status": "DONE"
+        },
+        {
+          "operation_id": "b6292856-54b6-400f-895e-800d25d0d446:refund",
+          "order_id": "0d1539a7-8264-477c-ad82-0d6cdb6fac94",
+          "step": "refund",
+          "status": "DONE"
+        },
+        {
+          "operation_id": "b6292856-54b6-400f-895e-800d25d0d446:release",
+          "order_id": "0d1539a7-8264-477c-ad82-0d6cdb6fac94",
+          "step": "release",
+          "status": "DONE"
+        }
+      ]
+    }
+  },
+  "complete": true,
+  "quiescent": true
+}

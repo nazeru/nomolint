@@ -1,0 +1,52 @@
+{
+  "utc": "2026-12-23T23:56:08Z",
+  "os": "Windows-11-10.0.26300-SP0",
+  "processor": "AMD Ryzen 7 7700 8-Core Processor",
+  "logicalCpus": 16,
+  "ramBytes": 34359738368,
+  "python": "3.12.16 (main, Nov 11 2026, 00:20:04) [MSC v.1944 64 bit (AMD64)]",
+  "java": "openjdk version \"17.0.9\" 2023-10-17\nOpenJDK Runtime Environment Temurin-17.0.9+9 (build 17.0.9+9)\nOpenJDK 64-Bit Server VM Temurin-17.0.9+9 (build 17.0.9+9, mixed mode, sharing)",
+  "javaVersionProbeSeconds": [
+    0.047,
+    0.045,
+    0.047
+  ],
+  "tlcJarSha256": "b6cd3c359d6b9f5ee8af6699fb8e0e87606cbbff644954fbe79fd8f4b68da6f7",
+  "tlcHeap": "-Xmx512m",
+  "tlcGc": "-XX:+UseParallelGC",
+  "commit": "ac44e8f37af212cf73575cd15627601075702037",
+  "trackedStatus": "",
+  "planSha256": "dc4159a50f64d7caa07a61c11cc2dac8479b19d44ceef41d5107b23973604822",
+  "lockSha256": "ff95e4066014730ee5239e3fb185f8f5a7aed431397d2a997b44f70dd8821640",
+  "measurement": {
+    "repetitions": 3,
+    "repeatSafety": [
+      "V8NoFault",
+      "V8RequestLoss",
+      "V8ResponseLoss",
+      "V8CreationCrash",
+      "V8Combined",
+      "V8Compensate",
+      "V8RefundLoss",
+      "V8ReleaseLoss",
+      "V2RequestLoss",
+      "V3ResponseLoss",
+      "V4CreationCrash",
+      "V6ResponseLoss",
+      "V7Compensate"
+    ],
+    "repeatProgress": [
+      "V8NoFault",
+      "V8Combined",
+      "V2RequestLoss",
+      "V4CreationCrash"
+    ],
+    "secondsPerTlcProcess": 90,
+    "workers": 1,
+    "modes": [
+      "safety",
+      "work",
+      "live"
+    ]
+  }
+}

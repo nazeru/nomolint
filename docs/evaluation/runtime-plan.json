@@ -1,0 +1,18 @@
+{
+  "additionalCaptures": [
+    {"name":"v2-happy","case":"V2NoFault","variant":"V2","faults":[]},
+    {"name":"v3-happy","case":"V3NoFault","variant":"V3","faults":[]},
+    {"name":"v4-happy","case":"V4NoFault","variant":"V4","faults":[]},
+    {"name":"v6-happy","case":"V6NoFault","variant":"V6","faults":[]},
+    {"name":"v8-response-crash","case":"V8ResponseCrash","variant":"V8","restart":"order","faults":[["order.payment.response","crash"]]},
+    {"name":"v8-compensate","case":"V8Compensate","variant":"V8","reject":true,"faults":[]},
+    {"name":"v8-release-loss","case":"V8ReleaseLoss","variant":"V8","reject":true,"faults":[["inventory.release.commit","drop_response"]]},
+    {"name":"v7-release-loss","case":"V7ReleaseLoss","variant":"V7","reject":true,"violations":["INV-05"],"faults":[["inventory.release.commit","drop_response"]]},
+    {"name":"v8-combined","case":"V8Combined","variant":"V8","restart":"order","faults":[["order.create.commit.after_commit","crash"],["order.inventory.send","drop_request"],["order.payment.send","drop_request"],["payment.charge.commit","drop_response"]]}
+  ],
+  "expected": {
+    "happy": {"status":"CONFIRMED","stock":8,"balance":9000,"charges":1,"refunds":0,"violations":[]},
+    "compensated": {"status":"CANCELLED","stock":10,"balance":10000,"charges":1,"refunds":1,"violations":[]},
+    "skipRefund": {"status":"CANCELLED","stock":10,"balance":9000,"charges":1,"refunds":0,"violations":["INV-05"]}
+  }
+}

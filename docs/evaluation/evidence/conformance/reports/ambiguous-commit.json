@@ -1,0 +1,946 @@
+{
+  "verdict": "INCONCLUSIVE",
+  "model": {
+    "case": "V8CreationCrash",
+    "variant": "V8",
+    "plan": "CreationCrash",
+    "inputs": {
+      "initialStock": 10,
+      "initialBalance": 10000,
+      "rejectConfirmation": false
+    },
+    "policies": {
+      "idempotentCharge": true,
+      "assumeTimeoutFailed": false,
+      "refundOnRejection": true,
+      "atomicCreation": true,
+      "claimOnce": false
+    },
+    "module": "GeneratedCreationCrash",
+    "moduleSha256": "34e0e80d45ddf93b9564571c078247631d072c62b65d9f56c2e18e9385e9f0e0",
+    "faultRules": [
+      {
+        "rule": "F3",
+        "budget": 1,
+        "boundaries": [
+          "AfterCreation",
+          "BetweenCommits"
+        ],
+        "counter": "crashesLeft",
+        "limit": "crashBudget"
+      }
+    ]
+  },
+  "run": {
+    "id": "f7f7afae-fa67-4157-9007-5376049f9eee:ambiguous-commit",
+    "saga": "2c421243-4ac1-4f18-8818-2409da4246d2",
+    "implementation": "V8",
+    "provenance": {
+      "kind": "modified",
+      "files": {
+        "observations.json": "fede2c0f2d15eae5b6cff4f0f8d329925ff3c1d138654166cc430d18fb470351",
+        "inventory.jsonl": "267a9973aa6d61abbaf58d738308a6ed87bab7dc4fc466bb0743e24a3e76c6cf",
+        "order.jsonl": "2a118c6d61af3e021964b746af5deb81ed170804d7618da59d135bdfc8e1863e",
+        "payment.jsonl": "ee1f0b1cfff9931d94a4fd357c007ee3531f6943b35cd99e9762321629d16111"
+      },
+      "scenario": {
+        "scenario": "v8-f3-commit",
+        "variant": "V8",
+        "faults": [
+          {
+            "action": "order.create.commit.after_commit",
+            "type": "crash",
+            "occurrence": 1
+          }
+        ]
+      }
+    }
+  },
+  "issues": [
+    "inventory.jsonl:5: no matching sender in capture.",
+    "payment.jsonl:5: no matching sender in capture.",
+    "inventory.jsonl:5: missing durable dispatch record for this attempt.",
+    "inventory.jsonl:8: missing durable dispatch record for this attempt.",
+    "inventory.jsonl:9: missing durable dispatch record for this attempt.",
+    "payment.jsonl:5: missing durable dispatch record for this attempt.",
+    "payment.jsonl:8: missing durable dispatch record for this attempt.",
+    "payment.jsonl:9: missing durable dispatch record for this attempt.",
+    "order.jsonl:7: transaction end unobserved. Commit outcome is unknown.",
+    "No observed creation commit.",
+    "Observed fault occurrences differ from the capture manifest.",
+    "capture does not attest to the required log coverage"
+  ],
+  "ambiguities": [],
+  "contradictions": [],
+  "auxiliary": [
+    {
+      "ref": "inventory.jsonl:1",
+      "service": "inventory",
+      "process_id": "98ef2d1f-8eb1-4855-be88-32f34f7ba00a",
+      "action_id": "inventory.process.start",
+      "event": "process_started",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {
+        "start": 1
+      },
+      "scenario": "v8-f3-commit",
+      "variant": "V8"
+    },
+    {
+      "ref": "inventory.jsonl:2",
+      "service": "inventory",
+      "process_id": "98ef2d1f-8eb1-4855-be88-32f34f7ba00a",
+      "action_id": "inventory.stock.seed.commit.begin",
+      "event": "transaction_started",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-f3-commit",
+      "variant": "V8"
+    },
+    {
+      "ref": "inventory.jsonl:3",
+      "service": "inventory",
+      "process_id": "98ef2d1f-8eb1-4855-be88-32f34f7ba00a",
+      "action_id": "inventory.stock.seed.commit",
+      "event": "transaction_committed",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {
+        "sku": "book",
+        "available": 10
+      },
+      "scenario": "v8-f3-commit",
+      "variant": "V8"
+    },
+    {
+      "ref": "inventory.jsonl:4",
+      "service": "inventory",
+      "process_id": "98ef2d1f-8eb1-4855-be88-32f34f7ba00a",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-f3-commit",
+      "variant": "V8"
+    },
+    {
+      "ref": "inventory.jsonl:6",
+      "service": "inventory",
+      "process_id": "98ef2d1f-8eb1-4855-be88-32f34f7ba00a",
+      "action_id": "inventory.reserve.commit.begin",
+      "event": "transaction_started",
+      "saga_id": "2c421243-4ac1-4f18-8818-2409da4246d2",
+      "order_id": "4b09e040-8bae-4f3e-bd75-e04c14cb0071",
+      "operation_id": "2c421243-4ac1-4f18-8818-2409da4246d2:reserve",
+      "attempt_id": "8b6a30ab-efd1-474a-b847-0c0b3a4fad6f",
+      "request_id": "d2a69957-11a4-4c75-b4ae-7537d9b9a89c",
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-f3-commit",
+      "variant": "V8"
+    },
+    {
+      "ref": "inventory.jsonl:10",
+      "service": "inventory",
+      "process_id": "98ef2d1f-8eb1-4855-be88-32f34f7ba00a",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-f3-commit",
+      "variant": "V8"
+    },
+    {
+      "ref": "inventory.jsonl:11",
+      "service": "inventory",
+      "process_id": "98ef2d1f-8eb1-4855-be88-32f34f7ba00a",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-f3-commit",
+      "variant": "V8"
+    },
+    {
+      "ref": "inventory.jsonl:12",
+      "service": "inventory",
+      "process_id": "98ef2d1f-8eb1-4855-be88-32f34f7ba00a",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-f3-commit",
+      "variant": "V8"
+    },
+    {
+      "ref": "inventory.jsonl:13",
+      "service": "inventory",
+      "process_id": "98ef2d1f-8eb1-4855-be88-32f34f7ba00a",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-f3-commit",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:1",
+      "service": "order",
+      "process_id": "7d54a111-bf84-44c5-8fec-6059fc72f007",
+      "action_id": "order.process.start",
+      "event": "process_started",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {
+        "start": 1
+      },
+      "scenario": "v8-f3-commit",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:2",
+      "service": "order",
+      "process_id": "7d54a111-bf84-44c5-8fec-6059fc72f007",
+      "action_id": "outbox.pending.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-f3-commit",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:3",
+      "service": "order",
+      "process_id": "7d54a111-bf84-44c5-8fec-6059fc72f007",
+      "action_id": "outbox.pending.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-f3-commit",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:4",
+      "service": "order",
+      "process_id": "7d54a111-bf84-44c5-8fec-6059fc72f007",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-f3-commit",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:5",
+      "service": "order",
+      "process_id": "7d54a111-bf84-44c5-8fec-6059fc72f007",
+      "action_id": "outbox.pending.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-f3-commit",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:6",
+      "service": "order",
+      "process_id": "7d54a111-bf84-44c5-8fec-6059fc72f007",
+      "action_id": "order.create.receive",
+      "event": "request_received",
+      "saga_id": "2c421243-4ac1-4f18-8818-2409da4246d2",
+      "order_id": "4b09e040-8bae-4f3e-bd75-e04c14cb0071",
+      "operation_id": "2c421243-4ac1-4f18-8818-2409da4246d2:create",
+      "attempt_id": "0b626cc8-d4f0-40c7-9d5c-c0075813e72d",
+      "request_id": "c37e940f-81f9-4842-a68f-8494a5bdba69",
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-f3-commit",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:7",
+      "service": "order",
+      "process_id": "7d54a111-bf84-44c5-8fec-6059fc72f007",
+      "action_id": "order.create.commit.begin",
+      "event": "transaction_started",
+      "saga_id": "2c421243-4ac1-4f18-8818-2409da4246d2",
+      "order_id": "4b09e040-8bae-4f3e-bd75-e04c14cb0071",
+      "operation_id": "2c421243-4ac1-4f18-8818-2409da4246d2:create",
+      "attempt_id": "0b626cc8-d4f0-40c7-9d5c-c0075813e72d",
+      "request_id": "c37e940f-81f9-4842-a68f-8494a5bdba69",
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-f3-commit",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:8",
+      "service": "order",
+      "process_id": "7d54a111-bf84-44c5-8fec-6059fc72f007",
+      "action_id": "outbox.intent.persist",
+      "event": "intent_written",
+      "saga_id": "2c421243-4ac1-4f18-8818-2409da4246d2",
+      "order_id": "4b09e040-8bae-4f3e-bd75-e04c14cb0071",
+      "operation_id": "2c421243-4ac1-4f18-8818-2409da4246d2:reserve",
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {
+        "step": "reserve",
+        "status": "READY"
+      },
+      "scenario": "v8-f3-commit",
+      "variant": "V8"
+    },
+    {
+      "ref": "payment.jsonl:1",
+      "service": "payment",
+      "process_id": "0a6975bc-fe16-417c-90e7-08571bd77e29",
+      "action_id": "payment.process.start",
+      "event": "process_started",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {
+        "start": 1
+      },
+      "scenario": "v8-f3-commit",
+      "variant": "V8"
+    },
+    {
+      "ref": "payment.jsonl:2",
+      "service": "payment",
+      "process_id": "0a6975bc-fe16-417c-90e7-08571bd77e29",
+      "action_id": "payment.account.seed.commit.begin",
+      "event": "transaction_started",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-f3-commit",
+      "variant": "V8"
+    },
+    {
+      "ref": "payment.jsonl:3",
+      "service": "payment",
+      "process_id": "0a6975bc-fe16-417c-90e7-08571bd77e29",
+      "action_id": "payment.account.seed.commit",
+      "event": "transaction_committed",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {
+        "account_id": "alice",
+        "balance": 10000
+      },
+      "scenario": "v8-f3-commit",
+      "variant": "V8"
+    },
+    {
+      "ref": "payment.jsonl:4",
+      "service": "payment",
+      "process_id": "0a6975bc-fe16-417c-90e7-08571bd77e29",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-f3-commit",
+      "variant": "V8"
+    },
+    {
+      "ref": "payment.jsonl:6",
+      "service": "payment",
+      "process_id": "0a6975bc-fe16-417c-90e7-08571bd77e29",
+      "action_id": "payment.charge.commit.begin",
+      "event": "transaction_started",
+      "saga_id": "2c421243-4ac1-4f18-8818-2409da4246d2",
+      "order_id": "4b09e040-8bae-4f3e-bd75-e04c14cb0071",
+      "operation_id": "2c421243-4ac1-4f18-8818-2409da4246d2:charge",
+      "attempt_id": "e5017da3-7b6d-4033-82b0-71c19af5a1c3",
+      "request_id": "4fcb4278-4bab-43f2-83eb-52b00344b113",
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-f3-commit",
+      "variant": "V8"
+    },
+    {
+      "ref": "payment.jsonl:10",
+      "service": "payment",
+      "process_id": "0a6975bc-fe16-417c-90e7-08571bd77e29",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-f3-commit",
+      "variant": "V8"
+    },
+    {
+      "ref": "payment.jsonl:11",
+      "service": "payment",
+      "process_id": "0a6975bc-fe16-417c-90e7-08571bd77e29",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-f3-commit",
+      "variant": "V8"
+    },
+    {
+      "ref": "payment.jsonl:12",
+      "service": "payment",
+      "process_id": "0a6975bc-fe16-417c-90e7-08571bd77e29",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-f3-commit",
+      "variant": "V8"
+    },
+    {
+      "ref": "payment.jsonl:13",
+      "service": "payment",
+      "process_id": "0a6975bc-fe16-417c-90e7-08571bd77e29",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-f3-commit",
+      "variant": "V8"
+    }
+  ],
+  "observations": [
+    {
+      "id": "inventory.jsonl:5",
+      "after": [],
+      "action_id": "inventory.reserve.receive",
+      "actions": [
+        "Step_ReceiveReserve"
+      ],
+      "allow_absent_actions": false,
+      "values": {},
+      "events": [
+        {
+          "ref": "inventory.jsonl:5",
+          "service": "inventory",
+          "process_id": "98ef2d1f-8eb1-4855-be88-32f34f7ba00a",
+          "action_id": "inventory.reserve.receive",
+          "event": "request_received",
+          "saga_id": "2c421243-4ac1-4f18-8818-2409da4246d2",
+          "order_id": "4b09e040-8bae-4f3e-bd75-e04c14cb0071",
+          "operation_id": "2c421243-4ac1-4f18-8818-2409da4246d2:reserve",
+          "attempt_id": "8b6a30ab-efd1-474a-b847-0c0b3a4fad6f",
+          "request_id": "d2a69957-11a4-4c75-b4ae-7537d9b9a89c",
+          "response_id": null,
+          "effects": {},
+          "scenario": "v8-f3-commit",
+          "variant": "V8"
+        }
+      ],
+      "candidates": {
+        "Step_ReceiveReserve": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "inventory.reserve.receive",
+              "file": "common/receiver.py",
+              "function": "add_remote_routes.command"
+            }
+          ],
+          "owner": "inventory",
+          "boundary": "receive",
+          "ir_action": "ReceiveReserve",
+          "atomic_group": null,
+          "abstract": false
+        }
+      },
+      "predicates": []
+    },
+    {
+      "id": "payment.jsonl:5",
+      "after": [],
+      "action_id": "payment.charge.receive",
+      "actions": [
+        "Step_ReceiveCharge"
+      ],
+      "allow_absent_actions": false,
+      "values": {},
+      "events": [
+        {
+          "ref": "payment.jsonl:5",
+          "service": "payment",
+          "process_id": "0a6975bc-fe16-417c-90e7-08571bd77e29",
+          "action_id": "payment.charge.receive",
+          "event": "request_received",
+          "saga_id": "2c421243-4ac1-4f18-8818-2409da4246d2",
+          "order_id": "4b09e040-8bae-4f3e-bd75-e04c14cb0071",
+          "operation_id": "2c421243-4ac1-4f18-8818-2409da4246d2:charge",
+          "attempt_id": "e5017da3-7b6d-4033-82b0-71c19af5a1c3",
+          "request_id": "4fcb4278-4bab-43f2-83eb-52b00344b113",
+          "response_id": null,
+          "effects": {},
+          "scenario": "v8-f3-commit",
+          "variant": "V8"
+        }
+      ],
+      "candidates": {
+        "Step_ReceiveCharge": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "payment.charge.receive",
+              "file": "common/receiver.py",
+              "function": "add_remote_routes.command"
+            }
+          ],
+          "owner": "payment",
+          "boundary": "receive",
+          "ir_action": "ReceiveCharge",
+          "atomic_group": null,
+          "abstract": false
+        }
+      },
+      "predicates": []
+    },
+    {
+      "id": "inventory.jsonl:8",
+      "after": [
+        "inventory.jsonl:5"
+      ],
+      "action_id": "inventory.reserve.commit",
+      "actions": [
+        "Step_CommitReserve"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.reserveOutcome": "Accepted",
+        "after.stock": 8,
+        "after.reservation.sku": "book",
+        "after.reservation.quantity": 2,
+        "after.reserveReceipt": "Accepted",
+        "after.releaseOperationId": ""
+      },
+      "events": [
+        {
+          "ref": "inventory.jsonl:8",
+          "service": "inventory",
+          "process_id": "98ef2d1f-8eb1-4855-be88-32f34f7ba00a",
+          "action_id": "inventory.reserve.commit",
+          "event": "transaction_committed",
+          "saga_id": "2c421243-4ac1-4f18-8818-2409da4246d2",
+          "order_id": "4b09e040-8bae-4f3e-bd75-e04c14cb0071",
+          "operation_id": "2c421243-4ac1-4f18-8818-2409da4246d2:reserve",
+          "attempt_id": "8b6a30ab-efd1-474a-b847-0c0b3a4fad6f",
+          "request_id": "d2a69957-11a4-4c75-b4ae-7537d9b9a89c",
+          "response_id": null,
+          "effects": {
+            "effect_id": 1,
+            "reservation_status": "ACTIVE",
+            "sku": "book",
+            "quantity": 2,
+            "available": 8,
+            "accepted": true,
+            "reason": null,
+            "receipt": true
+          },
+          "scenario": "v8-f3-commit",
+          "variant": "V8"
+        },
+        {
+          "ref": "inventory.jsonl:7",
+          "service": "inventory",
+          "process_id": "98ef2d1f-8eb1-4855-be88-32f34f7ba00a",
+          "action_id": "inventory.reserve.effect",
+          "event": "effect_written",
+          "saga_id": "2c421243-4ac1-4f18-8818-2409da4246d2",
+          "order_id": "4b09e040-8bae-4f3e-bd75-e04c14cb0071",
+          "operation_id": "2c421243-4ac1-4f18-8818-2409da4246d2:reserve",
+          "attempt_id": "8b6a30ab-efd1-474a-b847-0c0b3a4fad6f",
+          "request_id": "d2a69957-11a4-4c75-b4ae-7537d9b9a89c",
+          "response_id": null,
+          "effects": {
+            "effect_id": 1,
+            "reservation_status": "ACTIVE",
+            "sku": "book",
+            "quantity": 2,
+            "available": 8
+          },
+          "scenario": "v8-f3-commit",
+          "variant": "V8"
+        }
+      ],
+      "candidates": {
+        "Step_CommitReserve": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "inventory.reserve.commit",
+              "file": "services/inventory/repository.py",
+              "function": "Inventory.apply"
+            },
+            {
+              "action_id": "inventory.reserve.commit",
+              "file": "common/runtime.py",
+              "function": "Trial.transaction"
+            },
+            {
+              "action_id": "inventory.reserve.effect",
+              "file": "services/inventory/repository.py",
+              "function": "Inventory.reserve"
+            },
+            {
+              "action_id": "inventory.reserve.effect",
+              "file": "services/inventory/repository.py",
+              "function": "Inventory.apply"
+            }
+          ],
+          "owner": "inventory",
+          "boundary": "command_commit",
+          "ir_action": "CommitReserve",
+          "atomic_group": "I1",
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "reserveOutcome' = \"Accepted\"",
+        "stock' = 8",
+        "reservation'.sku = \"book\"",
+        "reservation'.quantity = 2",
+        "reserveReceipt' = \"Accepted\"",
+        "releaseOperationId' = \"\""
+      ]
+    },
+    {
+      "id": "payment.jsonl:8",
+      "after": [
+        "payment.jsonl:5"
+      ],
+      "action_id": "payment.charge.commit",
+      "actions": [
+        "Step_CommitCharge"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.chargeOutcome": "Accepted",
+        "after.balance": 9000,
+        "after.charges.last.effectId": 1,
+        "after.charges.last.account": "alice",
+        "after.charges.last.amount": 1000,
+        "after.chargeReceipt": "Accepted"
+      },
+      "events": [
+        {
+          "ref": "payment.jsonl:8",
+          "service": "payment",
+          "process_id": "0a6975bc-fe16-417c-90e7-08571bd77e29",
+          "action_id": "payment.charge.commit",
+          "event": "transaction_committed",
+          "saga_id": "2c421243-4ac1-4f18-8818-2409da4246d2",
+          "order_id": "4b09e040-8bae-4f3e-bd75-e04c14cb0071",
+          "operation_id": "2c421243-4ac1-4f18-8818-2409da4246d2:charge",
+          "attempt_id": "e5017da3-7b6d-4033-82b0-71c19af5a1c3",
+          "request_id": "4fcb4278-4bab-43f2-83eb-52b00344b113",
+          "response_id": null,
+          "effects": {
+            "effect_id": 1,
+            "payment_status": "PAID",
+            "account_id": "alice",
+            "amount": 1000,
+            "balance": 9000,
+            "accepted": true,
+            "reason": null,
+            "receipt": true
+          },
+          "scenario": "v8-f3-commit",
+          "variant": "V8"
+        },
+        {
+          "ref": "payment.jsonl:7",
+          "service": "payment",
+          "process_id": "0a6975bc-fe16-417c-90e7-08571bd77e29",
+          "action_id": "payment.charge.effect",
+          "event": "effect_written",
+          "saga_id": "2c421243-4ac1-4f18-8818-2409da4246d2",
+          "order_id": "4b09e040-8bae-4f3e-bd75-e04c14cb0071",
+          "operation_id": "2c421243-4ac1-4f18-8818-2409da4246d2:charge",
+          "attempt_id": "e5017da3-7b6d-4033-82b0-71c19af5a1c3",
+          "request_id": "4fcb4278-4bab-43f2-83eb-52b00344b113",
+          "response_id": null,
+          "effects": {
+            "effect_id": 1,
+            "payment_status": "PAID",
+            "account_id": "alice",
+            "amount": 1000,
+            "balance": 9000
+          },
+          "scenario": "v8-f3-commit",
+          "variant": "V8"
+        }
+      ],
+      "candidates": {
+        "Step_CommitCharge": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "payment.charge.commit",
+              "file": "services/payment/repository.py",
+              "function": "Payment.apply"
+            },
+            {
+              "action_id": "payment.charge.commit",
+              "file": "common/runtime.py",
+              "function": "Trial.transaction"
+            },
+            {
+              "action_id": "payment.charge.effect",
+              "file": "services/payment/repository.py",
+              "function": "Payment.charge"
+            },
+            {
+              "action_id": "payment.charge.effect",
+              "file": "services/payment/repository.py",
+              "function": "Payment.apply"
+            }
+          ],
+          "owner": "payment",
+          "boundary": "command_commit",
+          "ir_action": "CommitCharge",
+          "atomic_group": "P1",
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "chargeOutcome' = \"Accepted\"",
+        "balance' = 9000",
+        "IF Len(charges') > 0 THEN charges'[Len(charges')].effectId = 1 ELSE FALSE",
+        "IF Len(charges') > 0 THEN charges'[Len(charges')].account = \"alice\" ELSE FALSE",
+        "IF Len(charges') > 0 THEN charges'[Len(charges')].amount = 1000 ELSE FALSE",
+        "chargeReceipt' = \"Accepted\""
+      ]
+    },
+    {
+      "id": "inventory.jsonl:9",
+      "after": [
+        "inventory.jsonl:5",
+        "inventory.jsonl:8"
+      ],
+      "action_id": "inventory.reserve.response",
+      "actions": [
+        "Step_SendReserveResponse"
+      ],
+      "allow_absent_actions": false,
+      "values": {},
+      "events": [
+        {
+          "ref": "inventory.jsonl:9",
+          "service": "inventory",
+          "process_id": "98ef2d1f-8eb1-4855-be88-32f34f7ba00a",
+          "action_id": "inventory.reserve.response",
+          "event": "response_sending",
+          "saga_id": "2c421243-4ac1-4f18-8818-2409da4246d2",
+          "order_id": "4b09e040-8bae-4f3e-bd75-e04c14cb0071",
+          "operation_id": "2c421243-4ac1-4f18-8818-2409da4246d2:reserve",
+          "attempt_id": "8b6a30ab-efd1-474a-b847-0c0b3a4fad6f",
+          "request_id": "d2a69957-11a4-4c75-b4ae-7537d9b9a89c",
+          "response_id": "082e8f50-7023-4942-b78d-3b0db3d4f5e1",
+          "effects": {
+            "known": true
+          },
+          "scenario": "v8-f3-commit",
+          "variant": "V8"
+        }
+      ],
+      "candidates": {
+        "Step_SendReserveResponse": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "inventory.reserve.before_response",
+              "file": "common/receiver.py",
+              "function": "send_outcome"
+            },
+            {
+              "action_id": "inventory.reserve.response",
+              "file": "common/receiver.py",
+              "function": "send_outcome"
+            }
+          ],
+          "owner": "inventory",
+          "boundary": "reply",
+          "ir_action": "SendReserveResponse",
+          "atomic_group": null,
+          "abstract": false
+        }
+      },
+      "predicates": []
+    },
+    {
+      "id": "payment.jsonl:9",
+      "after": [
+        "payment.jsonl:5",
+        "payment.jsonl:8"
+      ],
+      "action_id": "payment.charge.response",
+      "actions": [
+        "Step_SendChargeResponse"
+      ],
+      "allow_absent_actions": false,
+      "values": {},
+      "events": [
+        {
+          "ref": "payment.jsonl:9",
+          "service": "payment",
+          "process_id": "0a6975bc-fe16-417c-90e7-08571bd77e29",
+          "action_id": "payment.charge.response",
+          "event": "response_sending",
+          "saga_id": "2c421243-4ac1-4f18-8818-2409da4246d2",
+          "order_id": "4b09e040-8bae-4f3e-bd75-e04c14cb0071",
+          "operation_id": "2c421243-4ac1-4f18-8818-2409da4246d2:charge",
+          "attempt_id": "e5017da3-7b6d-4033-82b0-71c19af5a1c3",
+          "request_id": "4fcb4278-4bab-43f2-83eb-52b00344b113",
+          "response_id": "210a16de-4e2f-4b08-a67f-0790fc01235c",
+          "effects": {
+            "known": true
+          },
+          "scenario": "v8-f3-commit",
+          "variant": "V8"
+        }
+      ],
+      "candidates": {
+        "Step_SendChargeResponse": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "payment.charge.before_response",
+              "file": "common/receiver.py",
+              "function": "send_outcome"
+            },
+            {
+              "action_id": "payment.charge.response",
+              "file": "common/receiver.py",
+              "function": "send_outcome"
+            }
+          ],
+          "owner": "payment",
+          "boundary": "reply",
+          "ir_action": "SendChargeResponse",
+          "atomic_group": null,
+          "abstract": false
+        }
+      },
+      "predicates": []
+    }
+  ],
+  "path": [],
+  "conflict": null,
+  "business": {
+    "observed": {
+      "status": "unavailable"
+    },
+    "witness": {
+      "status": "unavailable"
+    }
+  },
+  "search": {
+    "timeoutSeconds": 90,
+    "maxObservations": 300,
+    "runs": [],
+    "seconds": 0.0
+  }
+}

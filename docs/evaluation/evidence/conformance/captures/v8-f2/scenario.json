@@ -1,0 +1,11 @@
+{
+  "scenario": "v8-f2",
+  "variant": "V8",
+  "faults": [
+    {
+      "action": "payment.charge.commit",
+      "type": "drop_response",
+      "occurrence": 1
+    }
+  ]
+}

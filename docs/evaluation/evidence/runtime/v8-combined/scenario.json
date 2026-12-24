@@ -1,0 +1,26 @@
+{
+  "scenario": "v8-combined",
+  "variant": "V8",
+  "faults": [
+    {
+      "action": "order.create.commit.after_commit",
+      "type": "crash",
+      "occurrence": 1
+    },
+    {
+      "action": "order.inventory.send",
+      "type": "drop_request",
+      "occurrence": 1
+    },
+    {
+      "action": "order.payment.send",
+      "type": "drop_request",
+      "occurrence": 1
+    },
+    {
+      "action": "payment.charge.commit",
+      "type": "drop_response",
+      "occurrence": 1
+    }
+  ]
+}

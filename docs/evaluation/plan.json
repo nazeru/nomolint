@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "baselineCommit": "ac44e8f37af212cf73575cd15627601075702037",
+  "measurements": {
+    "repetitions": 3,
+    "repeatSafety": ["V8NoFault","V8RequestLoss","V8ResponseLoss","V8CreationCrash","V8Combined","V8Compensate","V8RefundLoss","V8ReleaseLoss","V2RequestLoss","V3ResponseLoss","V4CreationCrash","V6ResponseLoss","V7Compensate"],
+    "repeatProgress": ["V8NoFault","V8Combined","V2RequestLoss","V4CreationCrash"],
+    "secondsPerTlcProcess": 90,
+    "workers": 1,
+    "modes": ["safety", "work", "live"]
+  },
+  "order": [
+    {"case":"V8NoFault","variant":"V8","plan":"NoFault","witness":"Happy","basis":"Атомарное создание, доставка и успешные локальные транзакции"},
+    {"case":"V8RequestLoss","variant":"V8","plan":"RequestLoss","witness":"RequestRecovery","basis":"READY остаётся доступным после таймаута"},
+    {"case":"V8ResponseLoss","variant":"V8","plan":"ResponseLoss","witness":"Recovery","basis":"Повтор ChargePayment читает сохранённую квитанцию"},
+    {"case":"V8CreationCrash","variant":"V8","plan":"CreationCrash","witness":"CrashRecovery","basis":"Заказ и намерение выживают вместе после перезапуска"},
+    {"case":"V8ResponseCrash","variant":"V8","plan":"ResponseCrash","witness":"CrashReplay","basis":"Утрата сырого ответа не удаляет READY и квитанцию"},
+    {"case":"V8Combined","variant":"V8","plan":"Combined","witness":"AllFaults","basis":"Восстановление из outbox и дедупликация работают при совместном бюджете"},
+    {"case":"V8Compensate","variant":"V8","plan":"NoFault","reject":true,"witness":"Compensated","basis":"Отклонение подтверждения запускает возврат и освобождение"},
+    {"case":"V8RefundLoss","variant":"V8","plan":"RefundLoss","reject":true,"witness":"CompensationRecovery","basis":"Повтор возврата читает сохранённую квитанцию"},
+    {"case":"V8ReleaseLoss","variant":"V8","plan":"ReleaseLoss","reject":true,"witness":"CompensationRecovery","basis":"Повтор освобождения читает сохранённую квитанцию"},
+    {"case":"V8ResponseCrashReject","variant":"V8","plan":"ResponseCrash","reject":true,"witness":"Compensated","basis":"Повтор после перезапуска использует квитанцию; отклонение подтверждения ведёт к компенсации. Свидетель Compensated не требует инъекции F3"},
+    {"case":"V2NoFault","variant":"V2","plan":"NoFault","witness":"Happy","basis":"Однократной отправки достаточно при доставке"},
+    {"case":"V2RequestLoss","variant":"V2","plan":"RequestLoss","lostWork":true,"basis":"CLAIMED записывается перед отправкой и исключает повторную выборку"},
+    {"case":"V3NoFault","variant":"V3","plan":"NoFault","witness":"Happy","basis":"Без повтора имеется одно списание"},
+    {"case":"V3ResponseLoss","variant":"V3","plan":"ResponseLoss","violations":["NoDoubleCharge"],"basis":"Повтор выполняет новый debit при прежнем ключе операции"},
+    {"case":"V4NoFault","variant":"V4","plan":"NoFault","witness":"Happy","basis":"Второй commit записывает намерение при штатном завершении создания"},
+    {"case":"V4CreationCrash","variant":"V4","plan":"CreationCrash","lostWork":true,"basis":"Авария между commit сохраняет заказ без outbox"},
+    {"case":"V6NoFault","variant":"V6","plan":"NoFault","witness":"Happy","basis":"Ветка интерпретации таймаута недостижима"},
+    {"case":"V6ResponseLoss","variant":"V6","plan":"ResponseLoss","violations":["CompensationConsistency"],"basis":"Таймаут принимается за отказ после фактического списания"},
+    {"case":"V7Compensate","variant":"V7","plan":"NoFault","reject":true,"violations":["CompensationConsistency"],"basis":"Ветка отклонения переходит сразу к освобождению"},
+    {"case":"V7ReleaseLoss","variant":"V7","plan":"ReleaseLoss","reject":true,"violations":["CompensationConsistency"],"basis":"Освобождение повторится после потери ответа; пропущенный возврат не появится"}
+  ],
+  "comparison": {
+    "cases":["V8NoFault","V3NoFault","V8ResponseLoss","V3ResponseLoss"],
+    "expected":"Совпадение общих safety-результатов, нормализованных размеченных графов и двух трасс после проекции",
+    "basis":"Обе спецификации моделируют прямой путь, один заказ и F2 на ChargePayment"
+  },
+  "license": {
+    "ReplayAckLoss":"Сохранённое решение обеспечивает одно выделение и выдачу доступа после F2",
+    "RepeatAckLoss":"Повтор без сохранённого решения нарушает UniqueSeat после F2",
+    "ReplayF1F3":"Переиспользуется контроль из test_independent_rules_without_outbox. Ожидается выдача доступа после расхода обоих бюджетов, одно выделение и выполнение Live01"
+  },
+  "diagnostics": {
+    "V2RequestLoss":"Потеря доступной работы. O2 в Orders.prepare_dispatch помечает задачу CLAIMED до F1, после таймаута worker не имеет новой работы.",
+    "V3ResponseLoss":"Safety INV-03. P1 в Payment.apply повторно вызывает debit того же operationId после F2; два эффекта и баланс 8000.",
+    "V4CreationCrash":"Потеря доступной работы. Orders.create фиксирует O1a, F3 обрывает до O1b; после Restart заказ PENDING и намерение ABSENT.",
+    "V6ResponseLoss":"Safety INV-05. Saga.advance трактует таймаут как отказ, O3 сохраняет ложный результат через Saga.settle; после отмены баланс 9000, возврата нет.",
+    "V7Compensate":"Safety INV-05. O5 в Saga.confirm выбирает RELEASE вместо REFUND, после отмены баланс 9000, возврата нет. Отказ инфраструктуры отсутствует."
+  },
+  "conformance": {
+    "CONFORMANT":["v8-happy","v8-f1","v8-f2","v8-f2-refund","v8-f3-response","v8-f3-commit","v3-double-charge","v6-timeout","v7-compensation","v2-lost-work","v4-lost-work"],
+    "INCONSISTENT":["v3-vs-v8","changed-effect","changed-order","changed-correlation"],
+    "INCONCLUSIVE":["missing-log","ambiguous-commit","incompatible-version","missing-map","search-limit","observation-limit","variant-mismatch"]
+  }
+}

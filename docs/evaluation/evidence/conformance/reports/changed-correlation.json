@@ -1,0 +1,2479 @@
+{
+  "verdict": "INCONSISTENT",
+  "model": {
+    "case": "V8NoFault",
+    "variant": "V8",
+    "plan": "NoFault",
+    "inputs": {
+      "initialStock": 10,
+      "initialBalance": 10000,
+      "rejectConfirmation": false
+    },
+    "policies": {
+      "idempotentCharge": true,
+      "assumeTimeoutFailed": false,
+      "refundOnRejection": true,
+      "atomicCreation": true,
+      "claimOnce": false
+    },
+    "module": "GeneratedNoFault",
+    "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+    "faultRules": []
+  },
+  "run": {
+    "id": "3bf3e074-d958-4468-8526-280316a2bdf3:changed-correlation",
+    "saga": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+    "implementation": "V8",
+    "provenance": {
+      "kind": "modified",
+      "files": {
+        "observations.json": "eb2085503b5089a8b2c68be03009635f618a9c105706830c6e72ed2cc4fa47b6",
+        "inventory.jsonl": "23e39b4d7dd2f1f4dba89c8de08ed14462b16136d00f71ac8723a6fe81ac5f3c",
+        "order.jsonl": "14f3d8f3be5b7d04d6323cf592e066540f3ad1bcc7c974297990b72d81e97416",
+        "payment.jsonl": "14edbaed1631158ccbdea7b5d2579c256c9869e1b20865380cb4b21ba1698b49"
+      },
+      "scenario": {
+        "scenario": "v8-happy",
+        "variant": "V8",
+        "faults": []
+      }
+    }
+  },
+  "issues": [],
+  "ambiguities": [],
+  "contradictions": [
+    {
+      "issue": "message correlation does not match sender",
+      "events": [
+        "payment.jsonl:12",
+        "order.jsonl:31"
+      ]
+    }
+  ],
+  "auxiliary": [
+    {
+      "ref": "inventory.jsonl:1",
+      "service": "inventory",
+      "process_id": "36852196-94a3-4f07-83b0-7d316b28ee5b",
+      "action_id": "inventory.process.start",
+      "event": "process_started",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {
+        "start": 1
+      },
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "inventory.jsonl:2",
+      "service": "inventory",
+      "process_id": "36852196-94a3-4f07-83b0-7d316b28ee5b",
+      "action_id": "inventory.stock.seed.commit.begin",
+      "event": "transaction_started",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "inventory.jsonl:3",
+      "service": "inventory",
+      "process_id": "36852196-94a3-4f07-83b0-7d316b28ee5b",
+      "action_id": "inventory.stock.seed.commit",
+      "event": "transaction_committed",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {
+        "sku": "book",
+        "available": 10
+      },
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "inventory.jsonl:4",
+      "service": "inventory",
+      "process_id": "36852196-94a3-4f07-83b0-7d316b28ee5b",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "inventory.jsonl:5",
+      "service": "inventory",
+      "process_id": "36852196-94a3-4f07-83b0-7d316b28ee5b",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "inventory.jsonl:6",
+      "service": "inventory",
+      "process_id": "36852196-94a3-4f07-83b0-7d316b28ee5b",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "inventory.jsonl:8",
+      "service": "inventory",
+      "process_id": "36852196-94a3-4f07-83b0-7d316b28ee5b",
+      "action_id": "inventory.reserve.commit.begin",
+      "event": "transaction_started",
+      "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+      "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+      "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:reserve",
+      "attempt_id": "238f7ffe-cbd2-44b2-850c-cc457743bf2d",
+      "request_id": "245b11c2-e8fc-4799-9cb9-02b2aa0de5d5",
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "inventory.jsonl:12",
+      "service": "inventory",
+      "process_id": "36852196-94a3-4f07-83b0-7d316b28ee5b",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "inventory.jsonl:13",
+      "service": "inventory",
+      "process_id": "36852196-94a3-4f07-83b0-7d316b28ee5b",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "inventory.jsonl:14",
+      "service": "inventory",
+      "process_id": "36852196-94a3-4f07-83b0-7d316b28ee5b",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "inventory.jsonl:15",
+      "service": "inventory",
+      "process_id": "36852196-94a3-4f07-83b0-7d316b28ee5b",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "inventory.jsonl:16",
+      "service": "inventory",
+      "process_id": "36852196-94a3-4f07-83b0-7d316b28ee5b",
+      "action_id": "inventory.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:1",
+      "service": "order",
+      "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+      "action_id": "order.process.start",
+      "event": "process_started",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {
+        "start": 1
+      },
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:2",
+      "service": "order",
+      "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+      "action_id": "outbox.pending.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:3",
+      "service": "order",
+      "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+      "action_id": "outbox.pending.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:4",
+      "service": "order",
+      "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:5",
+      "service": "order",
+      "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+      "action_id": "outbox.pending.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:6",
+      "service": "order",
+      "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+      "action_id": "order.create.receive",
+      "event": "request_received",
+      "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+      "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+      "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:create",
+      "attempt_id": "ac55b10e-f5e9-4d9c-b7c5-9ed92eceae9f",
+      "request_id": "6ed04294-d689-4b10-a0c9-b2ffd8ab07d9",
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:7",
+      "service": "order",
+      "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+      "action_id": "order.create.commit.begin",
+      "event": "transaction_started",
+      "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+      "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+      "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:create",
+      "attempt_id": "ac55b10e-f5e9-4d9c-b7c5-9ed92eceae9f",
+      "request_id": "6ed04294-d689-4b10-a0c9-b2ffd8ab07d9",
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:10",
+      "service": "order",
+      "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+      "action_id": "order.order.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:11",
+      "service": "order",
+      "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+      "action_id": "order.create.response",
+      "event": "response_sending",
+      "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+      "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+      "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:create",
+      "attempt_id": "ac55b10e-f5e9-4d9c-b7c5-9ed92eceae9f",
+      "request_id": "6ed04294-d689-4b10-a0c9-b2ffd8ab07d9",
+      "response_id": "c667f61c-2845-4be6-b517-4b408b3f3d65",
+      "effects": {
+        "status": 202
+      },
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:12",
+      "service": "order",
+      "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:13",
+      "service": "order",
+      "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+      "action_id": "outbox.pending.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:15",
+      "service": "order",
+      "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+      "action_id": "order.dispatch.commit.begin",
+      "event": "transaction_started",
+      "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+      "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+      "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:reserve",
+      "attempt_id": "238f7ffe-cbd2-44b2-850c-cc457743bf2d",
+      "request_id": "245b11c2-e8fc-4799-9cb9-02b2aa0de5d5",
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:19",
+      "service": "order",
+      "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:21",
+      "service": "order",
+      "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+      "action_id": "order.reserve.result.commit.begin",
+      "event": "transaction_started",
+      "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+      "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+      "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:reserve",
+      "attempt_id": "238f7ffe-cbd2-44b2-850c-cc457743bf2d",
+      "request_id": "245b11c2-e8fc-4799-9cb9-02b2aa0de5d5",
+      "response_id": "c0b67e03-b568-4011-abbc-78965d7d4000",
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:24",
+      "service": "order",
+      "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:25",
+      "service": "order",
+      "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+      "action_id": "outbox.pending.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:27",
+      "service": "order",
+      "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+      "action_id": "order.dispatch.commit.begin",
+      "event": "transaction_started",
+      "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+      "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+      "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:charge",
+      "attempt_id": "93c5e298-3e86-464d-97fa-577f53a02c68",
+      "request_id": "028d5744-2586-42e3-a9bd-15018677d585",
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:32",
+      "service": "order",
+      "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+      "action_id": "order.charge.result.commit.begin",
+      "event": "transaction_started",
+      "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+      "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+      "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:charge",
+      "attempt_id": "93c5e298-3e86-464d-97fa-577f53a02c68",
+      "request_id": "028d5744-2586-42e3-a9bd-15018677d585",
+      "response_id": "f4aa85fb-fed3-4ad6-9d36-31b42cbcf572",
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:34",
+      "service": "order",
+      "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:35",
+      "service": "order",
+      "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:36",
+      "service": "order",
+      "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+      "action_id": "outbox.pending.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:37",
+      "service": "order",
+      "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+      "action_id": "order.recovery.resume",
+      "event": "recovery_attempt",
+      "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+      "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+      "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:confirm",
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {
+        "phase": "confirm",
+        "strategy": "outbox"
+      },
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:38",
+      "service": "order",
+      "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+      "action_id": "order.confirm.commit.begin",
+      "event": "transaction_started",
+      "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+      "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+      "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:confirm",
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:40",
+      "service": "order",
+      "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+      "action_id": "outbox.pending.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:41",
+      "service": "order",
+      "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:42",
+      "service": "order",
+      "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+      "action_id": "outbox.pending.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:43",
+      "service": "order",
+      "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+      "action_id": "outbox.pending.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:44",
+      "service": "order",
+      "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+      "action_id": "order.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "order.jsonl:45",
+      "service": "order",
+      "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+      "action_id": "outbox.pending.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "payment.jsonl:1",
+      "service": "payment",
+      "process_id": "85bf7a66-ac5c-407f-ad1a-02c1289d4564",
+      "action_id": "payment.process.start",
+      "event": "process_started",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {
+        "start": 1
+      },
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "payment.jsonl:2",
+      "service": "payment",
+      "process_id": "85bf7a66-ac5c-407f-ad1a-02c1289d4564",
+      "action_id": "payment.account.seed.commit.begin",
+      "event": "transaction_started",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "payment.jsonl:3",
+      "service": "payment",
+      "process_id": "85bf7a66-ac5c-407f-ad1a-02c1289d4564",
+      "action_id": "payment.account.seed.commit",
+      "event": "transaction_committed",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {
+        "account_id": "alice",
+        "balance": 10000
+      },
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "payment.jsonl:4",
+      "service": "payment",
+      "process_id": "85bf7a66-ac5c-407f-ad1a-02c1289d4564",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "payment.jsonl:5",
+      "service": "payment",
+      "process_id": "85bf7a66-ac5c-407f-ad1a-02c1289d4564",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "payment.jsonl:6",
+      "service": "payment",
+      "process_id": "85bf7a66-ac5c-407f-ad1a-02c1289d4564",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "payment.jsonl:7",
+      "service": "payment",
+      "process_id": "85bf7a66-ac5c-407f-ad1a-02c1289d4564",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "payment.jsonl:9",
+      "service": "payment",
+      "process_id": "85bf7a66-ac5c-407f-ad1a-02c1289d4564",
+      "action_id": "payment.charge.commit.begin",
+      "event": "transaction_started",
+      "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+      "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+      "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:charge",
+      "attempt_id": "93c5e298-3e86-464d-97fa-577f53a02c68",
+      "request_id": "028d5744-2586-42e3-a9bd-15018677d585",
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "payment.jsonl:13",
+      "service": "payment",
+      "process_id": "85bf7a66-ac5c-407f-ad1a-02c1289d4564",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "payment.jsonl:14",
+      "service": "payment",
+      "process_id": "85bf7a66-ac5c-407f-ad1a-02c1289d4564",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "payment.jsonl:15",
+      "service": "payment",
+      "process_id": "85bf7a66-ac5c-407f-ad1a-02c1289d4564",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    },
+    {
+      "ref": "payment.jsonl:16",
+      "service": "payment",
+      "process_id": "85bf7a66-ac5c-407f-ad1a-02c1289d4564",
+      "action_id": "payment.state.read",
+      "event": "local_read",
+      "saga_id": null,
+      "order_id": null,
+      "operation_id": null,
+      "attempt_id": null,
+      "request_id": null,
+      "response_id": null,
+      "effects": {},
+      "scenario": "v8-happy",
+      "variant": "V8"
+    }
+  ],
+  "observations": [
+    {
+      "id": "order.jsonl:9",
+      "after": [],
+      "action_id": "order.create.commit",
+      "actions": [
+        "Step_CreateOrder",
+        "Step_CreateWithoutIntent"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.status": "PENDING",
+        "after.phase": "reserve",
+        "after.reserveIntent": "READY",
+        "before.reserveIntent": "ABSENT"
+      },
+      "events": [
+        {
+          "ref": "order.jsonl:9",
+          "service": "order",
+          "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+          "action_id": "order.create.commit",
+          "event": "transaction_committed",
+          "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+          "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+          "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:create",
+          "attempt_id": "ac55b10e-f5e9-4d9c-b7c5-9ed92eceae9f",
+          "request_id": "6ed04294-d689-4b10-a0c9-b2ffd8ab07d9",
+          "response_id": null,
+          "effects": {
+            "status": "PENDING",
+            "phase": "reserve"
+          },
+          "scenario": "v8-happy",
+          "variant": "V8"
+        },
+        {
+          "ref": "order.jsonl:8",
+          "service": "order",
+          "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+          "action_id": "outbox.intent.persist",
+          "event": "intent_written",
+          "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+          "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+          "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:reserve",
+          "attempt_id": null,
+          "request_id": null,
+          "response_id": null,
+          "effects": {
+            "step": "reserve",
+            "status": "READY"
+          },
+          "scenario": "v8-happy",
+          "variant": "V8"
+        }
+      ],
+      "candidates": {
+        "Step_CreateOrder": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.create.commit",
+              "file": "services/order/repository.py",
+              "function": "Orders.create"
+            },
+            {
+              "action_id": "outbox.intent.persist",
+              "file": "services/order/outbox.py",
+              "function": "persist"
+            }
+          ],
+          "owner": "order",
+          "boundary": "commit",
+          "ir_action": "CreateOrder",
+          "atomic_group": "O1",
+          "abstract": false
+        },
+        "Step_CreateWithoutIntent": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "order.create.commit",
+              "file": "services/order/repository.py",
+              "function": "Orders.create"
+            }
+          ],
+          "owner": "order",
+          "boundary": "commit",
+          "ir_action": "CreateWithoutIntent",
+          "atomic_group": "O1a",
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "status' = \"PENDING\"",
+        "phase' = \"reserve\"",
+        "reserveIntent' = \"READY\"",
+        "reserveIntent = \"ABSENT\""
+      ]
+    },
+    {
+      "id": "order.jsonl:14",
+      "after": [
+        "order.jsonl:9"
+      ],
+      "action_id": "order.recovery.resume",
+      "actions": [
+        "Step_SelectIntent",
+        "Step_Retry"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "before.phase": "reserve"
+      },
+      "events": [
+        {
+          "ref": "order.jsonl:14",
+          "service": "order",
+          "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+          "action_id": "order.recovery.resume",
+          "event": "recovery_attempt",
+          "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+          "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+          "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:reserve",
+          "attempt_id": null,
+          "request_id": null,
+          "response_id": null,
+          "effects": {
+            "phase": "reserve",
+            "strategy": "outbox"
+          },
+          "scenario": "v8-happy",
+          "variant": "V8"
+        }
+      ],
+      "candidates": {
+        "Step_SelectIntent": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.recovery.resume",
+              "file": "services/order/recovery.py",
+              "function": "recover"
+            },
+            {
+              "action_id": "outbox.pending.read",
+              "file": "services/order/outbox.py",
+              "function": "pending"
+            },
+            {
+              "action_id": "order.compensation.start",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            }
+          ],
+          "owner": "order",
+          "boundary": "local",
+          "ir_action": "SelectIntent",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "Step_Retry": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.recovery.resume",
+              "file": "services/order/recovery.py",
+              "function": "recover"
+            },
+            {
+              "action_id": "outbox.pending.read",
+              "file": "services/order/outbox.py",
+              "function": "pending"
+            },
+            {
+              "action_id": "order.retry",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            },
+            {
+              "action_id": "order.compensation.start",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            }
+          ],
+          "owner": "order",
+          "boundary": "local",
+          "ir_action": "Retry",
+          "atomic_group": null,
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "phase = \"reserve\""
+      ]
+    },
+    {
+      "id": "order.jsonl:16",
+      "after": [
+        "order.jsonl:14"
+      ],
+      "action_id": "order.dispatch.commit",
+      "actions": [
+        "Step_PrepareDispatch"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.dispatches": 1,
+        "after.attempt.operationId": "saga-1:reserve",
+        "after.attempt.attempt": 1
+      },
+      "events": [
+        {
+          "ref": "order.jsonl:16",
+          "service": "order",
+          "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+          "action_id": "order.dispatch.commit",
+          "event": "transaction_committed",
+          "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+          "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+          "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:reserve",
+          "attempt_id": "238f7ffe-cbd2-44b2-850c-cc457743bf2d",
+          "request_id": "245b11c2-e8fc-4799-9cb9-02b2aa0de5d5",
+          "response_id": null,
+          "effects": {
+            "dispatches": 1
+          },
+          "scenario": "v8-happy",
+          "variant": "V8"
+        }
+      ],
+      "candidates": {
+        "Step_PrepareDispatch": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "order.dispatch.commit",
+              "file": "services/order/repository.py",
+              "function": "Orders.prepare_dispatch"
+            }
+          ],
+          "owner": "order",
+          "boundary": "commit",
+          "ir_action": "PrepareDispatch",
+          "atomic_group": "O2",
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "dispatches' = 1",
+        "attempt'.operationId = \"saga-1:reserve\"",
+        "attempt'.attempt = 1"
+      ]
+    },
+    {
+      "id": "order.jsonl:18",
+      "after": [
+        "order.jsonl:16"
+      ],
+      "action_id": "order.inventory.send",
+      "actions": [
+        "Step_SendRequest"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "before.attempt.operationId": "saga-1:reserve",
+        "before.attempt.attempt": 1
+      },
+      "events": [
+        {
+          "ref": "order.jsonl:18",
+          "service": "order",
+          "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+          "action_id": "order.inventory.send",
+          "event": "request_sending",
+          "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+          "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+          "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:reserve",
+          "attempt_id": "238f7ffe-cbd2-44b2-850c-cc457743bf2d",
+          "request_id": "245b11c2-e8fc-4799-9cb9-02b2aa0de5d5",
+          "response_id": null,
+          "effects": {
+            "method": "POST",
+            "url": "http://127.0.0.1:59619/commands/reserve"
+          },
+          "scenario": "v8-happy",
+          "variant": "V8"
+        },
+        {
+          "ref": "order.jsonl:17",
+          "service": "order",
+          "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+          "action_id": "outbox.dispatch.send",
+          "event": "dispatch_attempt",
+          "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+          "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+          "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:reserve",
+          "attempt_id": "238f7ffe-cbd2-44b2-850c-cc457743bf2d",
+          "request_id": "245b11c2-e8fc-4799-9cb9-02b2aa0de5d5",
+          "response_id": null,
+          "effects": {
+            "step": "reserve"
+          },
+          "scenario": "v8-happy",
+          "variant": "V8"
+        }
+      ],
+      "candidates": {
+        "Step_SendRequest": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "outbox.dispatch.send",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            },
+            {
+              "action_id": "order.inventory.send",
+              "file": "common/transport.py",
+              "function": "Transport.send_command"
+            },
+            {
+              "action_id": "order.payment.send",
+              "file": "common/transport.py",
+              "function": "Transport.send_command"
+            }
+          ],
+          "owner": "order",
+          "boundary": "send",
+          "ir_action": "SendRequest",
+          "atomic_group": null,
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "attempt.operationId = \"saga-1:reserve\"",
+        "attempt.attempt = 1"
+      ]
+    },
+    {
+      "id": "inventory.jsonl:7",
+      "after": [
+        "order.jsonl:18"
+      ],
+      "action_id": "inventory.reserve.receive",
+      "actions": [
+        "Step_ReceiveReserve"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.reserveExchange.operationId": "saga-1:reserve",
+        "after.reserveExchange.attempt": 1
+      },
+      "events": [
+        {
+          "ref": "inventory.jsonl:7",
+          "service": "inventory",
+          "process_id": "36852196-94a3-4f07-83b0-7d316b28ee5b",
+          "action_id": "inventory.reserve.receive",
+          "event": "request_received",
+          "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+          "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+          "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:reserve",
+          "attempt_id": "238f7ffe-cbd2-44b2-850c-cc457743bf2d",
+          "request_id": "245b11c2-e8fc-4799-9cb9-02b2aa0de5d5",
+          "response_id": null,
+          "effects": {},
+          "scenario": "v8-happy",
+          "variant": "V8"
+        }
+      ],
+      "candidates": {
+        "Step_ReceiveReserve": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "inventory.reserve.receive",
+              "file": "common/receiver.py",
+              "function": "add_remote_routes.command"
+            }
+          ],
+          "owner": "inventory",
+          "boundary": "receive",
+          "ir_action": "ReceiveReserve",
+          "atomic_group": null,
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "reserveExchange'.operationId = \"saga-1:reserve\"",
+        "reserveExchange'.attempt = 1"
+      ]
+    },
+    {
+      "id": "inventory.jsonl:10",
+      "after": [
+        "inventory.jsonl:7"
+      ],
+      "action_id": "inventory.reserve.commit",
+      "actions": [
+        "Step_CommitReserve"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "before.reserveExchange.operationId": "saga-1:reserve",
+        "before.reserveExchange.attempt": 1,
+        "after.reserveOutcome": "Accepted",
+        "after.stock": 8,
+        "after.reservation.sku": "book",
+        "after.reservation.quantity": 2,
+        "after.reserveReceipt": "Accepted",
+        "after.releaseOperationId": ""
+      },
+      "events": [
+        {
+          "ref": "inventory.jsonl:10",
+          "service": "inventory",
+          "process_id": "36852196-94a3-4f07-83b0-7d316b28ee5b",
+          "action_id": "inventory.reserve.commit",
+          "event": "transaction_committed",
+          "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+          "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+          "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:reserve",
+          "attempt_id": "238f7ffe-cbd2-44b2-850c-cc457743bf2d",
+          "request_id": "245b11c2-e8fc-4799-9cb9-02b2aa0de5d5",
+          "response_id": null,
+          "effects": {
+            "effect_id": 1,
+            "reservation_status": "ACTIVE",
+            "sku": "book",
+            "quantity": 2,
+            "available": 8,
+            "accepted": true,
+            "reason": null,
+            "receipt": true
+          },
+          "scenario": "v8-happy",
+          "variant": "V8"
+        },
+        {
+          "ref": "inventory.jsonl:9",
+          "service": "inventory",
+          "process_id": "36852196-94a3-4f07-83b0-7d316b28ee5b",
+          "action_id": "inventory.reserve.effect",
+          "event": "effect_written",
+          "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+          "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+          "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:reserve",
+          "attempt_id": "238f7ffe-cbd2-44b2-850c-cc457743bf2d",
+          "request_id": "245b11c2-e8fc-4799-9cb9-02b2aa0de5d5",
+          "response_id": null,
+          "effects": {
+            "effect_id": 1,
+            "reservation_status": "ACTIVE",
+            "sku": "book",
+            "quantity": 2,
+            "available": 8
+          },
+          "scenario": "v8-happy",
+          "variant": "V8"
+        }
+      ],
+      "candidates": {
+        "Step_CommitReserve": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "inventory.reserve.commit",
+              "file": "services/inventory/repository.py",
+              "function": "Inventory.apply"
+            },
+            {
+              "action_id": "inventory.reserve.commit",
+              "file": "common/runtime.py",
+              "function": "Trial.transaction"
+            },
+            {
+              "action_id": "inventory.reserve.effect",
+              "file": "services/inventory/repository.py",
+              "function": "Inventory.reserve"
+            },
+            {
+              "action_id": "inventory.reserve.effect",
+              "file": "services/inventory/repository.py",
+              "function": "Inventory.apply"
+            }
+          ],
+          "owner": "inventory",
+          "boundary": "command_commit",
+          "ir_action": "CommitReserve",
+          "atomic_group": "I1",
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "reserveExchange.operationId = \"saga-1:reserve\"",
+        "reserveExchange.attempt = 1",
+        "reserveOutcome' = \"Accepted\"",
+        "stock' = 8",
+        "reservation'.sku = \"book\"",
+        "reservation'.quantity = 2",
+        "reserveReceipt' = \"Accepted\"",
+        "releaseOperationId' = \"\""
+      ]
+    },
+    {
+      "id": "inventory.jsonl:11",
+      "after": [
+        "inventory.jsonl:10",
+        "inventory.jsonl:7"
+      ],
+      "action_id": "inventory.reserve.response",
+      "actions": [
+        "Step_SendReserveResponse"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.response.exchange.operationId": "saga-1:reserve",
+        "after.response.exchange.attempt": 1
+      },
+      "events": [
+        {
+          "ref": "inventory.jsonl:11",
+          "service": "inventory",
+          "process_id": "36852196-94a3-4f07-83b0-7d316b28ee5b",
+          "action_id": "inventory.reserve.response",
+          "event": "response_sending",
+          "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+          "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+          "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:reserve",
+          "attempt_id": "238f7ffe-cbd2-44b2-850c-cc457743bf2d",
+          "request_id": "245b11c2-e8fc-4799-9cb9-02b2aa0de5d5",
+          "response_id": "c0b67e03-b568-4011-abbc-78965d7d4000",
+          "effects": {
+            "known": true
+          },
+          "scenario": "v8-happy",
+          "variant": "V8"
+        }
+      ],
+      "candidates": {
+        "Step_SendReserveResponse": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "inventory.reserve.before_response",
+              "file": "common/receiver.py",
+              "function": "send_outcome"
+            },
+            {
+              "action_id": "inventory.reserve.response",
+              "file": "common/receiver.py",
+              "function": "send_outcome"
+            }
+          ],
+          "owner": "inventory",
+          "boundary": "reply",
+          "ir_action": "SendReserveResponse",
+          "atomic_group": null,
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "response'.exchange.operationId = \"saga-1:reserve\"",
+        "response'.exchange.attempt = 1"
+      ]
+    },
+    {
+      "id": "order.jsonl:20",
+      "after": [
+        "inventory.jsonl:11",
+        "order.jsonl:18"
+      ],
+      "action_id": "order.inventory.response",
+      "actions": [
+        "Step_DeliverResponse"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.raw.exchange.operationId": "saga-1:reserve",
+        "after.raw.exchange.attempt": 1
+      },
+      "events": [
+        {
+          "ref": "order.jsonl:20",
+          "service": "order",
+          "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+          "action_id": "order.inventory.response",
+          "event": "response_received",
+          "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+          "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+          "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:reserve",
+          "attempt_id": "238f7ffe-cbd2-44b2-850c-cc457743bf2d",
+          "request_id": "245b11c2-e8fc-4799-9cb9-02b2aa0de5d5",
+          "response_id": "c0b67e03-b568-4011-abbc-78965d7d4000",
+          "effects": {
+            "status": 200
+          },
+          "scenario": "v8-happy",
+          "variant": "V8"
+        }
+      ],
+      "candidates": {
+        "Step_DeliverResponse": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.inventory.response",
+              "file": "common/transport.py",
+              "function": "Transport.exchange"
+            },
+            {
+              "action_id": "order.payment.response",
+              "file": "common/transport.py",
+              "function": "Transport.exchange"
+            }
+          ],
+          "owner": "order",
+          "boundary": "receive_response",
+          "ir_action": "DeliverResponse",
+          "atomic_group": null,
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "raw'.exchange.operationId = \"saga-1:reserve\"",
+        "raw'.exchange.attempt = 1"
+      ]
+    },
+    {
+      "id": "order.jsonl:23",
+      "after": [
+        "order.jsonl:20"
+      ],
+      "action_id": "order.reserve.result.commit",
+      "actions": [
+        "Step_SettleResult",
+        "Step_RejectReserve"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.status": "PENDING",
+        "after.phase": "charge",
+        "after.reason": "None",
+        "after.reserveIntent": "DONE",
+        "before.attempt.operationId": "saga-1:reserve",
+        "before.attempt.attempt": 1,
+        "after.chargeIntent": "READY",
+        "before.chargeIntent": "ABSENT"
+      },
+      "events": [
+        {
+          "ref": "order.jsonl:23",
+          "service": "order",
+          "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+          "action_id": "order.reserve.result.commit",
+          "event": "transaction_committed",
+          "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+          "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+          "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:reserve",
+          "attempt_id": "238f7ffe-cbd2-44b2-850c-cc457743bf2d",
+          "request_id": "245b11c2-e8fc-4799-9cb9-02b2aa0de5d5",
+          "response_id": "c0b67e03-b568-4011-abbc-78965d7d4000",
+          "effects": {
+            "outbox_status": "DONE",
+            "status": "PENDING",
+            "phase": "charge",
+            "reason": null
+          },
+          "scenario": "v8-happy",
+          "variant": "V8"
+        },
+        {
+          "ref": "order.jsonl:22",
+          "service": "order",
+          "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+          "action_id": "outbox.intent.persist",
+          "event": "intent_written",
+          "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+          "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+          "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:charge",
+          "attempt_id": null,
+          "request_id": null,
+          "response_id": null,
+          "effects": {
+            "step": "charge",
+            "status": "READY"
+          },
+          "scenario": "v8-happy",
+          "variant": "V8"
+        }
+      ],
+      "candidates": {
+        "Step_SettleResult": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.reserve.result.commit",
+              "file": "services/order/saga.py",
+              "function": "Saga.settle"
+            },
+            {
+              "action_id": "order.charge.result.commit",
+              "file": "services/order/saga.py",
+              "function": "Saga.settle"
+            },
+            {
+              "action_id": "outbox.dispatch.before_done",
+              "file": "services/order/outbox.py",
+              "function": "mark"
+            },
+            {
+              "action_id": "outbox.intent.persist",
+              "file": "services/order/outbox.py",
+              "function": "persist"
+            }
+          ],
+          "owner": "order",
+          "boundary": "result_commit",
+          "ir_action": "SettleResult",
+          "atomic_group": "O3",
+          "abstract": false
+        },
+        "Step_RejectReserve": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.reserve.result.commit",
+              "file": "services/order/saga.py",
+              "function": "Saga.settle"
+            },
+            {
+              "action_id": "order.reserve.result.commit",
+              "file": "services/order/repository.py",
+              "function": "Orders.transition"
+            },
+            {
+              "action_id": "outbox.dispatch.before_done",
+              "file": "services/order/outbox.py",
+              "function": "mark"
+            }
+          ],
+          "owner": "order",
+          "boundary": "result_commit",
+          "ir_action": "RejectReserve",
+          "atomic_group": "O3",
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "status' = \"PENDING\"",
+        "phase' = \"charge\"",
+        "reason' = \"None\"",
+        "reserveIntent' = \"DONE\"",
+        "attempt.operationId = \"saga-1:reserve\"",
+        "attempt.attempt = 1",
+        "chargeIntent' = \"READY\"",
+        "chargeIntent = \"ABSENT\""
+      ]
+    },
+    {
+      "id": "order.jsonl:26",
+      "after": [
+        "order.jsonl:23"
+      ],
+      "action_id": "order.recovery.resume",
+      "actions": [
+        "Step_SelectIntent",
+        "Step_Retry"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "before.phase": "charge"
+      },
+      "events": [
+        {
+          "ref": "order.jsonl:26",
+          "service": "order",
+          "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+          "action_id": "order.recovery.resume",
+          "event": "recovery_attempt",
+          "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+          "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+          "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:charge",
+          "attempt_id": null,
+          "request_id": null,
+          "response_id": null,
+          "effects": {
+            "phase": "charge",
+            "strategy": "outbox"
+          },
+          "scenario": "v8-happy",
+          "variant": "V8"
+        }
+      ],
+      "candidates": {
+        "Step_SelectIntent": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.recovery.resume",
+              "file": "services/order/recovery.py",
+              "function": "recover"
+            },
+            {
+              "action_id": "outbox.pending.read",
+              "file": "services/order/outbox.py",
+              "function": "pending"
+            },
+            {
+              "action_id": "order.compensation.start",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            }
+          ],
+          "owner": "order",
+          "boundary": "local",
+          "ir_action": "SelectIntent",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "Step_Retry": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.recovery.resume",
+              "file": "services/order/recovery.py",
+              "function": "recover"
+            },
+            {
+              "action_id": "outbox.pending.read",
+              "file": "services/order/outbox.py",
+              "function": "pending"
+            },
+            {
+              "action_id": "order.retry",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            },
+            {
+              "action_id": "order.compensation.start",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            }
+          ],
+          "owner": "order",
+          "boundary": "local",
+          "ir_action": "Retry",
+          "atomic_group": null,
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "phase = \"charge\""
+      ]
+    },
+    {
+      "id": "order.jsonl:28",
+      "after": [
+        "order.jsonl:26"
+      ],
+      "action_id": "order.dispatch.commit",
+      "actions": [
+        "Step_PrepareDispatch"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.dispatches": 1,
+        "after.attempt.operationId": "saga-1:charge",
+        "after.attempt.attempt": 1
+      },
+      "events": [
+        {
+          "ref": "order.jsonl:28",
+          "service": "order",
+          "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+          "action_id": "order.dispatch.commit",
+          "event": "transaction_committed",
+          "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+          "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+          "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:charge",
+          "attempt_id": "93c5e298-3e86-464d-97fa-577f53a02c68",
+          "request_id": "028d5744-2586-42e3-a9bd-15018677d585",
+          "response_id": null,
+          "effects": {
+            "dispatches": 1
+          },
+          "scenario": "v8-happy",
+          "variant": "V8"
+        }
+      ],
+      "candidates": {
+        "Step_PrepareDispatch": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "order.dispatch.commit",
+              "file": "services/order/repository.py",
+              "function": "Orders.prepare_dispatch"
+            }
+          ],
+          "owner": "order",
+          "boundary": "commit",
+          "ir_action": "PrepareDispatch",
+          "atomic_group": "O2",
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "dispatches' = 1",
+        "attempt'.operationId = \"saga-1:charge\"",
+        "attempt'.attempt = 1"
+      ]
+    },
+    {
+      "id": "order.jsonl:30",
+      "after": [
+        "order.jsonl:28"
+      ],
+      "action_id": "order.payment.send",
+      "actions": [
+        "Step_SendRequest"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "before.attempt.operationId": "saga-1:charge",
+        "before.attempt.attempt": 1
+      },
+      "events": [
+        {
+          "ref": "order.jsonl:30",
+          "service": "order",
+          "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+          "action_id": "order.payment.send",
+          "event": "request_sending",
+          "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+          "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+          "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:charge",
+          "attempt_id": "93c5e298-3e86-464d-97fa-577f53a02c68",
+          "request_id": "028d5744-2586-42e3-a9bd-15018677d585",
+          "response_id": null,
+          "effects": {
+            "method": "POST",
+            "url": "http://127.0.0.1:59620/commands/charge"
+          },
+          "scenario": "v8-happy",
+          "variant": "V8"
+        },
+        {
+          "ref": "order.jsonl:29",
+          "service": "order",
+          "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+          "action_id": "outbox.dispatch.send",
+          "event": "dispatch_attempt",
+          "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+          "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+          "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:charge",
+          "attempt_id": "93c5e298-3e86-464d-97fa-577f53a02c68",
+          "request_id": "028d5744-2586-42e3-a9bd-15018677d585",
+          "response_id": null,
+          "effects": {
+            "step": "charge"
+          },
+          "scenario": "v8-happy",
+          "variant": "V8"
+        }
+      ],
+      "candidates": {
+        "Step_SendRequest": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "outbox.dispatch.send",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            },
+            {
+              "action_id": "order.inventory.send",
+              "file": "common/transport.py",
+              "function": "Transport.send_command"
+            },
+            {
+              "action_id": "order.payment.send",
+              "file": "common/transport.py",
+              "function": "Transport.send_command"
+            }
+          ],
+          "owner": "order",
+          "boundary": "send",
+          "ir_action": "SendRequest",
+          "atomic_group": null,
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "attempt.operationId = \"saga-1:charge\"",
+        "attempt.attempt = 1"
+      ]
+    },
+    {
+      "id": "order.jsonl:31",
+      "after": [
+        "order.jsonl:30"
+      ],
+      "action_id": "order.payment.response",
+      "actions": [
+        "Step_DeliverResponse"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.raw.exchange.operationId": "saga-1:charge",
+        "after.raw.exchange.attempt": 1
+      },
+      "events": [
+        {
+          "ref": "order.jsonl:31",
+          "service": "order",
+          "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+          "action_id": "order.payment.response",
+          "event": "response_received",
+          "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+          "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+          "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:charge",
+          "attempt_id": "93c5e298-3e86-464d-97fa-577f53a02c68",
+          "request_id": "028d5744-2586-42e3-a9bd-15018677d585",
+          "response_id": "f4aa85fb-fed3-4ad6-9d36-31b42cbcf572",
+          "effects": {
+            "status": 200
+          },
+          "scenario": "v8-happy",
+          "variant": "V8"
+        }
+      ],
+      "candidates": {
+        "Step_DeliverResponse": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.inventory.response",
+              "file": "common/transport.py",
+              "function": "Transport.exchange"
+            },
+            {
+              "action_id": "order.payment.response",
+              "file": "common/transport.py",
+              "function": "Transport.exchange"
+            }
+          ],
+          "owner": "order",
+          "boundary": "receive_response",
+          "ir_action": "DeliverResponse",
+          "atomic_group": null,
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "raw'.exchange.operationId = \"saga-1:charge\"",
+        "raw'.exchange.attempt = 1"
+      ]
+    },
+    {
+      "id": "payment.jsonl:8",
+      "after": [
+        "order.jsonl:30"
+      ],
+      "action_id": "payment.charge.receive",
+      "actions": [
+        "Step_ReceiveCharge"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.chargeExchange.operationId": "saga-1:charge",
+        "after.chargeExchange.attempt": 1
+      },
+      "events": [
+        {
+          "ref": "payment.jsonl:8",
+          "service": "payment",
+          "process_id": "85bf7a66-ac5c-407f-ad1a-02c1289d4564",
+          "action_id": "payment.charge.receive",
+          "event": "request_received",
+          "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+          "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+          "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:charge",
+          "attempt_id": "93c5e298-3e86-464d-97fa-577f53a02c68",
+          "request_id": "028d5744-2586-42e3-a9bd-15018677d585",
+          "response_id": null,
+          "effects": {},
+          "scenario": "v8-happy",
+          "variant": "V8"
+        }
+      ],
+      "candidates": {
+        "Step_ReceiveCharge": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "payment.charge.receive",
+              "file": "common/receiver.py",
+              "function": "add_remote_routes.command"
+            }
+          ],
+          "owner": "payment",
+          "boundary": "receive",
+          "ir_action": "ReceiveCharge",
+          "atomic_group": null,
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "chargeExchange'.operationId = \"saga-1:charge\"",
+        "chargeExchange'.attempt = 1"
+      ]
+    },
+    {
+      "id": "order.jsonl:33",
+      "after": [
+        "order.jsonl:31"
+      ],
+      "action_id": "order.charge.result.commit",
+      "actions": [
+        "Step_SettleResult",
+        "Step_RejectCharge"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.status": "PENDING",
+        "after.phase": "confirm",
+        "after.reason": "None",
+        "after.chargeIntent": "DONE",
+        "before.attempt.operationId": "saga-1:charge",
+        "before.attempt.attempt": 1
+      },
+      "events": [
+        {
+          "ref": "order.jsonl:33",
+          "service": "order",
+          "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+          "action_id": "order.charge.result.commit",
+          "event": "transaction_committed",
+          "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+          "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+          "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:charge",
+          "attempt_id": "93c5e298-3e86-464d-97fa-577f53a02c68",
+          "request_id": "028d5744-2586-42e3-a9bd-15018677d585",
+          "response_id": "f4aa85fb-fed3-4ad6-9d36-31b42cbcf572",
+          "effects": {
+            "outbox_status": "DONE",
+            "status": "PENDING",
+            "phase": "confirm",
+            "reason": null
+          },
+          "scenario": "v8-happy",
+          "variant": "V8"
+        }
+      ],
+      "candidates": {
+        "Step_SettleResult": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.reserve.result.commit",
+              "file": "services/order/saga.py",
+              "function": "Saga.settle"
+            },
+            {
+              "action_id": "order.charge.result.commit",
+              "file": "services/order/saga.py",
+              "function": "Saga.settle"
+            },
+            {
+              "action_id": "outbox.dispatch.before_done",
+              "file": "services/order/outbox.py",
+              "function": "mark"
+            },
+            {
+              "action_id": "outbox.intent.persist",
+              "file": "services/order/outbox.py",
+              "function": "persist"
+            }
+          ],
+          "owner": "order",
+          "boundary": "result_commit",
+          "ir_action": "SettleResult",
+          "atomic_group": "O3",
+          "abstract": false
+        },
+        "Step_RejectCharge": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.charge.result.commit",
+              "file": "services/order/saga.py",
+              "function": "Saga.settle"
+            },
+            {
+              "action_id": "order.charge.result.commit",
+              "file": "services/order/repository.py",
+              "function": "Orders.transition"
+            },
+            {
+              "action_id": "outbox.dispatch.before_done",
+              "file": "services/order/outbox.py",
+              "function": "mark"
+            },
+            {
+              "action_id": "outbox.intent.persist",
+              "file": "services/order/outbox.py",
+              "function": "persist"
+            }
+          ],
+          "owner": "order",
+          "boundary": "result_commit",
+          "ir_action": "RejectCharge",
+          "atomic_group": "O3",
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "status' = \"PENDING\"",
+        "phase' = \"confirm\"",
+        "reason' = \"None\"",
+        "chargeIntent' = \"DONE\"",
+        "attempt.operationId = \"saga-1:charge\"",
+        "attempt.attempt = 1"
+      ]
+    },
+    {
+      "id": "payment.jsonl:11",
+      "after": [
+        "payment.jsonl:8"
+      ],
+      "action_id": "payment.charge.commit",
+      "actions": [
+        "Step_CommitCharge"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "before.chargeExchange.operationId": "saga-1:charge",
+        "before.chargeExchange.attempt": 1,
+        "after.chargeOutcome": "Accepted",
+        "after.balance": 9000,
+        "after.charges.last.effectId": 1,
+        "after.charges.last.account": "alice",
+        "after.charges.last.amount": 1000,
+        "after.chargeReceipt": "Accepted"
+      },
+      "events": [
+        {
+          "ref": "payment.jsonl:11",
+          "service": "payment",
+          "process_id": "85bf7a66-ac5c-407f-ad1a-02c1289d4564",
+          "action_id": "payment.charge.commit",
+          "event": "transaction_committed",
+          "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+          "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+          "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:charge",
+          "attempt_id": "93c5e298-3e86-464d-97fa-577f53a02c68",
+          "request_id": "028d5744-2586-42e3-a9bd-15018677d585",
+          "response_id": null,
+          "effects": {
+            "effect_id": 1,
+            "payment_status": "PAID",
+            "account_id": "alice",
+            "amount": 1000,
+            "balance": 9000,
+            "accepted": true,
+            "reason": null,
+            "receipt": true
+          },
+          "scenario": "v8-happy",
+          "variant": "V8"
+        },
+        {
+          "ref": "payment.jsonl:10",
+          "service": "payment",
+          "process_id": "85bf7a66-ac5c-407f-ad1a-02c1289d4564",
+          "action_id": "payment.charge.effect",
+          "event": "effect_written",
+          "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+          "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+          "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:charge",
+          "attempt_id": "93c5e298-3e86-464d-97fa-577f53a02c68",
+          "request_id": "028d5744-2586-42e3-a9bd-15018677d585",
+          "response_id": null,
+          "effects": {
+            "effect_id": 1,
+            "payment_status": "PAID",
+            "account_id": "alice",
+            "amount": 1000,
+            "balance": 9000
+          },
+          "scenario": "v8-happy",
+          "variant": "V8"
+        }
+      ],
+      "candidates": {
+        "Step_CommitCharge": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "payment.charge.commit",
+              "file": "services/payment/repository.py",
+              "function": "Payment.apply"
+            },
+            {
+              "action_id": "payment.charge.commit",
+              "file": "common/runtime.py",
+              "function": "Trial.transaction"
+            },
+            {
+              "action_id": "payment.charge.effect",
+              "file": "services/payment/repository.py",
+              "function": "Payment.charge"
+            },
+            {
+              "action_id": "payment.charge.effect",
+              "file": "services/payment/repository.py",
+              "function": "Payment.apply"
+            }
+          ],
+          "owner": "payment",
+          "boundary": "command_commit",
+          "ir_action": "CommitCharge",
+          "atomic_group": "P1",
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "chargeExchange.operationId = \"saga-1:charge\"",
+        "chargeExchange.attempt = 1",
+        "chargeOutcome' = \"Accepted\"",
+        "balance' = 9000",
+        "IF Len(charges') > 0 THEN charges'[Len(charges')].effectId = 1 ELSE FALSE",
+        "IF Len(charges') > 0 THEN charges'[Len(charges')].account = \"alice\" ELSE FALSE",
+        "IF Len(charges') > 0 THEN charges'[Len(charges')].amount = 1000 ELSE FALSE",
+        "chargeReceipt' = \"Accepted\""
+      ]
+    },
+    {
+      "id": "order.jsonl:39",
+      "after": [
+        "order.jsonl:33"
+      ],
+      "action_id": "order.confirm.commit",
+      "actions": [
+        "Step_ConfirmOrder"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.status": "CONFIRMED",
+        "after.phase": "done",
+        "after.reason": "None"
+      },
+      "events": [
+        {
+          "ref": "order.jsonl:39",
+          "service": "order",
+          "process_id": "67bbe81d-112d-4b9d-9be3-ea1e1817d41c",
+          "action_id": "order.confirm.commit",
+          "event": "transaction_committed",
+          "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+          "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+          "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:confirm",
+          "attempt_id": null,
+          "request_id": null,
+          "response_id": null,
+          "effects": {
+            "status": "CONFIRMED",
+            "phase": "done",
+            "reason": null
+          },
+          "scenario": "v8-happy",
+          "variant": "V8"
+        }
+      ],
+      "candidates": {
+        "Step_ConfirmOrder": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "order.confirm.commit",
+              "file": "services/order/saga.py",
+              "function": "Saga.confirm"
+            }
+          ],
+          "owner": "order",
+          "boundary": "commit",
+          "ir_action": "ConfirmOrder",
+          "atomic_group": "O4",
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "status' = \"CONFIRMED\"",
+        "phase' = \"done\"",
+        "reason' = \"None\""
+      ]
+    },
+    {
+      "id": "payment.jsonl:12",
+      "after": [
+        "payment.jsonl:11",
+        "payment.jsonl:8"
+      ],
+      "action_id": "payment.charge.response",
+      "actions": [
+        "Step_SendChargeResponse"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.response.exchange.operationId": "saga-1:charge",
+        "after.response.exchange.attempt": 1
+      },
+      "events": [
+        {
+          "ref": "payment.jsonl:12",
+          "service": "payment",
+          "process_id": "85bf7a66-ac5c-407f-ad1a-02c1289d4564",
+          "action_id": "payment.charge.response",
+          "event": "response_sending",
+          "saga_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+          "order_id": "84c22b9c-202c-4782-a8ee-42b24bce9869",
+          "operation_id": "6b06cf23-925f-41d0-972f-d53abbdbb2ca:charge",
+          "attempt_id": "93c5e298-3e86-464d-97fa-577f53a02c68",
+          "request_id": "028d5744-2586-42e3-a9bd-15018677d585",
+          "response_id": "0a9ce52b-d5f2-47c2-a870-961dbc336729",
+          "effects": {
+            "known": true
+          },
+          "scenario": "v8-happy",
+          "variant": "V8"
+        }
+      ],
+      "candidates": {
+        "Step_SendChargeResponse": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "payment.charge.before_response",
+              "file": "common/receiver.py",
+              "function": "send_outcome"
+            },
+            {
+              "action_id": "payment.charge.response",
+              "file": "common/receiver.py",
+              "function": "send_outcome"
+            }
+          ],
+          "owner": "payment",
+          "boundary": "reply",
+          "ir_action": "SendChargeResponse",
+          "atomic_group": null,
+          "abstract": false
+        }
+      },
+      "predicates": [
+        "response'.exchange.operationId = \"saga-1:charge\"",
+        "response'.exchange.attempt = 1"
+      ]
+    },
+    {
+      "id": "final_http",
+      "after": [
+        "inventory.jsonl:7",
+        "inventory.jsonl:10",
+        "inventory.jsonl:11",
+        "order.jsonl:9",
+        "order.jsonl:14",
+        "order.jsonl:16",
+        "order.jsonl:18",
+        "order.jsonl:20",
+        "order.jsonl:23",
+        "order.jsonl:26",
+        "order.jsonl:28",
+        "order.jsonl:30",
+        "order.jsonl:31",
+        "order.jsonl:33",
+        "order.jsonl:39",
+        "payment.jsonl:8",
+        "payment.jsonl:11",
+        "payment.jsonl:12"
+      ],
+      "action_id": null,
+      "actions": [
+        "@state"
+      ],
+      "allow_absent_actions": false,
+      "values": {
+        "after.status": "CONFIRMED",
+        "after.phase": "done",
+        "after.reason": "None",
+        "after.dispatches": 0,
+        "after.stock": 8,
+        "after.balance": 9000,
+        "after.charges": [
+          {
+            "effectId": 1,
+            "operationId": "saga-1:charge",
+            "account": "alice",
+            "amount": 1000
+          }
+        ],
+        "after.refunds": [],
+        "after.reservation": {
+          "operationId": "saga-1:reserve",
+          "sku": "book",
+          "quantity": 2
+        },
+        "after.releaseOperationId": "",
+        "after.reserveIntent": "DONE",
+        "after.chargeIntent": "DONE",
+        "after.refundIntent": "ABSENT",
+        "after.releaseIntent": "ABSENT"
+      },
+      "events": [
+        {
+          "ref": "observations.json#final_http",
+          "event": "quiescent_snapshot"
+        }
+      ],
+      "candidates": {
+        "@state": null
+      },
+      "predicates": [
+        "status' = \"CONFIRMED\"",
+        "phase' = \"done\"",
+        "reason' = \"None\"",
+        "dispatches' = 0",
+        "stock' = 8",
+        "balance' = 9000",
+        "charges' = <<[effectId |-> 1, operationId |-> \"saga-1:charge\", account |-> \"alice\", amount |-> 1000]>>",
+        "refunds' = <<>>",
+        "reservation' = [operationId |-> \"saga-1:reserve\", sku |-> \"book\", quantity |-> 2]",
+        "releaseOperationId' = \"\"",
+        "reserveIntent' = \"DONE\"",
+        "chargeIntent' = \"DONE\"",
+        "refundIntent' = \"ABSENT\"",
+        "releaseIntent' = \"ABSENT\""
+      ]
+    }
+  ],
+  "path": [],
+  "conflict": null,
+  "business": {
+    "observed": {
+      "status": "passed",
+      "violations": []
+    },
+    "witness": {
+      "status": "unavailable"
+    }
+  },
+  "search": {
+    "timeoutSeconds": 90,
+    "maxObservations": 300,
+    "runs": [],
+    "seconds": 0.0
+  }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "seconds": 0.088855,
+    "line": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)"
+  },
+  {
+    "seconds": 8.121408,
+    "line": "Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 16 cores with 477MB heap and 64MB offheap memory [pid: 25112] (Windows 11 10.0 amd64, Eclipse Adoptium 17.0.9 64bit, MSBDiskFPSet, DiskStateQueue)."
+  },
+  {
+    "seconds": 8.17104,
+    "line": "Parsing file GeneratedCombined.tla"
+  },
+  {
+    "seconds": 8.285922,
+    "line": "Parsing file Integers.tla"
+  },
+  {
+    "seconds": 8.291099,
+    "line": "Parsing file Sequences.tla"
+  },
+  {
+    "seconds": 8.297012,
+    "line": "Parsing file FiniteSets.tla"
+  },
+  {
+    "seconds": 8.30094,
+    "line": "Parsing file Naturals.tla"
+  },
+  {
+    "seconds": 8.306849,
+    "line": "Semantic processing of module Naturals"
+  },
+  {
+    "seconds": 8.334824,
+    "line": "Semantic processing of module Integers"
+  },
+  {
+    "seconds": 8.337433,
+    "line": "Semantic processing of module Sequences"
+  },
+  {
+    "seconds": 8.347323,
+    "line": "Semantic processing of module FiniteSets"
+  },
+  {
+    "seconds": 8.349134,
+    "line": "Semantic processing of module GeneratedCombined"
+  },
+  {
+    "seconds": 8.391111,
+    "line": "Linting of module GeneratedCombined"
+  },
+  {
+    "seconds": 8.405496,
+    "line": "Starting... (2026-12-24 03:14:15)"
+  },
+  {
+    "seconds": 8.515697,
+    "line": "Computing initial states..."
+  },
+  {
+    "seconds": 8.525481,
+    "line": "Finished computing initial states: 1 distinct state generated at 2026-12-24 03:14:15."
+  },
+  {
+    "seconds": 8.59934,
+    "line": "Model checking completed. No error has been found."
+  },
+  {
+    "seconds": 8.599352,
+    "line": "  Estimates of the probability that TLC did not check all reachable states"
+  },
+  {
+    "seconds": 8.599353,
+    "line": "  because two distinct states had the same fingerprint:"
+  },
+  {
+    "seconds": 8.599355,
+    "line": "  calculated (optimistic):  val = 1.9E-16"
+  },
+  {
+    "seconds": 8.599421,
+    "line": "236 states generated, 220 distinct states found, 0 states left on queue."
+  },
+  {
+    "seconds": 8.599467,
+    "line": "The depth of the complete state graph search is 38."
+  },
+  {
+    "seconds": 8.601434,
+    "line": "The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 2 and the 95th percentile is 2)."
+  },
+  {
+    "seconds": 8.605542,
+    "line": "Finished in 08s at (2026-12-24 03:14:15)"
+  }
+]

@@ -1,0 +1,5995 @@
+{
+  "V8NoFault": {
+    "expected": {
+      "case": "V8NoFault",
+      "variant": "V8",
+      "plan": "NoFault",
+      "witness": "Happy",
+      "basis": "Атомарное создание, доставка и успешные локальные транзакции"
+    },
+    "plan": {
+      "rule": "F2",
+      "budget": 0,
+      "boundaries": []
+    },
+    "parameters": {
+      "initialStock": {
+        "operator": "=",
+        "value": "10"
+      },
+      "initialBalance": {
+        "operator": "=",
+        "value": "10000"
+      },
+      "rejectConfirmation": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "idempotentCharge": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "assumeTimeoutFailed": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "refundOnRejection": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "atomicCreation": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "claimOnce": {
+        "operator": "=",
+        "value": "FALSE"
+      }
+    },
+    "safety": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 22,
+        "distinct": 21,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.0,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8NoFault.cfg",
+          "-continue",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "25160dc389ee2aece2845152d047a8b9e22e78d8d1bf14e29ed4ce9ecc0b5b8d",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V8NoFault.cfg"
+      },
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 22,
+        "distinct": 21,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 8.969,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8NoFault.cfg",
+          "-continue",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "25160dc389ee2aece2845152d047a8b9e22e78d8d1bf14e29ed4ce9ecc0b5b8d",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V8NoFault.cfg"
+      },
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 22,
+        "distinct": 21,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.0,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8NoFault.cfg",
+          "-continue",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "25160dc389ee2aece2845152d047a8b9e22e78d8d1bf14e29ed4ce9ecc0b5b8d",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V8NoFault.cfg"
+      }
+    ],
+    "work": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 22,
+        "distinct": 21,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 8.969,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8NoFault.work.cfg",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "93d1e738753145fb345ffa8e51abaca6f6bb6fd1d38a92d6ed59f672d7b832e3",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V8NoFault.work.cfg"
+      },
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 22,
+        "distinct": 21,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 8.985,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8NoFault.work.cfg",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "93d1e738753145fb345ffa8e51abaca6f6bb6fd1d38a92d6ed59f672d7b832e3",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V8NoFault.work.cfg"
+      },
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 22,
+        "distinct": 21,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.015,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8NoFault.work.cfg",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "93d1e738753145fb345ffa8e51abaca6f6bb6fd1d38a92d6ed59f672d7b832e3",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V8NoFault.work.cfg"
+      }
+    ],
+    "live": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 22,
+        "distinct": 21,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.016,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8NoFault.live.cfg",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "15dbfa3dcb9afc2723872a322d807c8da1ada7d7594472968a3d5bcefe03f185",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V8NoFault.live.cfg"
+      },
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 22,
+        "distinct": 21,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.046,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8NoFault.live.cfg",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "15dbfa3dcb9afc2723872a322d807c8da1ada7d7594472968a3d5bcefe03f185",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V8NoFault.live.cfg"
+      },
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 22,
+        "distinct": 21,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.016,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8NoFault.live.cfg",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "15dbfa3dcb9afc2723872a322d807c8da1ada7d7594472968a3d5bcefe03f185",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V8NoFault.live.cfg"
+      }
+    ],
+    "safetyChecks": {
+      "TypeOK": "passed",
+      "Check_PaymentConsistency": "passed",
+      "Check_InventoryConsistency": "passed",
+      "Check_NoDoubleCharge": "passed",
+      "Check_NonNegativeStock": "passed",
+      "Check_CompensationConsistency": "passed",
+      "Check_NoDoubleRefund": "passed",
+      "Check_NonNegativeBalance": "passed",
+      "Check_StockConservation": "passed",
+      "Check_BalanceConservation": "passed",
+      "Check_EffectIdentity": "passed",
+      "Check_RefundLink": "passed"
+    },
+    "structuralDeadlock": false,
+    "timing": {
+      "safety": {
+        "n": 3,
+        "median": 9.0,
+        "min": 8.969,
+        "max": 9.0,
+        "stable": true
+      },
+      "work": {
+        "n": 3,
+        "median": 8.985,
+        "min": 8.969,
+        "max": 9.015,
+        "stable": true
+      },
+      "live": {
+        "n": 3,
+        "median": 9.016,
+        "min": 9.016,
+        "max": 9.046,
+        "stable": true
+      }
+    },
+    "matches": true,
+    "search": {
+      "status": "witness",
+      "reports": {
+        "Unreachable_Happy": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 21,
+      "distinct": 21,
+      "queued": 0,
+      "tlcElapsed": "09s",
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.484,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V8NoFault.cfg",
+        "-inv",
+        "Unreachable_Happy",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedNoFault.tla"
+      ],
+      "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+      "configSha256": "25160dc389ee2aece2845152d047a8b9e22e78d8d1bf14e29ed4ce9ecc0b5b8d",
+      "trace": "formal/V8NoFault.search.trace.json",
+      "traceSha256": "5ece6eee7c44bc1d4a48c64faa516e5b43b0d43fb7462ef73e594d4d36f0bb5a",
+      "module": "order/GeneratedNoFault.tla",
+      "config": "order/V8NoFault.cfg",
+      "reportSeconds": 0.038619,
+      "report": "formal/V8NoFault.search.report.json"
+    },
+    "progressWithTrace": {
+      "work": {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 22,
+        "distinct": 21,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.032,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8NoFault.work.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "93d1e738753145fb345ffa8e51abaca6f6bb6fd1d38a92d6ed59f672d7b832e3",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V8NoFault.work.cfg"
+      },
+      "live": {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 22,
+        "distinct": 21,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.093,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8NoFault.live.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "15dbfa3dcb9afc2723872a322d807c8da1ada7d7594472968a3d5bcefe03f185",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V8NoFault.live.cfg"
+      }
+    }
+  },
+  "V8RequestLoss": {
+    "expected": {
+      "case": "V8RequestLoss",
+      "variant": "V8",
+      "plan": "RequestLoss",
+      "witness": "RequestRecovery",
+      "basis": "READY остаётся доступным после таймаута"
+    },
+    "plan": {
+      "rule": "F1",
+      "budget": 1,
+      "boundaries": [
+        "ReserveFirst"
+      ]
+    },
+    "parameters": {
+      "initialStock": {
+        "operator": "=",
+        "value": "10"
+      },
+      "initialBalance": {
+        "operator": "=",
+        "value": "10000"
+      },
+      "rejectConfirmation": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "idempotentCharge": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "assumeTimeoutFailed": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "refundOnRejection": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "atomicCreation": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "claimOnce": {
+        "operator": "=",
+        "value": "FALSE"
+      }
+    },
+    "safety": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 44,
+        "distinct": 42,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.016,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8RequestLoss.cfg",
+          "-continue",
+          "GeneratedRequestLoss.tla"
+        ],
+        "moduleSha256": "21357c943d9d6c28547a9aca514b6c5b1120920e2e4d4e93ef00a3352c3df533",
+        "configSha256": "25160dc389ee2aece2845152d047a8b9e22e78d8d1bf14e29ed4ce9ecc0b5b8d",
+        "module": "order/GeneratedRequestLoss.tla",
+        "config": "order/V8RequestLoss.cfg"
+      },
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 44,
+        "distinct": 42,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 8.937,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8RequestLoss.cfg",
+          "-continue",
+          "GeneratedRequestLoss.tla"
+        ],
+        "moduleSha256": "21357c943d9d6c28547a9aca514b6c5b1120920e2e4d4e93ef00a3352c3df533",
+        "configSha256": "25160dc389ee2aece2845152d047a8b9e22e78d8d1bf14e29ed4ce9ecc0b5b8d",
+        "module": "order/GeneratedRequestLoss.tla",
+        "config": "order/V8RequestLoss.cfg"
+      },
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 44,
+        "distinct": 42,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.047,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8RequestLoss.cfg",
+          "-continue",
+          "GeneratedRequestLoss.tla"
+        ],
+        "moduleSha256": "21357c943d9d6c28547a9aca514b6c5b1120920e2e4d4e93ef00a3352c3df533",
+        "configSha256": "25160dc389ee2aece2845152d047a8b9e22e78d8d1bf14e29ed4ce9ecc0b5b8d",
+        "module": "order/GeneratedRequestLoss.tla",
+        "config": "order/V8RequestLoss.cfg"
+      }
+    ],
+    "work": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 44,
+        "distinct": 42,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.062,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8RequestLoss.work.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedRequestLoss.tla"
+        ],
+        "moduleSha256": "21357c943d9d6c28547a9aca514b6c5b1120920e2e4d4e93ef00a3352c3df533",
+        "configSha256": "93d1e738753145fb345ffa8e51abaca6f6bb6fd1d38a92d6ed59f672d7b832e3",
+        "module": "order/GeneratedRequestLoss.tla",
+        "config": "order/V8RequestLoss.work.cfg"
+      }
+    ],
+    "live": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 44,
+        "distinct": 42,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.094,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8RequestLoss.live.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedRequestLoss.tla"
+        ],
+        "moduleSha256": "21357c943d9d6c28547a9aca514b6c5b1120920e2e4d4e93ef00a3352c3df533",
+        "configSha256": "15dbfa3dcb9afc2723872a322d807c8da1ada7d7594472968a3d5bcefe03f185",
+        "module": "order/GeneratedRequestLoss.tla",
+        "config": "order/V8RequestLoss.live.cfg"
+      }
+    ],
+    "safetyChecks": {
+      "TypeOK": "passed",
+      "Check_PaymentConsistency": "passed",
+      "Check_InventoryConsistency": "passed",
+      "Check_NoDoubleCharge": "passed",
+      "Check_NonNegativeStock": "passed",
+      "Check_CompensationConsistency": "passed",
+      "Check_NoDoubleRefund": "passed",
+      "Check_NonNegativeBalance": "passed",
+      "Check_StockConservation": "passed",
+      "Check_BalanceConservation": "passed",
+      "Check_EffectIdentity": "passed",
+      "Check_RefundLink": "passed"
+    },
+    "structuralDeadlock": false,
+    "timing": {
+      "safety": {
+        "n": 3,
+        "median": 9.016,
+        "min": 8.937,
+        "max": 9.047,
+        "stable": true
+      },
+      "work": {
+        "n": 1,
+        "median": 9.062,
+        "min": 9.062,
+        "max": 9.062,
+        "stable": true
+      },
+      "live": {
+        "n": 1,
+        "median": 9.094,
+        "min": 9.094,
+        "max": 9.094,
+        "stable": true
+      }
+    },
+    "matches": true,
+    "search": {
+      "status": "witness",
+      "reports": {
+        "Unreachable_RequestRecovery": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 43,
+      "distinct": 42,
+      "queued": 0,
+      "tlcElapsed": "09s",
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.484,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V8RequestLoss.cfg",
+        "-inv",
+        "Unreachable_RequestRecovery",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedRequestLoss.tla"
+      ],
+      "moduleSha256": "21357c943d9d6c28547a9aca514b6c5b1120920e2e4d4e93ef00a3352c3df533",
+      "configSha256": "25160dc389ee2aece2845152d047a8b9e22e78d8d1bf14e29ed4ce9ecc0b5b8d",
+      "trace": "formal/V8RequestLoss.search.trace.json",
+      "traceSha256": "32a4d7867e06368512c9f357f3528712183c30ac7e31c29cb956fbcc54de5d92",
+      "module": "order/GeneratedRequestLoss.tla",
+      "config": "order/V8RequestLoss.cfg",
+      "reportSeconds": 0.038664,
+      "report": "formal/V8RequestLoss.search.report.json"
+    }
+  },
+  "V8ResponseLoss": {
+    "expected": {
+      "case": "V8ResponseLoss",
+      "variant": "V8",
+      "plan": "ResponseLoss",
+      "witness": "Recovery",
+      "basis": "Повтор ChargePayment читает сохранённую квитанцию"
+    },
+    "plan": {
+      "rule": "F2",
+      "budget": 1,
+      "boundaries": [
+        "CommitCharge"
+      ]
+    },
+    "parameters": {
+      "initialStock": {
+        "operator": "=",
+        "value": "10"
+      },
+      "initialBalance": {
+        "operator": "=",
+        "value": "10000"
+      },
+      "rejectConfirmation": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "idempotentCharge": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "assumeTimeoutFailed": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "refundOnRejection": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "atomicCreation": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "claimOnce": {
+        "operator": "=",
+        "value": "FALSE"
+      }
+    },
+    "safety": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 35,
+        "distinct": 33,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.016,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8ResponseLoss.cfg",
+          "-continue",
+          "GeneratedResponseLoss.tla"
+        ],
+        "moduleSha256": "febdb680728c461d61c09a1ea20a617183eb1eed11ac4ea98a395c3c54949e49",
+        "configSha256": "25160dc389ee2aece2845152d047a8b9e22e78d8d1bf14e29ed4ce9ecc0b5b8d",
+        "module": "order/GeneratedResponseLoss.tla",
+        "config": "order/V8ResponseLoss.cfg"
+      },
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 35,
+        "distinct": 33,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 8.938,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8ResponseLoss.cfg",
+          "-continue",
+          "GeneratedResponseLoss.tla"
+        ],
+        "moduleSha256": "febdb680728c461d61c09a1ea20a617183eb1eed11ac4ea98a395c3c54949e49",
+        "configSha256": "25160dc389ee2aece2845152d047a8b9e22e78d8d1bf14e29ed4ce9ecc0b5b8d",
+        "module": "order/GeneratedResponseLoss.tla",
+        "config": "order/V8ResponseLoss.cfg"
+      },
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 35,
+        "distinct": 33,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.078,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8ResponseLoss.cfg",
+          "-continue",
+          "GeneratedResponseLoss.tla"
+        ],
+        "moduleSha256": "febdb680728c461d61c09a1ea20a617183eb1eed11ac4ea98a395c3c54949e49",
+        "configSha256": "25160dc389ee2aece2845152d047a8b9e22e78d8d1bf14e29ed4ce9ecc0b5b8d",
+        "module": "order/GeneratedResponseLoss.tla",
+        "config": "order/V8ResponseLoss.cfg"
+      }
+    ],
+    "work": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 35,
+        "distinct": 33,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.063,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8ResponseLoss.work.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedResponseLoss.tla"
+        ],
+        "moduleSha256": "febdb680728c461d61c09a1ea20a617183eb1eed11ac4ea98a395c3c54949e49",
+        "configSha256": "93d1e738753145fb345ffa8e51abaca6f6bb6fd1d38a92d6ed59f672d7b832e3",
+        "module": "order/GeneratedResponseLoss.tla",
+        "config": "order/V8ResponseLoss.work.cfg"
+      }
+    ],
+    "live": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 35,
+        "distinct": 33,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.109,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8ResponseLoss.live.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedResponseLoss.tla"
+        ],
+        "moduleSha256": "febdb680728c461d61c09a1ea20a617183eb1eed11ac4ea98a395c3c54949e49",
+        "configSha256": "15dbfa3dcb9afc2723872a322d807c8da1ada7d7594472968a3d5bcefe03f185",
+        "module": "order/GeneratedResponseLoss.tla",
+        "config": "order/V8ResponseLoss.live.cfg"
+      }
+    ],
+    "safetyChecks": {
+      "TypeOK": "passed",
+      "Check_PaymentConsistency": "passed",
+      "Check_InventoryConsistency": "passed",
+      "Check_NoDoubleCharge": "passed",
+      "Check_NonNegativeStock": "passed",
+      "Check_CompensationConsistency": "passed",
+      "Check_NoDoubleRefund": "passed",
+      "Check_NonNegativeBalance": "passed",
+      "Check_StockConservation": "passed",
+      "Check_BalanceConservation": "passed",
+      "Check_EffectIdentity": "passed",
+      "Check_RefundLink": "passed"
+    },
+    "structuralDeadlock": false,
+    "timing": {
+      "safety": {
+        "n": 3,
+        "median": 9.016,
+        "min": 8.938,
+        "max": 9.078,
+        "stable": true
+      },
+      "work": {
+        "n": 1,
+        "median": 9.063,
+        "min": 9.063,
+        "max": 9.063,
+        "stable": true
+      },
+      "live": {
+        "n": 1,
+        "median": 9.109,
+        "min": 9.109,
+        "max": 9.109,
+        "stable": true
+      }
+    },
+    "matches": true,
+    "search": {
+      "status": "witness",
+      "reports": {
+        "Unreachable_Recovery": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 34,
+      "distinct": 33,
+      "queued": 0,
+      "tlcElapsed": "09s",
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.484,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V8ResponseLoss.cfg",
+        "-inv",
+        "Unreachable_Recovery",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedResponseLoss.tla"
+      ],
+      "moduleSha256": "febdb680728c461d61c09a1ea20a617183eb1eed11ac4ea98a395c3c54949e49",
+      "configSha256": "25160dc389ee2aece2845152d047a8b9e22e78d8d1bf14e29ed4ce9ecc0b5b8d",
+      "trace": "formal/V8ResponseLoss.search.trace.json",
+      "traceSha256": "f459268506718ea323ae0ee59a4aeef8701b6bf991b6e4ce3a654abb92c121bb",
+      "module": "order/GeneratedResponseLoss.tla",
+      "config": "order/V8ResponseLoss.cfg",
+      "reportSeconds": 0.035875,
+      "report": "formal/V8ResponseLoss.search.report.json"
+    }
+  },
+  "V8CreationCrash": {
+    "expected": {
+      "case": "V8CreationCrash",
+      "variant": "V8",
+      "plan": "CreationCrash",
+      "witness": "CrashRecovery",
+      "basis": "Заказ и намерение выживают вместе после перезапуска"
+    },
+    "plan": {
+      "rule": "F3",
+      "budget": 1,
+      "boundaries": [
+        "AfterCreation",
+        "BetweenCommits"
+      ]
+    },
+    "parameters": {
+      "initialStock": {
+        "operator": "=",
+        "value": "10"
+      },
+      "initialBalance": {
+        "operator": "=",
+        "value": "10000"
+      },
+      "rejectConfirmation": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "idempotentCharge": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "assumeTimeoutFailed": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "refundOnRejection": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "atomicCreation": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "claimOnce": {
+        "operator": "=",
+        "value": "FALSE"
+      }
+    },
+    "safety": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 44,
+        "distinct": 42,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.016,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8CreationCrash.cfg",
+          "-continue",
+          "GeneratedCreationCrash.tla"
+        ],
+        "moduleSha256": "34e0e80d45ddf93b9564571c078247631d072c62b65d9f56c2e18e9385e9f0e0",
+        "configSha256": "25160dc389ee2aece2845152d047a8b9e22e78d8d1bf14e29ed4ce9ecc0b5b8d",
+        "module": "order/GeneratedCreationCrash.tla",
+        "config": "order/V8CreationCrash.cfg"
+      },
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 44,
+        "distinct": 42,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 8.984,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8CreationCrash.cfg",
+          "-continue",
+          "GeneratedCreationCrash.tla"
+        ],
+        "moduleSha256": "34e0e80d45ddf93b9564571c078247631d072c62b65d9f56c2e18e9385e9f0e0",
+        "configSha256": "25160dc389ee2aece2845152d047a8b9e22e78d8d1bf14e29ed4ce9ecc0b5b8d",
+        "module": "order/GeneratedCreationCrash.tla",
+        "config": "order/V8CreationCrash.cfg"
+      },
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 44,
+        "distinct": 42,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.031,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8CreationCrash.cfg",
+          "-continue",
+          "GeneratedCreationCrash.tla"
+        ],
+        "moduleSha256": "34e0e80d45ddf93b9564571c078247631d072c62b65d9f56c2e18e9385e9f0e0",
+        "configSha256": "25160dc389ee2aece2845152d047a8b9e22e78d8d1bf14e29ed4ce9ecc0b5b8d",
+        "module": "order/GeneratedCreationCrash.tla",
+        "config": "order/V8CreationCrash.cfg"
+      }
+    ],
+    "work": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 44,
+        "distinct": 42,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.093,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8CreationCrash.work.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedCreationCrash.tla"
+        ],
+        "moduleSha256": "34e0e80d45ddf93b9564571c078247631d072c62b65d9f56c2e18e9385e9f0e0",
+        "configSha256": "93d1e738753145fb345ffa8e51abaca6f6bb6fd1d38a92d6ed59f672d7b832e3",
+        "module": "order/GeneratedCreationCrash.tla",
+        "config": "order/V8CreationCrash.work.cfg"
+      }
+    ],
+    "live": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 44,
+        "distinct": 42,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.094,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8CreationCrash.live.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedCreationCrash.tla"
+        ],
+        "moduleSha256": "34e0e80d45ddf93b9564571c078247631d072c62b65d9f56c2e18e9385e9f0e0",
+        "configSha256": "15dbfa3dcb9afc2723872a322d807c8da1ada7d7594472968a3d5bcefe03f185",
+        "module": "order/GeneratedCreationCrash.tla",
+        "config": "order/V8CreationCrash.live.cfg"
+      }
+    ],
+    "safetyChecks": {
+      "TypeOK": "passed",
+      "Check_PaymentConsistency": "passed",
+      "Check_InventoryConsistency": "passed",
+      "Check_NoDoubleCharge": "passed",
+      "Check_NonNegativeStock": "passed",
+      "Check_CompensationConsistency": "passed",
+      "Check_NoDoubleRefund": "passed",
+      "Check_NonNegativeBalance": "passed",
+      "Check_StockConservation": "passed",
+      "Check_BalanceConservation": "passed",
+      "Check_EffectIdentity": "passed",
+      "Check_RefundLink": "passed"
+    },
+    "structuralDeadlock": false,
+    "timing": {
+      "safety": {
+        "n": 3,
+        "median": 9.016,
+        "min": 8.984,
+        "max": 9.031,
+        "stable": true
+      },
+      "work": {
+        "n": 1,
+        "median": 9.093,
+        "min": 9.093,
+        "max": 9.093,
+        "stable": true
+      },
+      "live": {
+        "n": 1,
+        "median": 9.094,
+        "min": 9.094,
+        "max": 9.094,
+        "stable": true
+      }
+    },
+    "matches": true,
+    "search": {
+      "status": "witness",
+      "reports": {
+        "Unreachable_CrashRecovery": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 43,
+      "distinct": 42,
+      "queued": 0,
+      "tlcElapsed": "09s",
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.484,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V8CreationCrash.cfg",
+        "-inv",
+        "Unreachable_CrashRecovery",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedCreationCrash.tla"
+      ],
+      "moduleSha256": "34e0e80d45ddf93b9564571c078247631d072c62b65d9f56c2e18e9385e9f0e0",
+      "configSha256": "25160dc389ee2aece2845152d047a8b9e22e78d8d1bf14e29ed4ce9ecc0b5b8d",
+      "trace": "formal/V8CreationCrash.search.trace.json",
+      "traceSha256": "4921b51400ebcb797b881a221eb33f56aa5e00ed29603157776affe1a935b8a7",
+      "module": "order/GeneratedCreationCrash.tla",
+      "config": "order/V8CreationCrash.cfg",
+      "reportSeconds": 0.034612,
+      "report": "formal/V8CreationCrash.search.report.json"
+    }
+  },
+  "V8ResponseCrash": {
+    "expected": {
+      "case": "V8ResponseCrash",
+      "variant": "V8",
+      "plan": "ResponseCrash",
+      "witness": "CrashReplay",
+      "basis": "Утрата сырого ответа не удаляет READY и квитанцию"
+    },
+    "plan": {
+      "rule": "F3",
+      "budget": 1,
+      "boundaries": [
+        "ChargeResponse"
+      ]
+    },
+    "parameters": {
+      "initialStock": {
+        "operator": "=",
+        "value": "10"
+      },
+      "initialBalance": {
+        "operator": "=",
+        "value": "10000"
+      },
+      "rejectConfirmation": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "idempotentCharge": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "assumeTimeoutFailed": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "refundOnRejection": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "atomicCreation": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "claimOnce": {
+        "operator": "=",
+        "value": "FALSE"
+      }
+    },
+    "safety": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 35,
+        "distinct": 33,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 8.985,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8ResponseCrash.cfg",
+          "-continue",
+          "GeneratedResponseCrash.tla"
+        ],
+        "moduleSha256": "d88ded4f722c4eb2fc441cab5f1a6848be0aa834af3537ec5bf78660271c0ce5",
+        "configSha256": "25160dc389ee2aece2845152d047a8b9e22e78d8d1bf14e29ed4ce9ecc0b5b8d",
+        "module": "order/GeneratedResponseCrash.tla",
+        "config": "order/V8ResponseCrash.cfg"
+      }
+    ],
+    "work": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 35,
+        "distinct": 33,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.047,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8ResponseCrash.work.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedResponseCrash.tla"
+        ],
+        "moduleSha256": "d88ded4f722c4eb2fc441cab5f1a6848be0aa834af3537ec5bf78660271c0ce5",
+        "configSha256": "93d1e738753145fb345ffa8e51abaca6f6bb6fd1d38a92d6ed59f672d7b832e3",
+        "module": "order/GeneratedResponseCrash.tla",
+        "config": "order/V8ResponseCrash.work.cfg"
+      }
+    ],
+    "live": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 35,
+        "distinct": 33,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.078,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8ResponseCrash.live.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedResponseCrash.tla"
+        ],
+        "moduleSha256": "d88ded4f722c4eb2fc441cab5f1a6848be0aa834af3537ec5bf78660271c0ce5",
+        "configSha256": "15dbfa3dcb9afc2723872a322d807c8da1ada7d7594472968a3d5bcefe03f185",
+        "module": "order/GeneratedResponseCrash.tla",
+        "config": "order/V8ResponseCrash.live.cfg"
+      }
+    ],
+    "safetyChecks": {
+      "TypeOK": "passed",
+      "Check_PaymentConsistency": "passed",
+      "Check_InventoryConsistency": "passed",
+      "Check_NoDoubleCharge": "passed",
+      "Check_NonNegativeStock": "passed",
+      "Check_CompensationConsistency": "passed",
+      "Check_NoDoubleRefund": "passed",
+      "Check_NonNegativeBalance": "passed",
+      "Check_StockConservation": "passed",
+      "Check_BalanceConservation": "passed",
+      "Check_EffectIdentity": "passed",
+      "Check_RefundLink": "passed"
+    },
+    "structuralDeadlock": false,
+    "timing": {
+      "safety": {
+        "n": 1,
+        "median": 8.985,
+        "min": 8.985,
+        "max": 8.985,
+        "stable": true
+      },
+      "work": {
+        "n": 1,
+        "median": 9.047,
+        "min": 9.047,
+        "max": 9.047,
+        "stable": true
+      },
+      "live": {
+        "n": 1,
+        "median": 9.078,
+        "min": 9.078,
+        "max": 9.078,
+        "stable": true
+      }
+    },
+    "matches": true,
+    "search": {
+      "status": "witness",
+      "reports": {
+        "Unreachable_CrashReplay": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 34,
+      "distinct": 33,
+      "queued": 0,
+      "tlcElapsed": "09s",
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.5,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V8ResponseCrash.cfg",
+        "-inv",
+        "Unreachable_CrashReplay",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedResponseCrash.tla"
+      ],
+      "moduleSha256": "d88ded4f722c4eb2fc441cab5f1a6848be0aa834af3537ec5bf78660271c0ce5",
+      "configSha256": "25160dc389ee2aece2845152d047a8b9e22e78d8d1bf14e29ed4ce9ecc0b5b8d",
+      "trace": "formal/V8ResponseCrash.search.trace.json",
+      "traceSha256": "3b6795bf68d88aba070865af8e8dd8f63dd9385ad0dc42419f69d7375d6f3a05",
+      "module": "order/GeneratedResponseCrash.tla",
+      "config": "order/V8ResponseCrash.cfg",
+      "reportSeconds": 0.047534,
+      "report": "formal/V8ResponseCrash.search.report.json"
+    }
+  },
+  "V8Combined": {
+    "expected": {
+      "case": "V8Combined",
+      "variant": "V8",
+      "plan": "Combined",
+      "witness": "AllFaults",
+      "basis": "Восстановление из outbox и дедупликация работают при совместном бюджете"
+    },
+    "plan": {
+      "rules": [
+        {
+          "rule": "F1",
+          "budget": 2,
+          "boundaries": [
+            "ReserveFirst",
+            "ChargeFirst"
+          ]
+        },
+        {
+          "rule": "F2",
+          "budget": 1,
+          "boundaries": [
+            "CommitCharge"
+          ]
+        },
+        {
+          "rule": "F3",
+          "budget": 1,
+          "boundaries": [
+            "AfterCreation"
+          ]
+        }
+      ]
+    },
+    "parameters": {
+      "initialStock": {
+        "operator": "=",
+        "value": "10"
+      },
+      "initialBalance": {
+        "operator": "=",
+        "value": "10000"
+      },
+      "rejectConfirmation": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "idempotentCharge": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "assumeTimeoutFailed": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "refundOnRejection": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "atomicCreation": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "claimOnce": {
+        "operator": "=",
+        "value": "FALSE"
+      }
+    },
+    "safety": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 236,
+        "distinct": 220,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.078,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8Combined.cfg",
+          "-continue",
+          "GeneratedCombined.tla"
+        ],
+        "moduleSha256": "0d6e463aee878230e68c8a2f1ef2eeec90e2933ac28ee47808ad91322b036bd9",
+        "configSha256": "25160dc389ee2aece2845152d047a8b9e22e78d8d1bf14e29ed4ce9ecc0b5b8d",
+        "module": "order/GeneratedCombined.tla",
+        "config": "order/V8Combined.cfg"
+      },
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 236,
+        "distinct": 220,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.0,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8Combined.cfg",
+          "-continue",
+          "GeneratedCombined.tla"
+        ],
+        "moduleSha256": "0d6e463aee878230e68c8a2f1ef2eeec90e2933ac28ee47808ad91322b036bd9",
+        "configSha256": "25160dc389ee2aece2845152d047a8b9e22e78d8d1bf14e29ed4ce9ecc0b5b8d",
+        "module": "order/GeneratedCombined.tla",
+        "config": "order/V8Combined.cfg"
+      },
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 236,
+        "distinct": 220,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.047,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8Combined.cfg",
+          "-continue",
+          "GeneratedCombined.tla"
+        ],
+        "moduleSha256": "0d6e463aee878230e68c8a2f1ef2eeec90e2933ac28ee47808ad91322b036bd9",
+        "configSha256": "25160dc389ee2aece2845152d047a8b9e22e78d8d1bf14e29ed4ce9ecc0b5b8d",
+        "module": "order/GeneratedCombined.tla",
+        "config": "order/V8Combined.cfg"
+      }
+    ],
+    "work": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 236,
+        "distinct": 220,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 8.969,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8Combined.work.cfg",
+          "GeneratedCombined.tla"
+        ],
+        "moduleSha256": "0d6e463aee878230e68c8a2f1ef2eeec90e2933ac28ee47808ad91322b036bd9",
+        "configSha256": "93d1e738753145fb345ffa8e51abaca6f6bb6fd1d38a92d6ed59f672d7b832e3",
+        "module": "order/GeneratedCombined.tla",
+        "config": "order/V8Combined.work.cfg"
+      },
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 236,
+        "distinct": 220,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.062,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8Combined.work.cfg",
+          "GeneratedCombined.tla"
+        ],
+        "moduleSha256": "0d6e463aee878230e68c8a2f1ef2eeec90e2933ac28ee47808ad91322b036bd9",
+        "configSha256": "93d1e738753145fb345ffa8e51abaca6f6bb6fd1d38a92d6ed59f672d7b832e3",
+        "module": "order/GeneratedCombined.tla",
+        "config": "order/V8Combined.work.cfg"
+      },
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 236,
+        "distinct": 220,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.031,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8Combined.work.cfg",
+          "GeneratedCombined.tla"
+        ],
+        "moduleSha256": "0d6e463aee878230e68c8a2f1ef2eeec90e2933ac28ee47808ad91322b036bd9",
+        "configSha256": "93d1e738753145fb345ffa8e51abaca6f6bb6fd1d38a92d6ed59f672d7b832e3",
+        "module": "order/GeneratedCombined.tla",
+        "config": "order/V8Combined.work.cfg"
+      }
+    ],
+    "live": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 236,
+        "distinct": 220,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.078,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8Combined.live.cfg",
+          "GeneratedCombined.tla"
+        ],
+        "moduleSha256": "0d6e463aee878230e68c8a2f1ef2eeec90e2933ac28ee47808ad91322b036bd9",
+        "configSha256": "15dbfa3dcb9afc2723872a322d807c8da1ada7d7594472968a3d5bcefe03f185",
+        "module": "order/GeneratedCombined.tla",
+        "config": "order/V8Combined.live.cfg"
+      },
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 236,
+        "distinct": 220,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.094,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8Combined.live.cfg",
+          "GeneratedCombined.tla"
+        ],
+        "moduleSha256": "0d6e463aee878230e68c8a2f1ef2eeec90e2933ac28ee47808ad91322b036bd9",
+        "configSha256": "15dbfa3dcb9afc2723872a322d807c8da1ada7d7594472968a3d5bcefe03f185",
+        "module": "order/GeneratedCombined.tla",
+        "config": "order/V8Combined.live.cfg"
+      },
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 236,
+        "distinct": 220,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.109,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8Combined.live.cfg",
+          "GeneratedCombined.tla"
+        ],
+        "moduleSha256": "0d6e463aee878230e68c8a2f1ef2eeec90e2933ac28ee47808ad91322b036bd9",
+        "configSha256": "15dbfa3dcb9afc2723872a322d807c8da1ada7d7594472968a3d5bcefe03f185",
+        "module": "order/GeneratedCombined.tla",
+        "config": "order/V8Combined.live.cfg"
+      }
+    ],
+    "safetyChecks": {
+      "TypeOK": "passed",
+      "Check_PaymentConsistency": "passed",
+      "Check_InventoryConsistency": "passed",
+      "Check_NoDoubleCharge": "passed",
+      "Check_NonNegativeStock": "passed",
+      "Check_CompensationConsistency": "passed",
+      "Check_NoDoubleRefund": "passed",
+      "Check_NonNegativeBalance": "passed",
+      "Check_StockConservation": "passed",
+      "Check_BalanceConservation": "passed",
+      "Check_EffectIdentity": "passed",
+      "Check_RefundLink": "passed"
+    },
+    "structuralDeadlock": false,
+    "timing": {
+      "safety": {
+        "n": 3,
+        "median": 9.047,
+        "min": 9.0,
+        "max": 9.078,
+        "stable": true
+      },
+      "work": {
+        "n": 3,
+        "median": 9.031,
+        "min": 8.969,
+        "max": 9.062,
+        "stable": true
+      },
+      "live": {
+        "n": 3,
+        "median": 9.094,
+        "min": 9.078,
+        "max": 9.109,
+        "stable": true
+      }
+    },
+    "matches": true,
+    "search": {
+      "status": "witness",
+      "reports": {
+        "Unreachable_AllFaults": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 235,
+      "distinct": 220,
+      "queued": 0,
+      "tlcElapsed": "09s",
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.5,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V8Combined.cfg",
+        "-inv",
+        "Unreachable_AllFaults",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedCombined.tla"
+      ],
+      "moduleSha256": "0d6e463aee878230e68c8a2f1ef2eeec90e2933ac28ee47808ad91322b036bd9",
+      "configSha256": "25160dc389ee2aece2845152d047a8b9e22e78d8d1bf14e29ed4ce9ecc0b5b8d",
+      "trace": "formal/V8Combined.search.trace.json",
+      "traceSha256": "bb64f98f4cf463accf5ae73b6b135d897a99419f47a1620b100d56cc4491d171",
+      "module": "order/GeneratedCombined.tla",
+      "config": "order/V8Combined.cfg",
+      "reportSeconds": 0.048376,
+      "report": "formal/V8Combined.search.report.json"
+    },
+    "progressWithTrace": {
+      "work": {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 236,
+        "distinct": 220,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.109,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8Combined.work.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedCombined.tla"
+        ],
+        "moduleSha256": "0d6e463aee878230e68c8a2f1ef2eeec90e2933ac28ee47808ad91322b036bd9",
+        "configSha256": "93d1e738753145fb345ffa8e51abaca6f6bb6fd1d38a92d6ed59f672d7b832e3",
+        "module": "order/GeneratedCombined.tla",
+        "config": "order/V8Combined.work.cfg"
+      },
+      "live": {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 236,
+        "distinct": 220,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.157,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8Combined.live.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedCombined.tla"
+        ],
+        "moduleSha256": "0d6e463aee878230e68c8a2f1ef2eeec90e2933ac28ee47808ad91322b036bd9",
+        "configSha256": "15dbfa3dcb9afc2723872a322d807c8da1ada7d7594472968a3d5bcefe03f185",
+        "module": "order/GeneratedCombined.tla",
+        "config": "order/V8Combined.live.cfg"
+      }
+    }
+  },
+  "V8Compensate": {
+    "expected": {
+      "case": "V8Compensate",
+      "variant": "V8",
+      "plan": "NoFault",
+      "reject": true,
+      "witness": "Compensated",
+      "basis": "Отклонение подтверждения запускает возврат и освобождение"
+    },
+    "plan": {
+      "rule": "F2",
+      "budget": 0,
+      "boundaries": []
+    },
+    "parameters": {
+      "initialStock": {
+        "operator": "=",
+        "value": "10"
+      },
+      "initialBalance": {
+        "operator": "=",
+        "value": "10000"
+      },
+      "rejectConfirmation": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "idempotentCharge": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "assumeTimeoutFailed": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "refundOnRejection": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "atomicCreation": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "claimOnce": {
+        "operator": "=",
+        "value": "FALSE"
+      }
+    },
+    "safety": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 41,
+        "distinct": 40,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.015,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8Compensate.cfg",
+          "-continue",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "3995af08a471102c4b5c8561413e346e2d478c13264f2511377daab6cb442a22",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V8Compensate.cfg"
+      },
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 41,
+        "distinct": 40,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 8.985,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8Compensate.cfg",
+          "-continue",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "3995af08a471102c4b5c8561413e346e2d478c13264f2511377daab6cb442a22",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V8Compensate.cfg"
+      },
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 41,
+        "distinct": 40,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.047,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8Compensate.cfg",
+          "-continue",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "3995af08a471102c4b5c8561413e346e2d478c13264f2511377daab6cb442a22",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V8Compensate.cfg"
+      }
+    ],
+    "work": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 41,
+        "distinct": 40,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.063,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8Compensate.work.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "446f711b7659a0157effa79123d3e2f57589dbd3cfa211f2177ed8077f9a4fa8",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V8Compensate.work.cfg"
+      }
+    ],
+    "live": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 41,
+        "distinct": 40,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.063,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8Compensate.live.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "c50759c01f2f733e7c37c09e2ae81f613d25c7be35a3edeefdfec39c321b36a1",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V8Compensate.live.cfg"
+      }
+    ],
+    "safetyChecks": {
+      "TypeOK": "passed",
+      "Check_PaymentConsistency": "passed",
+      "Check_InventoryConsistency": "passed",
+      "Check_NoDoubleCharge": "passed",
+      "Check_NonNegativeStock": "passed",
+      "Check_CompensationConsistency": "passed",
+      "Check_NoDoubleRefund": "passed",
+      "Check_NonNegativeBalance": "passed",
+      "Check_StockConservation": "passed",
+      "Check_BalanceConservation": "passed",
+      "Check_EffectIdentity": "passed",
+      "Check_RefundLink": "passed"
+    },
+    "structuralDeadlock": false,
+    "timing": {
+      "safety": {
+        "n": 3,
+        "median": 9.015,
+        "min": 8.985,
+        "max": 9.047,
+        "stable": true
+      },
+      "work": {
+        "n": 1,
+        "median": 9.063,
+        "min": 9.063,
+        "max": 9.063,
+        "stable": true
+      },
+      "live": {
+        "n": 1,
+        "median": 9.063,
+        "min": 9.063,
+        "max": 9.063,
+        "stable": true
+      }
+    },
+    "matches": true,
+    "search": {
+      "status": "witness",
+      "reports": {
+        "Unreachable_Compensated": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 40,
+      "distinct": 40,
+      "queued": 0,
+      "tlcElapsed": "09s",
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.484,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V8Compensate.cfg",
+        "-inv",
+        "Unreachable_Compensated",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedNoFault.tla"
+      ],
+      "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+      "configSha256": "3995af08a471102c4b5c8561413e346e2d478c13264f2511377daab6cb442a22",
+      "trace": "formal/V8Compensate.search.trace.json",
+      "traceSha256": "1cf1ed865d90f51952182c42ad6a7a02427c0d60a9b2539a4ad70f757931a701",
+      "module": "order/GeneratedNoFault.tla",
+      "config": "order/V8Compensate.cfg",
+      "reportSeconds": 0.04532,
+      "report": "formal/V8Compensate.search.report.json"
+    }
+  },
+  "V8RefundLoss": {
+    "expected": {
+      "case": "V8RefundLoss",
+      "variant": "V8",
+      "plan": "RefundLoss",
+      "reject": true,
+      "witness": "CompensationRecovery",
+      "basis": "Повтор возврата читает сохранённую квитанцию"
+    },
+    "plan": {
+      "rule": "F2",
+      "budget": 1,
+      "boundaries": [
+        "CommitRefund"
+      ]
+    },
+    "parameters": {
+      "initialStock": {
+        "operator": "=",
+        "value": "10"
+      },
+      "initialBalance": {
+        "operator": "=",
+        "value": "10000"
+      },
+      "rejectConfirmation": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "idempotentCharge": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "assumeTimeoutFailed": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "refundOnRejection": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "atomicCreation": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "claimOnce": {
+        "operator": "=",
+        "value": "FALSE"
+      }
+    },
+    "safety": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 63,
+        "distinct": 61,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.016,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8RefundLoss.cfg",
+          "-continue",
+          "GeneratedRefundLoss.tla"
+        ],
+        "moduleSha256": "cead8e5f8ed9d4abab006ecb7c573e071b5bc795e53d7e85c1164a040b32b1eb",
+        "configSha256": "3995af08a471102c4b5c8561413e346e2d478c13264f2511377daab6cb442a22",
+        "module": "order/GeneratedRefundLoss.tla",
+        "config": "order/V8RefundLoss.cfg"
+      },
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 63,
+        "distinct": 61,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 8.953,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8RefundLoss.cfg",
+          "-continue",
+          "GeneratedRefundLoss.tla"
+        ],
+        "moduleSha256": "cead8e5f8ed9d4abab006ecb7c573e071b5bc795e53d7e85c1164a040b32b1eb",
+        "configSha256": "3995af08a471102c4b5c8561413e346e2d478c13264f2511377daab6cb442a22",
+        "module": "order/GeneratedRefundLoss.tla",
+        "config": "order/V8RefundLoss.cfg"
+      },
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 63,
+        "distinct": 61,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.031,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8RefundLoss.cfg",
+          "-continue",
+          "GeneratedRefundLoss.tla"
+        ],
+        "moduleSha256": "cead8e5f8ed9d4abab006ecb7c573e071b5bc795e53d7e85c1164a040b32b1eb",
+        "configSha256": "3995af08a471102c4b5c8561413e346e2d478c13264f2511377daab6cb442a22",
+        "module": "order/GeneratedRefundLoss.tla",
+        "config": "order/V8RefundLoss.cfg"
+      }
+    ],
+    "work": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 63,
+        "distinct": 61,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.063,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8RefundLoss.work.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedRefundLoss.tla"
+        ],
+        "moduleSha256": "cead8e5f8ed9d4abab006ecb7c573e071b5bc795e53d7e85c1164a040b32b1eb",
+        "configSha256": "446f711b7659a0157effa79123d3e2f57589dbd3cfa211f2177ed8077f9a4fa8",
+        "module": "order/GeneratedRefundLoss.tla",
+        "config": "order/V8RefundLoss.work.cfg"
+      }
+    ],
+    "live": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 63,
+        "distinct": 61,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.093,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8RefundLoss.live.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedRefundLoss.tla"
+        ],
+        "moduleSha256": "cead8e5f8ed9d4abab006ecb7c573e071b5bc795e53d7e85c1164a040b32b1eb",
+        "configSha256": "c50759c01f2f733e7c37c09e2ae81f613d25c7be35a3edeefdfec39c321b36a1",
+        "module": "order/GeneratedRefundLoss.tla",
+        "config": "order/V8RefundLoss.live.cfg"
+      }
+    ],
+    "safetyChecks": {
+      "TypeOK": "passed",
+      "Check_PaymentConsistency": "passed",
+      "Check_InventoryConsistency": "passed",
+      "Check_NoDoubleCharge": "passed",
+      "Check_NonNegativeStock": "passed",
+      "Check_CompensationConsistency": "passed",
+      "Check_NoDoubleRefund": "passed",
+      "Check_NonNegativeBalance": "passed",
+      "Check_StockConservation": "passed",
+      "Check_BalanceConservation": "passed",
+      "Check_EffectIdentity": "passed",
+      "Check_RefundLink": "passed"
+    },
+    "structuralDeadlock": false,
+    "timing": {
+      "safety": {
+        "n": 3,
+        "median": 9.016,
+        "min": 8.953,
+        "max": 9.031,
+        "stable": true
+      },
+      "work": {
+        "n": 1,
+        "median": 9.063,
+        "min": 9.063,
+        "max": 9.063,
+        "stable": true
+      },
+      "live": {
+        "n": 1,
+        "median": 9.093,
+        "min": 9.093,
+        "max": 9.093,
+        "stable": true
+      }
+    },
+    "matches": true,
+    "search": {
+      "status": "witness",
+      "reports": {
+        "Unreachable_CompensationRecovery": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 62,
+      "distinct": 61,
+      "queued": 0,
+      "tlcElapsed": "09s",
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.484,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V8RefundLoss.cfg",
+        "-inv",
+        "Unreachable_CompensationRecovery",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedRefundLoss.tla"
+      ],
+      "moduleSha256": "cead8e5f8ed9d4abab006ecb7c573e071b5bc795e53d7e85c1164a040b32b1eb",
+      "configSha256": "3995af08a471102c4b5c8561413e346e2d478c13264f2511377daab6cb442a22",
+      "trace": "formal/V8RefundLoss.search.trace.json",
+      "traceSha256": "b85ac388c78f00319b328fb143a5421693086f912bd918fdc88ab10ced2c3aaa",
+      "module": "order/GeneratedRefundLoss.tla",
+      "config": "order/V8RefundLoss.cfg",
+      "reportSeconds": 0.045448,
+      "report": "formal/V8RefundLoss.search.report.json"
+    }
+  },
+  "V8ReleaseLoss": {
+    "expected": {
+      "case": "V8ReleaseLoss",
+      "variant": "V8",
+      "plan": "ReleaseLoss",
+      "reject": true,
+      "witness": "CompensationRecovery",
+      "basis": "Повтор освобождения читает сохранённую квитанцию"
+    },
+    "plan": {
+      "rule": "F2",
+      "budget": 1,
+      "boundaries": [
+        "CommitRelease"
+      ]
+    },
+    "parameters": {
+      "initialStock": {
+        "operator": "=",
+        "value": "10"
+      },
+      "initialBalance": {
+        "operator": "=",
+        "value": "10000"
+      },
+      "rejectConfirmation": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "idempotentCharge": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "assumeTimeoutFailed": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "refundOnRejection": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "atomicCreation": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "claimOnce": {
+        "operator": "=",
+        "value": "FALSE"
+      }
+    },
+    "safety": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 54,
+        "distinct": 52,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.016,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8ReleaseLoss.cfg",
+          "-continue",
+          "GeneratedReleaseLoss.tla"
+        ],
+        "moduleSha256": "24220ec98251e7c0a9eca45a8c955a70354dbc82fc703d2d1b03bacd9d70190a",
+        "configSha256": "3995af08a471102c4b5c8561413e346e2d478c13264f2511377daab6cb442a22",
+        "module": "order/GeneratedReleaseLoss.tla",
+        "config": "order/V8ReleaseLoss.cfg"
+      },
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 54,
+        "distinct": 52,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 8.922,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8ReleaseLoss.cfg",
+          "-continue",
+          "GeneratedReleaseLoss.tla"
+        ],
+        "moduleSha256": "24220ec98251e7c0a9eca45a8c955a70354dbc82fc703d2d1b03bacd9d70190a",
+        "configSha256": "3995af08a471102c4b5c8561413e346e2d478c13264f2511377daab6cb442a22",
+        "module": "order/GeneratedReleaseLoss.tla",
+        "config": "order/V8ReleaseLoss.cfg"
+      },
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 54,
+        "distinct": 52,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.0,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8ReleaseLoss.cfg",
+          "-continue",
+          "GeneratedReleaseLoss.tla"
+        ],
+        "moduleSha256": "24220ec98251e7c0a9eca45a8c955a70354dbc82fc703d2d1b03bacd9d70190a",
+        "configSha256": "3995af08a471102c4b5c8561413e346e2d478c13264f2511377daab6cb442a22",
+        "module": "order/GeneratedReleaseLoss.tla",
+        "config": "order/V8ReleaseLoss.cfg"
+      }
+    ],
+    "work": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 54,
+        "distinct": 52,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.062,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8ReleaseLoss.work.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedReleaseLoss.tla"
+        ],
+        "moduleSha256": "24220ec98251e7c0a9eca45a8c955a70354dbc82fc703d2d1b03bacd9d70190a",
+        "configSha256": "446f711b7659a0157effa79123d3e2f57589dbd3cfa211f2177ed8077f9a4fa8",
+        "module": "order/GeneratedReleaseLoss.tla",
+        "config": "order/V8ReleaseLoss.work.cfg"
+      }
+    ],
+    "live": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 54,
+        "distinct": 52,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.109,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8ReleaseLoss.live.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedReleaseLoss.tla"
+        ],
+        "moduleSha256": "24220ec98251e7c0a9eca45a8c955a70354dbc82fc703d2d1b03bacd9d70190a",
+        "configSha256": "c50759c01f2f733e7c37c09e2ae81f613d25c7be35a3edeefdfec39c321b36a1",
+        "module": "order/GeneratedReleaseLoss.tla",
+        "config": "order/V8ReleaseLoss.live.cfg"
+      }
+    ],
+    "safetyChecks": {
+      "TypeOK": "passed",
+      "Check_PaymentConsistency": "passed",
+      "Check_InventoryConsistency": "passed",
+      "Check_NoDoubleCharge": "passed",
+      "Check_NonNegativeStock": "passed",
+      "Check_CompensationConsistency": "passed",
+      "Check_NoDoubleRefund": "passed",
+      "Check_NonNegativeBalance": "passed",
+      "Check_StockConservation": "passed",
+      "Check_BalanceConservation": "passed",
+      "Check_EffectIdentity": "passed",
+      "Check_RefundLink": "passed"
+    },
+    "structuralDeadlock": false,
+    "timing": {
+      "safety": {
+        "n": 3,
+        "median": 9.0,
+        "min": 8.922,
+        "max": 9.016,
+        "stable": true
+      },
+      "work": {
+        "n": 1,
+        "median": 9.062,
+        "min": 9.062,
+        "max": 9.062,
+        "stable": true
+      },
+      "live": {
+        "n": 1,
+        "median": 9.109,
+        "min": 9.109,
+        "max": 9.109,
+        "stable": true
+      }
+    },
+    "matches": true,
+    "search": {
+      "status": "witness",
+      "reports": {
+        "Unreachable_CompensationRecovery": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 53,
+      "distinct": 52,
+      "queued": 0,
+      "tlcElapsed": "08s",
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.485,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V8ReleaseLoss.cfg",
+        "-inv",
+        "Unreachable_CompensationRecovery",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedReleaseLoss.tla"
+      ],
+      "moduleSha256": "24220ec98251e7c0a9eca45a8c955a70354dbc82fc703d2d1b03bacd9d70190a",
+      "configSha256": "3995af08a471102c4b5c8561413e346e2d478c13264f2511377daab6cb442a22",
+      "trace": "formal/V8ReleaseLoss.search.trace.json",
+      "traceSha256": "c62cfddfe61c7efee494b63b8aa47450747a2ee0861e21d4767092008d080265",
+      "module": "order/GeneratedReleaseLoss.tla",
+      "config": "order/V8ReleaseLoss.cfg",
+      "reportSeconds": 0.036001,
+      "report": "formal/V8ReleaseLoss.search.report.json"
+    }
+  },
+  "V8ResponseCrashReject": {
+    "expected": {
+      "case": "V8ResponseCrashReject",
+      "variant": "V8",
+      "plan": "ResponseCrash",
+      "reject": true,
+      "witness": "Compensated",
+      "basis": "Повтор после перезапуска использует квитанцию; отклонение подтверждения ведёт к компенсации. Свидетель Compensated не требует инъекции F3"
+    },
+    "plan": {
+      "rule": "F3",
+      "budget": 1,
+      "boundaries": [
+        "ChargeResponse"
+      ]
+    },
+    "parameters": {
+      "initialStock": {
+        "operator": "=",
+        "value": "10"
+      },
+      "initialBalance": {
+        "operator": "=",
+        "value": "10000"
+      },
+      "rejectConfirmation": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "idempotentCharge": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "assumeTimeoutFailed": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "refundOnRejection": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "atomicCreation": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "claimOnce": {
+        "operator": "=",
+        "value": "FALSE"
+      }
+    },
+    "safety": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 73,
+        "distinct": 71,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.047,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8ResponseCrashReject.cfg",
+          "-continue",
+          "GeneratedResponseCrash.tla"
+        ],
+        "moduleSha256": "d88ded4f722c4eb2fc441cab5f1a6848be0aa834af3537ec5bf78660271c0ce5",
+        "configSha256": "3995af08a471102c4b5c8561413e346e2d478c13264f2511377daab6cb442a22",
+        "module": "order/GeneratedResponseCrash.tla",
+        "config": "order/V8ResponseCrashReject.cfg"
+      }
+    ],
+    "work": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 73,
+        "distinct": 71,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.094,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8ResponseCrashReject.work.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedResponseCrash.tla"
+        ],
+        "moduleSha256": "d88ded4f722c4eb2fc441cab5f1a6848be0aa834af3537ec5bf78660271c0ce5",
+        "configSha256": "446f711b7659a0157effa79123d3e2f57589dbd3cfa211f2177ed8077f9a4fa8",
+        "module": "order/GeneratedResponseCrash.tla",
+        "config": "order/V8ResponseCrashReject.work.cfg"
+      }
+    ],
+    "live": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 73,
+        "distinct": 71,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.093,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V8ResponseCrashReject.live.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedResponseCrash.tla"
+        ],
+        "moduleSha256": "d88ded4f722c4eb2fc441cab5f1a6848be0aa834af3537ec5bf78660271c0ce5",
+        "configSha256": "c50759c01f2f733e7c37c09e2ae81f613d25c7be35a3edeefdfec39c321b36a1",
+        "module": "order/GeneratedResponseCrash.tla",
+        "config": "order/V8ResponseCrashReject.live.cfg"
+      }
+    ],
+    "safetyChecks": {
+      "TypeOK": "passed",
+      "Check_PaymentConsistency": "passed",
+      "Check_InventoryConsistency": "passed",
+      "Check_NoDoubleCharge": "passed",
+      "Check_NonNegativeStock": "passed",
+      "Check_CompensationConsistency": "passed",
+      "Check_NoDoubleRefund": "passed",
+      "Check_NonNegativeBalance": "passed",
+      "Check_StockConservation": "passed",
+      "Check_BalanceConservation": "passed",
+      "Check_EffectIdentity": "passed",
+      "Check_RefundLink": "passed"
+    },
+    "structuralDeadlock": false,
+    "timing": {
+      "safety": {
+        "n": 1,
+        "median": 9.047,
+        "min": 9.047,
+        "max": 9.047,
+        "stable": true
+      },
+      "work": {
+        "n": 1,
+        "median": 9.094,
+        "min": 9.094,
+        "max": 9.094,
+        "stable": true
+      },
+      "live": {
+        "n": 1,
+        "median": 9.093,
+        "min": 9.093,
+        "max": 9.093,
+        "stable": true
+      }
+    },
+    "matches": true,
+    "search": {
+      "status": "witness",
+      "reports": {
+        "Unreachable_Compensated": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 61,
+      "distinct": 61,
+      "queued": 1,
+      "tlcElapsed": "09s",
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.485,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V8ResponseCrashReject.cfg",
+        "-inv",
+        "Unreachable_Compensated",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedResponseCrash.tla"
+      ],
+      "moduleSha256": "d88ded4f722c4eb2fc441cab5f1a6848be0aa834af3537ec5bf78660271c0ce5",
+      "configSha256": "3995af08a471102c4b5c8561413e346e2d478c13264f2511377daab6cb442a22",
+      "trace": "formal/V8ResponseCrashReject.search.trace.json",
+      "traceSha256": "197a43c0a4d30c3b815c84260c25c433994e242b39c345aea9ec79b74cbd9c2c",
+      "module": "order/GeneratedResponseCrash.tla",
+      "config": "order/V8ResponseCrashReject.cfg",
+      "reportSeconds": 0.033624,
+      "report": "formal/V8ResponseCrashReject.search.report.json"
+    }
+  },
+  "V2NoFault": {
+    "expected": {
+      "case": "V2NoFault",
+      "variant": "V2",
+      "plan": "NoFault",
+      "witness": "Happy",
+      "basis": "Однократной отправки достаточно при доставке"
+    },
+    "plan": {
+      "rule": "F2",
+      "budget": 0,
+      "boundaries": []
+    },
+    "parameters": {
+      "initialStock": {
+        "operator": "=",
+        "value": "10"
+      },
+      "initialBalance": {
+        "operator": "=",
+        "value": "10000"
+      },
+      "rejectConfirmation": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "idempotentCharge": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "assumeTimeoutFailed": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "refundOnRejection": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "atomicCreation": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "claimOnce": {
+        "operator": "=",
+        "value": "TRUE"
+      }
+    },
+    "safety": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 22,
+        "distinct": 21,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.0,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V2NoFault.cfg",
+          "-continue",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "a870ed6d826ee9607ee0dee17f1ff895ea8e1c88bf75f421125fe7d03476d6dc",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V2NoFault.cfg"
+      }
+    ],
+    "work": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 22,
+        "distinct": 21,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.047,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V2NoFault.work.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "191c6808101763f1c0e2c22c54d1b20917afa8e8dc0509220d5ce350c15ed2fb",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V2NoFault.work.cfg"
+      }
+    ],
+    "live": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 22,
+        "distinct": 21,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.078,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V2NoFault.live.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "7e971c94f72caf1ae93bc7b91c353cc202b026df1177b02ae8b2d9ed35fc0275",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V2NoFault.live.cfg"
+      }
+    ],
+    "safetyChecks": {
+      "TypeOK": "passed",
+      "Check_PaymentConsistency": "passed",
+      "Check_InventoryConsistency": "passed",
+      "Check_NoDoubleCharge": "passed",
+      "Check_NonNegativeStock": "passed",
+      "Check_CompensationConsistency": "passed",
+      "Check_NoDoubleRefund": "passed",
+      "Check_NonNegativeBalance": "passed",
+      "Check_StockConservation": "passed",
+      "Check_BalanceConservation": "passed",
+      "Check_EffectIdentity": "passed",
+      "Check_RefundLink": "passed"
+    },
+    "structuralDeadlock": false,
+    "timing": {
+      "safety": {
+        "n": 1,
+        "median": 9.0,
+        "min": 9.0,
+        "max": 9.0,
+        "stable": true
+      },
+      "work": {
+        "n": 1,
+        "median": 9.047,
+        "min": 9.047,
+        "max": 9.047,
+        "stable": true
+      },
+      "live": {
+        "n": 1,
+        "median": 9.078,
+        "min": 9.078,
+        "max": 9.078,
+        "stable": true
+      }
+    },
+    "matches": true,
+    "search": {
+      "status": "witness",
+      "reports": {
+        "Unreachable_Happy": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 21,
+      "distinct": 21,
+      "queued": 0,
+      "tlcElapsed": "08s",
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.453,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V2NoFault.cfg",
+        "-inv",
+        "Unreachable_Happy",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedNoFault.tla"
+      ],
+      "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+      "configSha256": "a870ed6d826ee9607ee0dee17f1ff895ea8e1c88bf75f421125fe7d03476d6dc",
+      "trace": "formal/V2NoFault.search.trace.json",
+      "traceSha256": "875523727cb41a48a9f87d442b478fc17f41f4fed9562af74445034137eada45",
+      "module": "order/GeneratedNoFault.tla",
+      "config": "order/V2NoFault.cfg",
+      "reportSeconds": 0.009717,
+      "report": "formal/V2NoFault.search.report.json"
+    }
+  },
+  "V2RequestLoss": {
+    "expected": {
+      "case": "V2RequestLoss",
+      "variant": "V2",
+      "plan": "RequestLoss",
+      "lostWork": true,
+      "basis": "CLAIMED записывается перед отправкой и исключает повторную выборку"
+    },
+    "plan": {
+      "rule": "F1",
+      "budget": 1,
+      "boundaries": [
+        "ReserveFirst"
+      ]
+    },
+    "parameters": {
+      "initialStock": {
+        "operator": "=",
+        "value": "10"
+      },
+      "initialBalance": {
+        "operator": "=",
+        "value": "10000"
+      },
+      "rejectConfirmation": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "idempotentCharge": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "assumeTimeoutFailed": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "refundOnRejection": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "atomicCreation": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "claimOnce": {
+        "operator": "=",
+        "value": "TRUE"
+      }
+    },
+    "safety": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 25,
+        "distinct": 23,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 8.984,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V2RequestLoss.cfg",
+          "-continue",
+          "GeneratedRequestLoss.tla"
+        ],
+        "moduleSha256": "21357c943d9d6c28547a9aca514b6c5b1120920e2e4d4e93ef00a3352c3df533",
+        "configSha256": "a870ed6d826ee9607ee0dee17f1ff895ea8e1c88bf75f421125fe7d03476d6dc",
+        "module": "order/GeneratedRequestLoss.tla",
+        "config": "order/V2RequestLoss.cfg"
+      },
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 25,
+        "distinct": 23,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 8.954,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V2RequestLoss.cfg",
+          "-continue",
+          "GeneratedRequestLoss.tla"
+        ],
+        "moduleSha256": "21357c943d9d6c28547a9aca514b6c5b1120920e2e4d4e93ef00a3352c3df533",
+        "configSha256": "a870ed6d826ee9607ee0dee17f1ff895ea8e1c88bf75f421125fe7d03476d6dc",
+        "module": "order/GeneratedRequestLoss.tla",
+        "config": "order/V2RequestLoss.cfg"
+      },
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 25,
+        "distinct": 23,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 8.985,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V2RequestLoss.cfg",
+          "-continue",
+          "GeneratedRequestLoss.tla"
+        ],
+        "moduleSha256": "21357c943d9d6c28547a9aca514b6c5b1120920e2e4d4e93ef00a3352c3df533",
+        "configSha256": "a870ed6d826ee9607ee0dee17f1ff895ea8e1c88bf75f421125fe7d03476d6dc",
+        "module": "order/GeneratedRequestLoss.tla",
+        "config": "order/V2RequestLoss.cfg"
+      }
+    ],
+    "work": [
+      {
+        "status": "violated",
+        "reports": {
+          "WorkAvailable": 1
+        },
+        "exitCode": 12,
+        "exhaustive": false,
+        "generated": 8,
+        "distinct": 8,
+        "queued": 1,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 8.968,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V2RequestLoss.work.cfg",
+          "GeneratedRequestLoss.tla"
+        ],
+        "moduleSha256": "21357c943d9d6c28547a9aca514b6c5b1120920e2e4d4e93ef00a3352c3df533",
+        "configSha256": "191c6808101763f1c0e2c22c54d1b20917afa8e8dc0509220d5ce350c15ed2fb",
+        "module": "order/GeneratedRequestLoss.tla",
+        "config": "order/V2RequestLoss.work.cfg"
+      },
+      {
+        "status": "violated",
+        "reports": {
+          "WorkAvailable": 1
+        },
+        "exitCode": 12,
+        "exhaustive": false,
+        "generated": 8,
+        "distinct": 8,
+        "queued": 1,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.015,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V2RequestLoss.work.cfg",
+          "GeneratedRequestLoss.tla"
+        ],
+        "moduleSha256": "21357c943d9d6c28547a9aca514b6c5b1120920e2e4d4e93ef00a3352c3df533",
+        "configSha256": "191c6808101763f1c0e2c22c54d1b20917afa8e8dc0509220d5ce350c15ed2fb",
+        "module": "order/GeneratedRequestLoss.tla",
+        "config": "order/V2RequestLoss.work.cfg"
+      },
+      {
+        "status": "violated",
+        "reports": {
+          "WorkAvailable": 1
+        },
+        "exitCode": 12,
+        "exhaustive": false,
+        "generated": 8,
+        "distinct": 8,
+        "queued": 1,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.031,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V2RequestLoss.work.cfg",
+          "GeneratedRequestLoss.tla"
+        ],
+        "moduleSha256": "21357c943d9d6c28547a9aca514b6c5b1120920e2e4d4e93ef00a3352c3df533",
+        "configSha256": "191c6808101763f1c0e2c22c54d1b20917afa8e8dc0509220d5ce350c15ed2fb",
+        "module": "order/GeneratedRequestLoss.tla",
+        "config": "order/V2RequestLoss.work.cfg"
+      }
+    ],
+    "live": [
+      {
+        "status": "liveness_violation",
+        "reports": {
+          "Live01": 1
+        },
+        "exitCode": 13,
+        "exhaustive": false,
+        "generated": 25,
+        "distinct": 23,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "loop": {
+          "kind": "stuttering",
+          "startState": 6
+        },
+        "temporalProperties": [
+          "Live01"
+        ],
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.032,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V2RequestLoss.live.cfg",
+          "GeneratedRequestLoss.tla"
+        ],
+        "moduleSha256": "21357c943d9d6c28547a9aca514b6c5b1120920e2e4d4e93ef00a3352c3df533",
+        "configSha256": "7e971c94f72caf1ae93bc7b91c353cc202b026df1177b02ae8b2d9ed35fc0275",
+        "module": "order/GeneratedRequestLoss.tla",
+        "config": "order/V2RequestLoss.live.cfg"
+      },
+      {
+        "status": "liveness_violation",
+        "reports": {
+          "Live01": 1
+        },
+        "exitCode": 13,
+        "exhaustive": false,
+        "generated": 25,
+        "distinct": 23,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "loop": {
+          "kind": "stuttering",
+          "startState": 6
+        },
+        "temporalProperties": [
+          "Live01"
+        ],
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.047,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V2RequestLoss.live.cfg",
+          "GeneratedRequestLoss.tla"
+        ],
+        "moduleSha256": "21357c943d9d6c28547a9aca514b6c5b1120920e2e4d4e93ef00a3352c3df533",
+        "configSha256": "7e971c94f72caf1ae93bc7b91c353cc202b026df1177b02ae8b2d9ed35fc0275",
+        "module": "order/GeneratedRequestLoss.tla",
+        "config": "order/V2RequestLoss.live.cfg"
+      },
+      {
+        "status": "liveness_violation",
+        "reports": {
+          "Live01": 1
+        },
+        "exitCode": 13,
+        "exhaustive": false,
+        "generated": 25,
+        "distinct": 23,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "loop": {
+          "kind": "stuttering",
+          "startState": 6
+        },
+        "temporalProperties": [
+          "Live01"
+        ],
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.079,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V2RequestLoss.live.cfg",
+          "GeneratedRequestLoss.tla"
+        ],
+        "moduleSha256": "21357c943d9d6c28547a9aca514b6c5b1120920e2e4d4e93ef00a3352c3df533",
+        "configSha256": "7e971c94f72caf1ae93bc7b91c353cc202b026df1177b02ae8b2d9ed35fc0275",
+        "module": "order/GeneratedRequestLoss.tla",
+        "config": "order/V2RequestLoss.live.cfg"
+      }
+    ],
+    "safetyChecks": {
+      "TypeOK": "passed",
+      "Check_PaymentConsistency": "passed",
+      "Check_InventoryConsistency": "passed",
+      "Check_NoDoubleCharge": "passed",
+      "Check_NonNegativeStock": "passed",
+      "Check_CompensationConsistency": "passed",
+      "Check_NoDoubleRefund": "passed",
+      "Check_NonNegativeBalance": "passed",
+      "Check_StockConservation": "passed",
+      "Check_BalanceConservation": "passed",
+      "Check_EffectIdentity": "passed",
+      "Check_RefundLink": "passed"
+    },
+    "structuralDeadlock": false,
+    "timing": {
+      "safety": {
+        "n": 3,
+        "median": 8.984,
+        "min": 8.954,
+        "max": 8.985,
+        "stable": true
+      },
+      "work": {
+        "n": 3,
+        "median": 9.015,
+        "min": 8.968,
+        "max": 9.031,
+        "stable": true
+      },
+      "live": {
+        "n": 3,
+        "median": 9.047,
+        "min": 9.032,
+        "max": 9.079,
+        "stable": true
+      }
+    },
+    "matches": true,
+    "progressWithTrace": {
+      "work": {
+        "status": "violated",
+        "reports": {
+          "WorkAvailable": 1
+        },
+        "exitCode": 12,
+        "exhaustive": false,
+        "generated": 8,
+        "distinct": 8,
+        "queued": 1,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.063,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V2RequestLoss.work.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedRequestLoss.tla"
+        ],
+        "moduleSha256": "21357c943d9d6c28547a9aca514b6c5b1120920e2e4d4e93ef00a3352c3df533",
+        "configSha256": "191c6808101763f1c0e2c22c54d1b20917afa8e8dc0509220d5ce350c15ed2fb",
+        "trace": "formal/V2RequestLoss.work.trace.json",
+        "traceSha256": "0f99f1f5f41aa3bb637fc53b78f87447c9b931d48e59974d8ed008212091c559",
+        "module": "order/GeneratedRequestLoss.tla",
+        "config": "order/V2RequestLoss.work.cfg",
+        "reportSeconds": 0.010519,
+        "report": "formal/V2RequestLoss.work.report.json"
+      },
+      "live": {
+        "status": "liveness_violation",
+        "reports": {
+          "Live01": 1
+        },
+        "exitCode": 13,
+        "exhaustive": false,
+        "generated": 25,
+        "distinct": 23,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "loop": {
+          "kind": "stuttering",
+          "startState": 6
+        },
+        "temporalProperties": [
+          "Live01"
+        ],
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.125,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V2RequestLoss.live.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedRequestLoss.tla"
+        ],
+        "moduleSha256": "21357c943d9d6c28547a9aca514b6c5b1120920e2e4d4e93ef00a3352c3df533",
+        "configSha256": "7e971c94f72caf1ae93bc7b91c353cc202b026df1177b02ae8b2d9ed35fc0275",
+        "trace": "formal/V2RequestLoss.live.trace.json",
+        "traceSha256": "553ea2bf5ef4bad025bb0327a1c96c129e1c6d365b4647860daeb3a04b873d5d",
+        "module": "order/GeneratedRequestLoss.tla",
+        "config": "order/V2RequestLoss.live.cfg",
+        "reportSeconds": 0.008906,
+        "report": "formal/V2RequestLoss.live.report.json"
+      }
+    }
+  },
+  "V3NoFault": {
+    "expected": {
+      "case": "V3NoFault",
+      "variant": "V3",
+      "plan": "NoFault",
+      "witness": "Happy",
+      "basis": "Без повтора имеется одно списание"
+    },
+    "plan": {
+      "rule": "F2",
+      "budget": 0,
+      "boundaries": []
+    },
+    "parameters": {
+      "initialStock": {
+        "operator": "=",
+        "value": "10"
+      },
+      "initialBalance": {
+        "operator": "=",
+        "value": "10000"
+      },
+      "rejectConfirmation": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "idempotentCharge": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "assumeTimeoutFailed": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "refundOnRejection": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "atomicCreation": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "claimOnce": {
+        "operator": "=",
+        "value": "FALSE"
+      }
+    },
+    "safety": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 22,
+        "distinct": 21,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.015,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V3NoFault.cfg",
+          "-continue",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "a583fcda7f819e0a44f21aa9c7478b611449ae8443ef5d53aac155fe80eaa726",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V3NoFault.cfg"
+      }
+    ],
+    "work": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 22,
+        "distinct": 21,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.11,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V3NoFault.work.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "e776d5870c6eeb48c44c8c981151800f60340db06bfabffb1959f3ec3a50d1f2",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V3NoFault.work.cfg"
+      }
+    ],
+    "live": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 22,
+        "distinct": 21,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.062,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V3NoFault.live.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "ebd5ed90fde7e6eb7e53110e8c9143125f519b0d1a1e15382d4e3fcc1317937a",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V3NoFault.live.cfg"
+      }
+    ],
+    "safetyChecks": {
+      "TypeOK": "passed",
+      "Check_PaymentConsistency": "passed",
+      "Check_InventoryConsistency": "passed",
+      "Check_NoDoubleCharge": "passed",
+      "Check_NonNegativeStock": "passed",
+      "Check_CompensationConsistency": "passed",
+      "Check_NoDoubleRefund": "passed",
+      "Check_NonNegativeBalance": "passed",
+      "Check_StockConservation": "passed",
+      "Check_BalanceConservation": "passed",
+      "Check_EffectIdentity": "passed",
+      "Check_RefundLink": "passed"
+    },
+    "structuralDeadlock": false,
+    "timing": {
+      "safety": {
+        "n": 1,
+        "median": 9.015,
+        "min": 9.015,
+        "max": 9.015,
+        "stable": true
+      },
+      "work": {
+        "n": 1,
+        "median": 9.11,
+        "min": 9.11,
+        "max": 9.11,
+        "stable": true
+      },
+      "live": {
+        "n": 1,
+        "median": 9.062,
+        "min": 9.062,
+        "max": 9.062,
+        "stable": true
+      }
+    },
+    "matches": true,
+    "search": {
+      "status": "witness",
+      "reports": {
+        "Unreachable_Happy": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 21,
+      "distinct": 21,
+      "queued": 0,
+      "tlcElapsed": "08s",
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.484,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V3NoFault.cfg",
+        "-inv",
+        "Unreachable_Happy",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedNoFault.tla"
+      ],
+      "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+      "configSha256": "a583fcda7f819e0a44f21aa9c7478b611449ae8443ef5d53aac155fe80eaa726",
+      "trace": "formal/V3NoFault.search.trace.json",
+      "traceSha256": "1d82ef72715cd510d14939bbba8879dcf1bac9005cc1c15f45e1d4fe7acd9664",
+      "module": "order/GeneratedNoFault.tla",
+      "config": "order/V3NoFault.cfg",
+      "reportSeconds": 0.012861,
+      "report": "formal/V3NoFault.search.report.json"
+    }
+  },
+  "V3ResponseLoss": {
+    "expected": {
+      "case": "V3ResponseLoss",
+      "variant": "V3",
+      "plan": "ResponseLoss",
+      "violations": [
+        "NoDoubleCharge"
+      ],
+      "basis": "Повтор выполняет новый debit при прежнем ключе операции"
+    },
+    "plan": {
+      "rule": "F2",
+      "budget": 1,
+      "boundaries": [
+        "CommitCharge"
+      ]
+    },
+    "parameters": {
+      "initialStock": {
+        "operator": "=",
+        "value": "10"
+      },
+      "initialBalance": {
+        "operator": "=",
+        "value": "10000"
+      },
+      "rejectConfirmation": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "idempotentCharge": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "assumeTimeoutFailed": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "refundOnRejection": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "atomicCreation": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "claimOnce": {
+        "operator": "=",
+        "value": "FALSE"
+      }
+    },
+    "safety": [
+      {
+        "status": "violated",
+        "reports": {
+          "Check_NoDoubleCharge": 6
+        },
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 35,
+        "distinct": 33,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.062,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V3ResponseLoss.cfg",
+          "-continue",
+          "GeneratedResponseLoss.tla"
+        ],
+        "moduleSha256": "febdb680728c461d61c09a1ea20a617183eb1eed11ac4ea98a395c3c54949e49",
+        "configSha256": "a583fcda7f819e0a44f21aa9c7478b611449ae8443ef5d53aac155fe80eaa726",
+        "module": "order/GeneratedResponseLoss.tla",
+        "config": "order/V3ResponseLoss.cfg"
+      },
+      {
+        "status": "violated",
+        "reports": {
+          "Check_NoDoubleCharge": 6
+        },
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 35,
+        "distinct": 33,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.0,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V3ResponseLoss.cfg",
+          "-continue",
+          "GeneratedResponseLoss.tla"
+        ],
+        "moduleSha256": "febdb680728c461d61c09a1ea20a617183eb1eed11ac4ea98a395c3c54949e49",
+        "configSha256": "a583fcda7f819e0a44f21aa9c7478b611449ae8443ef5d53aac155fe80eaa726",
+        "module": "order/GeneratedResponseLoss.tla",
+        "config": "order/V3ResponseLoss.cfg"
+      },
+      {
+        "status": "violated",
+        "reports": {
+          "Check_NoDoubleCharge": 6
+        },
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 35,
+        "distinct": 33,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.109,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V3ResponseLoss.cfg",
+          "-continue",
+          "GeneratedResponseLoss.tla"
+        ],
+        "moduleSha256": "febdb680728c461d61c09a1ea20a617183eb1eed11ac4ea98a395c3c54949e49",
+        "configSha256": "a583fcda7f819e0a44f21aa9c7478b611449ae8443ef5d53aac155fe80eaa726",
+        "module": "order/GeneratedResponseLoss.tla",
+        "config": "order/V3ResponseLoss.cfg"
+      }
+    ],
+    "work": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 35,
+        "distinct": 33,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.031,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V3ResponseLoss.work.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedResponseLoss.tla"
+        ],
+        "moduleSha256": "febdb680728c461d61c09a1ea20a617183eb1eed11ac4ea98a395c3c54949e49",
+        "configSha256": "e776d5870c6eeb48c44c8c981151800f60340db06bfabffb1959f3ec3a50d1f2",
+        "module": "order/GeneratedResponseLoss.tla",
+        "config": "order/V3ResponseLoss.work.cfg"
+      }
+    ],
+    "live": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 35,
+        "distinct": 33,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.094,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V3ResponseLoss.live.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedResponseLoss.tla"
+        ],
+        "moduleSha256": "febdb680728c461d61c09a1ea20a617183eb1eed11ac4ea98a395c3c54949e49",
+        "configSha256": "ebd5ed90fde7e6eb7e53110e8c9143125f519b0d1a1e15382d4e3fcc1317937a",
+        "module": "order/GeneratedResponseLoss.tla",
+        "config": "order/V3ResponseLoss.live.cfg"
+      }
+    ],
+    "safetyChecks": {
+      "TypeOK": "passed",
+      "Check_PaymentConsistency": "passed",
+      "Check_InventoryConsistency": "passed",
+      "Check_NoDoubleCharge": "violated",
+      "Check_NonNegativeStock": "passed",
+      "Check_CompensationConsistency": "passed",
+      "Check_NoDoubleRefund": "passed",
+      "Check_NonNegativeBalance": "passed",
+      "Check_StockConservation": "passed",
+      "Check_BalanceConservation": "passed",
+      "Check_EffectIdentity": "passed",
+      "Check_RefundLink": "passed"
+    },
+    "structuralDeadlock": false,
+    "timing": {
+      "safety": {
+        "n": 3,
+        "median": 9.062,
+        "min": 9.0,
+        "max": 9.109,
+        "stable": true
+      },
+      "work": {
+        "n": 1,
+        "median": 9.031,
+        "min": 9.031,
+        "max": 9.031,
+        "stable": true
+      },
+      "live": {
+        "n": 1,
+        "median": 9.094,
+        "min": 9.094,
+        "max": 9.094,
+        "stable": true
+      }
+    },
+    "matches": true,
+    "search": {
+      "status": "violated",
+      "reports": {
+        "Check_NoDoubleCharge": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 29,
+      "distinct": 28,
+      "queued": 0,
+      "tlcElapsed": "08s",
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.438,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V3ResponseLoss.cfg",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedResponseLoss.tla"
+      ],
+      "moduleSha256": "febdb680728c461d61c09a1ea20a617183eb1eed11ac4ea98a395c3c54949e49",
+      "configSha256": "a583fcda7f819e0a44f21aa9c7478b611449ae8443ef5d53aac155fe80eaa726",
+      "trace": "formal/V3ResponseLoss.search.trace.json",
+      "traceSha256": "9f147ebeb3a79bc202bc70cd68c1383877326c3d078c40b9b4f95e9bc03b71bb",
+      "module": "order/GeneratedResponseLoss.tla",
+      "config": "order/V3ResponseLoss.cfg",
+      "reportSeconds": 0.012524,
+      "report": "formal/V3ResponseLoss.search.report.json"
+    }
+  },
+  "V4NoFault": {
+    "expected": {
+      "case": "V4NoFault",
+      "variant": "V4",
+      "plan": "NoFault",
+      "witness": "Happy",
+      "basis": "Второй commit записывает намерение при штатном завершении создания"
+    },
+    "plan": {
+      "rule": "F2",
+      "budget": 0,
+      "boundaries": []
+    },
+    "parameters": {
+      "initialStock": {
+        "operator": "=",
+        "value": "10"
+      },
+      "initialBalance": {
+        "operator": "=",
+        "value": "10000"
+      },
+      "rejectConfirmation": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "idempotentCharge": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "assumeTimeoutFailed": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "refundOnRejection": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "atomicCreation": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "claimOnce": {
+        "operator": "=",
+        "value": "FALSE"
+      }
+    },
+    "safety": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 23,
+        "distinct": 22,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.016,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V4NoFault.cfg",
+          "-continue",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "c748cce050ff3bf0480777dcd7e73d95f23d0c183ee7344379b139182f34f253",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V4NoFault.cfg"
+      }
+    ],
+    "work": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 23,
+        "distinct": 22,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.047,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V4NoFault.work.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "5f88d4d4574b26daa785f59c4de4d2e1ea9279d72f00271a6f82f987ee28fa09",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V4NoFault.work.cfg"
+      }
+    ],
+    "live": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 23,
+        "distinct": 22,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.125,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V4NoFault.live.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "e2b98573ae51ad03af57a5137b85686162279bac2ff6bdbf20851cf03f4a91a3",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V4NoFault.live.cfg"
+      }
+    ],
+    "safetyChecks": {
+      "TypeOK": "passed",
+      "Check_PaymentConsistency": "passed",
+      "Check_InventoryConsistency": "passed",
+      "Check_NoDoubleCharge": "passed",
+      "Check_NonNegativeStock": "passed",
+      "Check_CompensationConsistency": "passed",
+      "Check_NoDoubleRefund": "passed",
+      "Check_NonNegativeBalance": "passed",
+      "Check_StockConservation": "passed",
+      "Check_BalanceConservation": "passed",
+      "Check_EffectIdentity": "passed",
+      "Check_RefundLink": "passed"
+    },
+    "structuralDeadlock": false,
+    "timing": {
+      "safety": {
+        "n": 1,
+        "median": 9.016,
+        "min": 9.016,
+        "max": 9.016,
+        "stable": true
+      },
+      "work": {
+        "n": 1,
+        "median": 9.047,
+        "min": 9.047,
+        "max": 9.047,
+        "stable": true
+      },
+      "live": {
+        "n": 1,
+        "median": 9.125,
+        "min": 9.125,
+        "max": 9.125,
+        "stable": true
+      }
+    },
+    "matches": true,
+    "search": {
+      "status": "witness",
+      "reports": {
+        "Unreachable_Happy": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 22,
+      "distinct": 22,
+      "queued": 0,
+      "tlcElapsed": "09s",
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.453,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V4NoFault.cfg",
+        "-inv",
+        "Unreachable_Happy",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedNoFault.tla"
+      ],
+      "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+      "configSha256": "c748cce050ff3bf0480777dcd7e73d95f23d0c183ee7344379b139182f34f253",
+      "trace": "formal/V4NoFault.search.trace.json",
+      "traceSha256": "aabfc1194b9f64b385dddb1309e8004cfbca3b1ca5391e6599390ea1cd46ef86",
+      "module": "order/GeneratedNoFault.tla",
+      "config": "order/V4NoFault.cfg",
+      "reportSeconds": 0.019091,
+      "report": "formal/V4NoFault.search.report.json"
+    }
+  },
+  "V4CreationCrash": {
+    "expected": {
+      "case": "V4CreationCrash",
+      "variant": "V4",
+      "plan": "CreationCrash",
+      "lostWork": true,
+      "basis": "Авария между commit сохраняет заказ без outbox"
+    },
+    "plan": {
+      "rule": "F3",
+      "budget": 1,
+      "boundaries": [
+        "AfterCreation",
+        "BetweenCommits"
+      ]
+    },
+    "parameters": {
+      "initialStock": {
+        "operator": "=",
+        "value": "10"
+      },
+      "initialBalance": {
+        "operator": "=",
+        "value": "10000"
+      },
+      "rejectConfirmation": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "idempotentCharge": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "assumeTimeoutFailed": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "refundOnRejection": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "atomicCreation": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "claimOnce": {
+        "operator": "=",
+        "value": "FALSE"
+      }
+    },
+    "safety": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 26,
+        "distinct": 24,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.063,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V4CreationCrash.cfg",
+          "-continue",
+          "GeneratedCreationCrash.tla"
+        ],
+        "moduleSha256": "34e0e80d45ddf93b9564571c078247631d072c62b65d9f56c2e18e9385e9f0e0",
+        "configSha256": "c748cce050ff3bf0480777dcd7e73d95f23d0c183ee7344379b139182f34f253",
+        "module": "order/GeneratedCreationCrash.tla",
+        "config": "order/V4CreationCrash.cfg"
+      },
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 26,
+        "distinct": 24,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 8.922,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V4CreationCrash.cfg",
+          "-continue",
+          "GeneratedCreationCrash.tla"
+        ],
+        "moduleSha256": "34e0e80d45ddf93b9564571c078247631d072c62b65d9f56c2e18e9385e9f0e0",
+        "configSha256": "c748cce050ff3bf0480777dcd7e73d95f23d0c183ee7344379b139182f34f253",
+        "module": "order/GeneratedCreationCrash.tla",
+        "config": "order/V4CreationCrash.cfg"
+      },
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 26,
+        "distinct": 24,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.016,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V4CreationCrash.cfg",
+          "-continue",
+          "GeneratedCreationCrash.tla"
+        ],
+        "moduleSha256": "34e0e80d45ddf93b9564571c078247631d072c62b65d9f56c2e18e9385e9f0e0",
+        "configSha256": "c748cce050ff3bf0480777dcd7e73d95f23d0c183ee7344379b139182f34f253",
+        "module": "order/GeneratedCreationCrash.tla",
+        "config": "order/V4CreationCrash.cfg"
+      }
+    ],
+    "work": [
+      {
+        "status": "violated",
+        "reports": {
+          "WorkAvailable": 1
+        },
+        "exitCode": 12,
+        "exhaustive": false,
+        "generated": 6,
+        "distinct": 6,
+        "queued": 1,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.016,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V4CreationCrash.work.cfg",
+          "GeneratedCreationCrash.tla"
+        ],
+        "moduleSha256": "34e0e80d45ddf93b9564571c078247631d072c62b65d9f56c2e18e9385e9f0e0",
+        "configSha256": "5f88d4d4574b26daa785f59c4de4d2e1ea9279d72f00271a6f82f987ee28fa09",
+        "module": "order/GeneratedCreationCrash.tla",
+        "config": "order/V4CreationCrash.work.cfg"
+      },
+      {
+        "status": "violated",
+        "reports": {
+          "WorkAvailable": 1
+        },
+        "exitCode": 12,
+        "exhaustive": false,
+        "generated": 6,
+        "distinct": 6,
+        "queued": 1,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.016,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V4CreationCrash.work.cfg",
+          "GeneratedCreationCrash.tla"
+        ],
+        "moduleSha256": "34e0e80d45ddf93b9564571c078247631d072c62b65d9f56c2e18e9385e9f0e0",
+        "configSha256": "5f88d4d4574b26daa785f59c4de4d2e1ea9279d72f00271a6f82f987ee28fa09",
+        "module": "order/GeneratedCreationCrash.tla",
+        "config": "order/V4CreationCrash.work.cfg"
+      },
+      {
+        "status": "violated",
+        "reports": {
+          "WorkAvailable": 1
+        },
+        "exitCode": 12,
+        "exhaustive": false,
+        "generated": 6,
+        "distinct": 6,
+        "queued": 1,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.031,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V4CreationCrash.work.cfg",
+          "GeneratedCreationCrash.tla"
+        ],
+        "moduleSha256": "34e0e80d45ddf93b9564571c078247631d072c62b65d9f56c2e18e9385e9f0e0",
+        "configSha256": "5f88d4d4574b26daa785f59c4de4d2e1ea9279d72f00271a6f82f987ee28fa09",
+        "module": "order/GeneratedCreationCrash.tla",
+        "config": "order/V4CreationCrash.work.cfg"
+      }
+    ],
+    "live": [
+      {
+        "status": "liveness_violation",
+        "reports": {
+          "Live01": 1
+        },
+        "exitCode": 13,
+        "exhaustive": false,
+        "generated": 26,
+        "distinct": 24,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "loop": {
+          "kind": "stuttering",
+          "startState": 4
+        },
+        "temporalProperties": [
+          "Live01"
+        ],
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.063,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V4CreationCrash.live.cfg",
+          "GeneratedCreationCrash.tla"
+        ],
+        "moduleSha256": "34e0e80d45ddf93b9564571c078247631d072c62b65d9f56c2e18e9385e9f0e0",
+        "configSha256": "e2b98573ae51ad03af57a5137b85686162279bac2ff6bdbf20851cf03f4a91a3",
+        "module": "order/GeneratedCreationCrash.tla",
+        "config": "order/V4CreationCrash.live.cfg"
+      },
+      {
+        "status": "liveness_violation",
+        "reports": {
+          "Live01": 1
+        },
+        "exitCode": 13,
+        "exhaustive": false,
+        "generated": 26,
+        "distinct": 24,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "loop": {
+          "kind": "stuttering",
+          "startState": 4
+        },
+        "temporalProperties": [
+          "Live01"
+        ],
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.062,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V4CreationCrash.live.cfg",
+          "GeneratedCreationCrash.tla"
+        ],
+        "moduleSha256": "34e0e80d45ddf93b9564571c078247631d072c62b65d9f56c2e18e9385e9f0e0",
+        "configSha256": "e2b98573ae51ad03af57a5137b85686162279bac2ff6bdbf20851cf03f4a91a3",
+        "module": "order/GeneratedCreationCrash.tla",
+        "config": "order/V4CreationCrash.live.cfg"
+      },
+      {
+        "status": "liveness_violation",
+        "reports": {
+          "Live01": 1
+        },
+        "exitCode": 13,
+        "exhaustive": false,
+        "generated": 26,
+        "distinct": 24,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "loop": {
+          "kind": "stuttering",
+          "startState": 4
+        },
+        "temporalProperties": [
+          "Live01"
+        ],
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.047,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V4CreationCrash.live.cfg",
+          "GeneratedCreationCrash.tla"
+        ],
+        "moduleSha256": "34e0e80d45ddf93b9564571c078247631d072c62b65d9f56c2e18e9385e9f0e0",
+        "configSha256": "e2b98573ae51ad03af57a5137b85686162279bac2ff6bdbf20851cf03f4a91a3",
+        "module": "order/GeneratedCreationCrash.tla",
+        "config": "order/V4CreationCrash.live.cfg"
+      }
+    ],
+    "safetyChecks": {
+      "TypeOK": "passed",
+      "Check_PaymentConsistency": "passed",
+      "Check_InventoryConsistency": "passed",
+      "Check_NoDoubleCharge": "passed",
+      "Check_NonNegativeStock": "passed",
+      "Check_CompensationConsistency": "passed",
+      "Check_NoDoubleRefund": "passed",
+      "Check_NonNegativeBalance": "passed",
+      "Check_StockConservation": "passed",
+      "Check_BalanceConservation": "passed",
+      "Check_EffectIdentity": "passed",
+      "Check_RefundLink": "passed"
+    },
+    "structuralDeadlock": false,
+    "timing": {
+      "safety": {
+        "n": 3,
+        "median": 9.016,
+        "min": 8.922,
+        "max": 9.063,
+        "stable": true
+      },
+      "work": {
+        "n": 3,
+        "median": 9.016,
+        "min": 9.016,
+        "max": 9.031,
+        "stable": true
+      },
+      "live": {
+        "n": 3,
+        "median": 9.062,
+        "min": 9.047,
+        "max": 9.063,
+        "stable": true
+      }
+    },
+    "matches": true,
+    "progressWithTrace": {
+      "work": {
+        "status": "violated",
+        "reports": {
+          "WorkAvailable": 1
+        },
+        "exitCode": 12,
+        "exhaustive": false,
+        "generated": 6,
+        "distinct": 6,
+        "queued": 1,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.14,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V4CreationCrash.work.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedCreationCrash.tla"
+        ],
+        "moduleSha256": "34e0e80d45ddf93b9564571c078247631d072c62b65d9f56c2e18e9385e9f0e0",
+        "configSha256": "5f88d4d4574b26daa785f59c4de4d2e1ea9279d72f00271a6f82f987ee28fa09",
+        "trace": "formal/V4CreationCrash.work.trace.json",
+        "traceSha256": "54a1f14da455fc31149e697f2b08a39d1443a1a21ea70c1184e406196c2dafb8",
+        "module": "order/GeneratedCreationCrash.tla",
+        "config": "order/V4CreationCrash.work.cfg",
+        "reportSeconds": 0.014753,
+        "report": "formal/V4CreationCrash.work.report.json"
+      },
+      "live": {
+        "status": "liveness_violation",
+        "reports": {
+          "Live01": 1
+        },
+        "exitCode": 13,
+        "exhaustive": false,
+        "generated": 26,
+        "distinct": 24,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "loop": {
+          "kind": "stuttering",
+          "startState": 4
+        },
+        "temporalProperties": [
+          "Live01"
+        ],
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.172,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V4CreationCrash.live.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedCreationCrash.tla"
+        ],
+        "moduleSha256": "34e0e80d45ddf93b9564571c078247631d072c62b65d9f56c2e18e9385e9f0e0",
+        "configSha256": "e2b98573ae51ad03af57a5137b85686162279bac2ff6bdbf20851cf03f4a91a3",
+        "trace": "formal/V4CreationCrash.live.trace.json",
+        "traceSha256": "6546dc2882374fce3a9652d28567d9204b7fbc03156a0cc40ce0f6fd483f7646",
+        "module": "order/GeneratedCreationCrash.tla",
+        "config": "order/V4CreationCrash.live.cfg",
+        "reportSeconds": 0.009023,
+        "report": "formal/V4CreationCrash.live.report.json"
+      }
+    }
+  },
+  "V6NoFault": {
+    "expected": {
+      "case": "V6NoFault",
+      "variant": "V6",
+      "plan": "NoFault",
+      "witness": "Happy",
+      "basis": "Ветка интерпретации таймаута недостижима"
+    },
+    "plan": {
+      "rule": "F2",
+      "budget": 0,
+      "boundaries": []
+    },
+    "parameters": {
+      "initialStock": {
+        "operator": "=",
+        "value": "10"
+      },
+      "initialBalance": {
+        "operator": "=",
+        "value": "10000"
+      },
+      "rejectConfirmation": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "idempotentCharge": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "assumeTimeoutFailed": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "refundOnRejection": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "atomicCreation": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "claimOnce": {
+        "operator": "=",
+        "value": "FALSE"
+      }
+    },
+    "safety": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 22,
+        "distinct": 21,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.032,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V6NoFault.cfg",
+          "-continue",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "2d554df3d8e4d33a23843e7672332f16cd4e9b75d0650511835f070ae9e35732",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V6NoFault.cfg"
+      }
+    ],
+    "work": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 22,
+        "distinct": 21,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.031,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V6NoFault.work.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "e1996e632cf9c043734cf6bf23ff886f53704db88961382820fb96cea49ab5fc",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V6NoFault.work.cfg"
+      }
+    ],
+    "live": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 22,
+        "distinct": 21,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.078,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V6NoFault.live.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "e1e9e853002d15da93cc850cf7ff5eb8d7c1113dceaeb7b0ec77888618020e8e",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V6NoFault.live.cfg"
+      }
+    ],
+    "safetyChecks": {
+      "TypeOK": "passed",
+      "Check_PaymentConsistency": "passed",
+      "Check_InventoryConsistency": "passed",
+      "Check_NoDoubleCharge": "passed",
+      "Check_NonNegativeStock": "passed",
+      "Check_CompensationConsistency": "passed",
+      "Check_NoDoubleRefund": "passed",
+      "Check_NonNegativeBalance": "passed",
+      "Check_StockConservation": "passed",
+      "Check_BalanceConservation": "passed",
+      "Check_EffectIdentity": "passed",
+      "Check_RefundLink": "passed"
+    },
+    "structuralDeadlock": false,
+    "timing": {
+      "safety": {
+        "n": 1,
+        "median": 9.032,
+        "min": 9.032,
+        "max": 9.032,
+        "stable": true
+      },
+      "work": {
+        "n": 1,
+        "median": 9.031,
+        "min": 9.031,
+        "max": 9.031,
+        "stable": true
+      },
+      "live": {
+        "n": 1,
+        "median": 9.078,
+        "min": 9.078,
+        "max": 9.078,
+        "stable": true
+      }
+    },
+    "matches": true,
+    "search": {
+      "status": "witness",
+      "reports": {
+        "Unreachable_Happy": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 21,
+      "distinct": 21,
+      "queued": 0,
+      "tlcElapsed": "09s",
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.469,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V6NoFault.cfg",
+        "-inv",
+        "Unreachable_Happy",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedNoFault.tla"
+      ],
+      "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+      "configSha256": "2d554df3d8e4d33a23843e7672332f16cd4e9b75d0650511835f070ae9e35732",
+      "trace": "formal/V6NoFault.search.trace.json",
+      "traceSha256": "5ece6eee7c44bc1d4a48c64faa516e5b43b0d43fb7462ef73e594d4d36f0bb5a",
+      "module": "order/GeneratedNoFault.tla",
+      "config": "order/V6NoFault.cfg",
+      "reportSeconds": 0.024263,
+      "report": "formal/V6NoFault.search.report.json"
+    }
+  },
+  "V6ResponseLoss": {
+    "expected": {
+      "case": "V6ResponseLoss",
+      "variant": "V6",
+      "plan": "ResponseLoss",
+      "violations": [
+        "CompensationConsistency"
+      ],
+      "basis": "Таймаут принимается за отказ после фактического списания"
+    },
+    "plan": {
+      "rule": "F2",
+      "budget": 1,
+      "boundaries": [
+        "CommitCharge"
+      ]
+    },
+    "parameters": {
+      "initialStock": {
+        "operator": "=",
+        "value": "10"
+      },
+      "initialBalance": {
+        "operator": "=",
+        "value": "10000"
+      },
+      "rejectConfirmation": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "idempotentCharge": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "assumeTimeoutFailed": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "refundOnRejection": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "atomicCreation": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "claimOnce": {
+        "operator": "=",
+        "value": "FALSE"
+      }
+    },
+    "safety": [
+      {
+        "status": "violated",
+        "reports": {
+          "Check_CompensationConsistency": 1
+        },
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 37,
+        "distinct": 35,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.047,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V6ResponseLoss.cfg",
+          "-continue",
+          "GeneratedResponseLoss.tla"
+        ],
+        "moduleSha256": "febdb680728c461d61c09a1ea20a617183eb1eed11ac4ea98a395c3c54949e49",
+        "configSha256": "2d554df3d8e4d33a23843e7672332f16cd4e9b75d0650511835f070ae9e35732",
+        "module": "order/GeneratedResponseLoss.tla",
+        "config": "order/V6ResponseLoss.cfg"
+      },
+      {
+        "status": "violated",
+        "reports": {
+          "Check_CompensationConsistency": 1
+        },
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 37,
+        "distinct": 35,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.031,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V6ResponseLoss.cfg",
+          "-continue",
+          "GeneratedResponseLoss.tla"
+        ],
+        "moduleSha256": "febdb680728c461d61c09a1ea20a617183eb1eed11ac4ea98a395c3c54949e49",
+        "configSha256": "2d554df3d8e4d33a23843e7672332f16cd4e9b75d0650511835f070ae9e35732",
+        "module": "order/GeneratedResponseLoss.tla",
+        "config": "order/V6ResponseLoss.cfg"
+      },
+      {
+        "status": "violated",
+        "reports": {
+          "Check_CompensationConsistency": 1
+        },
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 37,
+        "distinct": 35,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.047,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V6ResponseLoss.cfg",
+          "-continue",
+          "GeneratedResponseLoss.tla"
+        ],
+        "moduleSha256": "febdb680728c461d61c09a1ea20a617183eb1eed11ac4ea98a395c3c54949e49",
+        "configSha256": "2d554df3d8e4d33a23843e7672332f16cd4e9b75d0650511835f070ae9e35732",
+        "module": "order/GeneratedResponseLoss.tla",
+        "config": "order/V6ResponseLoss.cfg"
+      }
+    ],
+    "work": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 37,
+        "distinct": 35,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.046,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V6ResponseLoss.work.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedResponseLoss.tla"
+        ],
+        "moduleSha256": "febdb680728c461d61c09a1ea20a617183eb1eed11ac4ea98a395c3c54949e49",
+        "configSha256": "e1996e632cf9c043734cf6bf23ff886f53704db88961382820fb96cea49ab5fc",
+        "module": "order/GeneratedResponseLoss.tla",
+        "config": "order/V6ResponseLoss.work.cfg"
+      }
+    ],
+    "live": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 37,
+        "distinct": 35,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.063,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V6ResponseLoss.live.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedResponseLoss.tla"
+        ],
+        "moduleSha256": "febdb680728c461d61c09a1ea20a617183eb1eed11ac4ea98a395c3c54949e49",
+        "configSha256": "e1e9e853002d15da93cc850cf7ff5eb8d7c1113dceaeb7b0ec77888618020e8e",
+        "module": "order/GeneratedResponseLoss.tla",
+        "config": "order/V6ResponseLoss.live.cfg"
+      }
+    ],
+    "safetyChecks": {
+      "TypeOK": "passed",
+      "Check_PaymentConsistency": "passed",
+      "Check_InventoryConsistency": "passed",
+      "Check_NoDoubleCharge": "passed",
+      "Check_NonNegativeStock": "passed",
+      "Check_CompensationConsistency": "violated",
+      "Check_NoDoubleRefund": "passed",
+      "Check_NonNegativeBalance": "passed",
+      "Check_StockConservation": "passed",
+      "Check_BalanceConservation": "passed",
+      "Check_EffectIdentity": "passed",
+      "Check_RefundLink": "passed"
+    },
+    "structuralDeadlock": false,
+    "timing": {
+      "safety": {
+        "n": 3,
+        "median": 9.047,
+        "min": 9.031,
+        "max": 9.047,
+        "stable": true
+      },
+      "work": {
+        "n": 1,
+        "median": 9.046,
+        "min": 9.046,
+        "max": 9.046,
+        "stable": true
+      },
+      "live": {
+        "n": 1,
+        "median": 9.063,
+        "min": 9.063,
+        "max": 9.063,
+        "stable": true
+      }
+    },
+    "matches": true,
+    "search": {
+      "status": "violated",
+      "reports": {
+        "Check_CompensationConsistency": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 36,
+      "distinct": 35,
+      "queued": 0,
+      "tlcElapsed": "09s",
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.453,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V6ResponseLoss.cfg",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedResponseLoss.tla"
+      ],
+      "moduleSha256": "febdb680728c461d61c09a1ea20a617183eb1eed11ac4ea98a395c3c54949e49",
+      "configSha256": "2d554df3d8e4d33a23843e7672332f16cd4e9b75d0650511835f070ae9e35732",
+      "trace": "formal/V6ResponseLoss.search.trace.json",
+      "traceSha256": "48e638e32acf57013f5d131427f1e28f12dfdc2059814580aa88ae89228cf5f5",
+      "module": "order/GeneratedResponseLoss.tla",
+      "config": "order/V6ResponseLoss.cfg",
+      "reportSeconds": 0.023802,
+      "report": "formal/V6ResponseLoss.search.report.json"
+    }
+  },
+  "V7Compensate": {
+    "expected": {
+      "case": "V7Compensate",
+      "variant": "V7",
+      "plan": "NoFault",
+      "reject": true,
+      "violations": [
+        "CompensationConsistency"
+      ],
+      "basis": "Ветка отклонения переходит сразу к освобождению"
+    },
+    "plan": {
+      "rule": "F2",
+      "budget": 0,
+      "boundaries": []
+    },
+    "parameters": {
+      "initialStock": {
+        "operator": "=",
+        "value": "10"
+      },
+      "initialBalance": {
+        "operator": "=",
+        "value": "10000"
+      },
+      "rejectConfirmation": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "idempotentCharge": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "assumeTimeoutFailed": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "refundOnRejection": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "atomicCreation": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "claimOnce": {
+        "operator": "=",
+        "value": "FALSE"
+      }
+    },
+    "safety": [
+      {
+        "status": "violated",
+        "reports": {
+          "Check_CompensationConsistency": 1
+        },
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 32,
+        "distinct": 31,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.062,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V7Compensate.cfg",
+          "-continue",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "7aac0a6d8c3a7dc5337c654e3149d2f6f4a9d4be93ce5eec17348e79d0a2a44e",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V7Compensate.cfg"
+      },
+      {
+        "status": "violated",
+        "reports": {
+          "Check_CompensationConsistency": 1
+        },
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 32,
+        "distinct": 31,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.078,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V7Compensate.cfg",
+          "-continue",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "7aac0a6d8c3a7dc5337c654e3149d2f6f4a9d4be93ce5eec17348e79d0a2a44e",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V7Compensate.cfg"
+      },
+      {
+        "status": "violated",
+        "reports": {
+          "Check_CompensationConsistency": 1
+        },
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 32,
+        "distinct": 31,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.046,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V7Compensate.cfg",
+          "-continue",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "7aac0a6d8c3a7dc5337c654e3149d2f6f4a9d4be93ce5eec17348e79d0a2a44e",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V7Compensate.cfg"
+      }
+    ],
+    "work": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 32,
+        "distinct": 31,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.047,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V7Compensate.work.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "a6f4694552e428af5c7c3298111001b517b6cc510318c76ca984a1491522907d",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V7Compensate.work.cfg"
+      }
+    ],
+    "live": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 32,
+        "distinct": 31,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.078,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V7Compensate.live.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedNoFault.tla"
+        ],
+        "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+        "configSha256": "39e7feca31e67483633e455c464198d9a4b4e0f4bdce21b3d7f3d7e512e20f66",
+        "module": "order/GeneratedNoFault.tla",
+        "config": "order/V7Compensate.live.cfg"
+      }
+    ],
+    "safetyChecks": {
+      "TypeOK": "passed",
+      "Check_PaymentConsistency": "passed",
+      "Check_InventoryConsistency": "passed",
+      "Check_NoDoubleCharge": "passed",
+      "Check_NonNegativeStock": "passed",
+      "Check_CompensationConsistency": "violated",
+      "Check_NoDoubleRefund": "passed",
+      "Check_NonNegativeBalance": "passed",
+      "Check_StockConservation": "passed",
+      "Check_BalanceConservation": "passed",
+      "Check_EffectIdentity": "passed",
+      "Check_RefundLink": "passed"
+    },
+    "structuralDeadlock": false,
+    "timing": {
+      "safety": {
+        "n": 3,
+        "median": 9.062,
+        "min": 9.046,
+        "max": 9.078,
+        "stable": true
+      },
+      "work": {
+        "n": 1,
+        "median": 9.047,
+        "min": 9.047,
+        "max": 9.047,
+        "stable": true
+      },
+      "live": {
+        "n": 1,
+        "median": 9.078,
+        "min": 9.078,
+        "max": 9.078,
+        "stable": true
+      }
+    },
+    "matches": true,
+    "search": {
+      "status": "violated",
+      "reports": {
+        "Check_CompensationConsistency": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 31,
+      "distinct": 31,
+      "queued": 0,
+      "tlcElapsed": "08s",
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.235,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V7Compensate.cfg",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedNoFault.tla"
+      ],
+      "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+      "configSha256": "7aac0a6d8c3a7dc5337c654e3149d2f6f4a9d4be93ce5eec17348e79d0a2a44e",
+      "trace": "formal/V7Compensate.search.trace.json",
+      "traceSha256": "770aedf9232a3bf7cf913f01dbe7ce303f0943cfd1505dc005ae57502b9cd104",
+      "module": "order/GeneratedNoFault.tla",
+      "config": "order/V7Compensate.cfg",
+      "reportSeconds": 0.012127,
+      "report": "formal/V7Compensate.search.report.json"
+    }
+  },
+  "V7ReleaseLoss": {
+    "expected": {
+      "case": "V7ReleaseLoss",
+      "variant": "V7",
+      "plan": "ReleaseLoss",
+      "reject": true,
+      "violations": [
+        "CompensationConsistency"
+      ],
+      "basis": "Освобождение повторится после потери ответа; пропущенный возврат не появится"
+    },
+    "plan": {
+      "rule": "F2",
+      "budget": 1,
+      "boundaries": [
+        "CommitRelease"
+      ]
+    },
+    "parameters": {
+      "initialStock": {
+        "operator": "=",
+        "value": "10"
+      },
+      "initialBalance": {
+        "operator": "=",
+        "value": "10000"
+      },
+      "rejectConfirmation": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "idempotentCharge": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "assumeTimeoutFailed": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "refundOnRejection": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "atomicCreation": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "claimOnce": {
+        "operator": "=",
+        "value": "FALSE"
+      }
+    },
+    "safety": [
+      {
+        "status": "violated",
+        "reports": {
+          "Check_CompensationConsistency": 2
+        },
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 45,
+        "distinct": 43,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.094,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V7ReleaseLoss.cfg",
+          "-continue",
+          "GeneratedReleaseLoss.tla"
+        ],
+        "moduleSha256": "24220ec98251e7c0a9eca45a8c955a70354dbc82fc703d2d1b03bacd9d70190a",
+        "configSha256": "7aac0a6d8c3a7dc5337c654e3149d2f6f4a9d4be93ce5eec17348e79d0a2a44e",
+        "module": "order/GeneratedReleaseLoss.tla",
+        "config": "order/V7ReleaseLoss.cfg"
+      }
+    ],
+    "work": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 45,
+        "distinct": 43,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.047,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V7ReleaseLoss.work.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedReleaseLoss.tla"
+        ],
+        "moduleSha256": "24220ec98251e7c0a9eca45a8c955a70354dbc82fc703d2d1b03bacd9d70190a",
+        "configSha256": "a6f4694552e428af5c7c3298111001b517b6cc510318c76ca984a1491522907d",
+        "module": "order/GeneratedReleaseLoss.tla",
+        "config": "order/V7ReleaseLoss.work.cfg"
+      }
+    ],
+    "live": [
+      {
+        "status": "passed",
+        "reports": {},
+        "exitCode": 0,
+        "exhaustive": true,
+        "generated": 45,
+        "distinct": 43,
+        "queued": 0,
+        "tlcElapsed": "08s",
+        "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+        "seconds": 9.047,
+        "args": [
+          "-workers",
+          "1",
+          "-fp",
+          "0",
+          "-seed",
+          "1",
+          "-noGenerateSpecTE",
+          "-config",
+          "V7ReleaseLoss.live.cfg",
+          "-dumpTrace",
+          "json",
+          "trace.json",
+          "GeneratedReleaseLoss.tla"
+        ],
+        "moduleSha256": "24220ec98251e7c0a9eca45a8c955a70354dbc82fc703d2d1b03bacd9d70190a",
+        "configSha256": "39e7feca31e67483633e455c464198d9a4b4e0f4bdce21b3d7f3d7e512e20f66",
+        "module": "order/GeneratedReleaseLoss.tla",
+        "config": "order/V7ReleaseLoss.live.cfg"
+      }
+    ],
+    "safetyChecks": {
+      "TypeOK": "passed",
+      "Check_PaymentConsistency": "passed",
+      "Check_InventoryConsistency": "passed",
+      "Check_NoDoubleCharge": "passed",
+      "Check_NonNegativeStock": "passed",
+      "Check_CompensationConsistency": "violated",
+      "Check_NoDoubleRefund": "passed",
+      "Check_NonNegativeBalance": "passed",
+      "Check_StockConservation": "passed",
+      "Check_BalanceConservation": "passed",
+      "Check_EffectIdentity": "passed",
+      "Check_RefundLink": "passed"
+    },
+    "structuralDeadlock": false,
+    "timing": {
+      "safety": {
+        "n": 1,
+        "median": 9.094,
+        "min": 9.094,
+        "max": 9.094,
+        "stable": true
+      },
+      "work": {
+        "n": 1,
+        "median": 9.047,
+        "min": 9.047,
+        "max": 9.047,
+        "stable": true
+      },
+      "live": {
+        "n": 1,
+        "median": 9.047,
+        "min": 9.047,
+        "max": 9.047,
+        "stable": true
+      }
+    },
+    "matches": true,
+    "search": {
+      "status": "violated",
+      "reports": {
+        "Check_CompensationConsistency": 1
+      },
+      "exitCode": 12,
+      "exhaustive": false,
+      "generated": 35,
+      "distinct": 35,
+      "queued": 1,
+      "tlcElapsed": "08s",
+      "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+      "seconds": 9.25,
+      "args": [
+        "-workers",
+        "1",
+        "-fp",
+        "0",
+        "-seed",
+        "1",
+        "-noGenerateSpecTE",
+        "-config",
+        "V7ReleaseLoss.cfg",
+        "-dumpTrace",
+        "json",
+        "trace.json",
+        "GeneratedReleaseLoss.tla"
+      ],
+      "moduleSha256": "24220ec98251e7c0a9eca45a8c955a70354dbc82fc703d2d1b03bacd9d70190a",
+      "configSha256": "7aac0a6d8c3a7dc5337c654e3149d2f6f4a9d4be93ce5eec17348e79d0a2a44e",
+      "trace": "formal/V7ReleaseLoss.search.trace.json",
+      "traceSha256": "3ad4d216ac774c187dfd40b0a72c1819f2beae205c637cb11beb299f0144d317",
+      "module": "order/GeneratedReleaseLoss.tla",
+      "config": "order/V7ReleaseLoss.cfg",
+      "reportSeconds": 0.016024,
+      "report": "formal/V7ReleaseLoss.search.report.json"
+    }
+  }
+}

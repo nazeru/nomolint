@@ -1,0 +1,11 @@
+{
+  "scenario": "v8-release-loss",
+  "variant": "V8",
+  "faults": [
+    {
+      "action": "inventory.release.commit",
+      "type": "drop_response",
+      "occurrence": 1
+    }
+  ]
+}

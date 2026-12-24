@@ -1,0 +1,11 @@
+{
+  "scenario": "v3-double-charge",
+  "variant": "V3",
+  "faults": [
+    {
+      "action": "payment.charge.commit",
+      "type": "drop_response",
+      "occurrence": 1
+    }
+  ]
+}

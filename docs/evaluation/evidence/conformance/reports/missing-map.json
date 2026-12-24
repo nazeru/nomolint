@@ -1,0 +1,65 @@
+{
+  "verdict": "INCONCLUSIVE",
+  "model": {
+    "case": "V8NoFault",
+    "variant": "V8",
+    "plan": "NoFault",
+    "inputs": {
+      "initialStock": 10,
+      "initialBalance": 10000,
+      "rejectConfirmation": false
+    },
+    "policies": {
+      "idempotentCharge": true,
+      "assumeTimeoutFailed": false,
+      "refundOnRejection": true,
+      "atomicCreation": true,
+      "claimOnce": false
+    },
+    "module": "GeneratedNoFault",
+    "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+    "faultRules": []
+  },
+  "run": {
+    "id": "3bf3e074-d958-4468-8526-280316a2bdf3",
+    "saga": "6b06cf23-925f-41d0-972f-d53abbdbb2ca",
+    "implementation": "V8",
+    "provenance": {
+      "kind": "real",
+      "files": {
+        "observations.json": "5a85c319bfaa9345156fd45747c9144f8191761b35eeecd9c63be3e117e9a663",
+        "inventory.jsonl": "23e39b4d7dd2f1f4dba89c8de08ed14462b16136d00f71ac8723a6fe81ac5f3c",
+        "order.jsonl": "14f3d8f3be5b7d04d6323cf592e066540f3ad1bcc7c974297990b72d81e97416",
+        "payment.jsonl": "a7762f3c4d6879edd9376c6642e4cc5d89101f5d9043426400f3bd99ad760c48"
+      },
+      "scenario": {
+        "scenario": "v8-happy",
+        "variant": "V8",
+        "faults": []
+      }
+    }
+  },
+  "issues": [
+    "[Errno 2] No such file or directory: 'D:\\\\nomolint\\\\.bench\\\\evaluation-conformance\\\\missing.map.json'"
+  ],
+  "contradictions": [],
+  "ambiguities": [],
+  "observations": [],
+  "path": [],
+  "conflict": null,
+  "business": {
+    "observed": {
+      "status": "passed",
+      "violations": []
+    },
+    "witness": {
+      "status": "unavailable"
+    }
+  },
+  "search": {
+    "seconds": 0,
+    "timeoutSeconds": 90,
+    "maxObservations": 300,
+    "runs": []
+  }
+}

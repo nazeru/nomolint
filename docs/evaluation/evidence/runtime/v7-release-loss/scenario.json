@@ -1,0 +1,11 @@
+{
+  "scenario": "v7-release-loss",
+  "variant": "V7",
+  "faults": [
+    {
+      "action": "inventory.release.commit",
+      "type": "drop_response",
+      "occurrence": 1
+    }
+  ]
+}

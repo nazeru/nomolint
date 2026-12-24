@@ -1,0 +1,140 @@
+[
+  {
+    "control": "V8NoFault",
+    "faults": "V8RequestLoss",
+    "label": "F1 · Reserve",
+    "generated": {
+      "control": 22,
+      "faults": 44,
+      "ratio": 2.0,
+      "percent": 100.0
+    },
+    "distinct": {
+      "control": 21,
+      "faults": 42,
+      "ratio": 2.0,
+      "percent": 100.0
+    },
+    "wallSeconds": {
+      "control": 9.0,
+      "faults": 9.016,
+      "ratio": 1.0017777777777779,
+      "percent": 0.1777777777777878
+    }
+  },
+  {
+    "control": "V8NoFault",
+    "faults": "V8ResponseLoss",
+    "label": "F2 · Charge",
+    "generated": {
+      "control": 22,
+      "faults": 35,
+      "ratio": 1.5909090909090908,
+      "percent": 59.09090909090908
+    },
+    "distinct": {
+      "control": 21,
+      "faults": 33,
+      "ratio": 1.5714285714285714,
+      "percent": 57.14285714285714
+    },
+    "wallSeconds": {
+      "control": 9.0,
+      "faults": 9.016,
+      "ratio": 1.0017777777777779,
+      "percent": 0.1777777777777878
+    }
+  },
+  {
+    "control": "V8NoFault",
+    "faults": "V8CreationCrash",
+    "label": "F3 · Create",
+    "generated": {
+      "control": 22,
+      "faults": 44,
+      "ratio": 2.0,
+      "percent": 100.0
+    },
+    "distinct": {
+      "control": 21,
+      "faults": 42,
+      "ratio": 2.0,
+      "percent": 100.0
+    },
+    "wallSeconds": {
+      "control": 9.0,
+      "faults": 9.016,
+      "ratio": 1.0017777777777779,
+      "percent": 0.1777777777777878
+    }
+  },
+  {
+    "control": "V8NoFault",
+    "faults": "V8Combined",
+    "label": "F1–F3",
+    "generated": {
+      "control": 22,
+      "faults": 236,
+      "ratio": 10.727272727272727,
+      "percent": 972.7272727272726
+    },
+    "distinct": {
+      "control": 21,
+      "faults": 220,
+      "ratio": 10.476190476190476,
+      "percent": 947.6190476190476
+    },
+    "wallSeconds": {
+      "control": 9.0,
+      "faults": 9.047,
+      "ratio": 1.0052222222222222,
+      "percent": 0.5222222222222239
+    }
+  },
+  {
+    "control": "V8Compensate",
+    "faults": "V8RefundLoss",
+    "label": "F2 · Refund",
+    "generated": {
+      "control": 41,
+      "faults": 63,
+      "ratio": 1.5365853658536586,
+      "percent": 53.65853658536586
+    },
+    "distinct": {
+      "control": 40,
+      "faults": 61,
+      "ratio": 1.525,
+      "percent": 52.49999999999999
+    },
+    "wallSeconds": {
+      "control": 9.015,
+      "faults": 9.016,
+      "ratio": 1.0001109262340544,
+      "percent": 0.011092623405439817
+    }
+  },
+  {
+    "control": "V8Compensate",
+    "faults": "V8ReleaseLoss",
+    "label": "F2 · Release",
+    "generated": {
+      "control": 41,
+      "faults": 54,
+      "ratio": 1.3170731707317074,
+      "percent": 31.70731707317074
+    },
+    "distinct": {
+      "control": 40,
+      "faults": 52,
+      "ratio": 1.3,
+      "percent": 30.000000000000004
+    },
+    "wallSeconds": {
+      "control": 9.015,
+      "faults": 9.0,
+      "ratio": 0.9983361064891846,
+      "percent": -0.16638935108154174
+    }
+  }
+]

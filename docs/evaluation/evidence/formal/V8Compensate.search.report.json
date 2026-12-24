@@ -1,0 +1,3292 @@
+{
+  "version": 1,
+  "scope": "formal_model",
+  "applicationViolationProven": false,
+  "module": "GeneratedNoFault",
+  "artifacts": {
+    "module": "GeneratedNoFault.tla",
+    "config": "V8Compensate.cfg",
+    "map": "GeneratedNoFault.map.json",
+    "trace": "V8Compensate.search.trace.json"
+  },
+  "configuration": {
+    "specification": "Spec",
+    "constants": {
+      "initialStock": {
+        "operator": "=",
+        "value": "10"
+      },
+      "initialBalance": {
+        "operator": "=",
+        "value": "10000"
+      },
+      "rejectConfirmation": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "idempotentCharge": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "assumeTimeoutFailed": {
+        "operator": "=",
+        "value": "FALSE"
+      },
+      "refundOnRejection": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "atomicCreation": {
+        "operator": "=",
+        "value": "TRUE"
+      },
+      "claimOnce": {
+        "operator": "=",
+        "value": "FALSE"
+      }
+    },
+    "invariants": [
+      "TypeOK",
+      "Check_PaymentConsistency",
+      "Check_InventoryConsistency",
+      "Check_NoDoubleCharge",
+      "Check_NonNegativeStock",
+      "Check_CompensationConsistency",
+      "Check_NoDoubleRefund",
+      "Check_NonNegativeBalance",
+      "Check_StockConservation",
+      "Check_BalanceConservation",
+      "Check_EffectIdentity",
+      "Check_RefundLink"
+    ],
+    "properties": []
+  },
+  "provenance": {},
+  "faultRules": [],
+  "observationVariables": [
+    "observation"
+  ],
+  "verdict": "reachability_witness",
+  "properties": [
+    {
+      "name": "Unreachable_Compensated",
+      "kind": "reachability_witness",
+      "reports": 1,
+      "definition": "Unreachable_Compensated == ~(((business.status = \"CANCELLED\") /\\ (phase = \"done\") /\\ (business.reservation = noReservation) /\\ (business.stock = initialStock) /\\ (business.balance = initialBalance) /\\ (reserveIntent = \"DONE\") /\\ (chargeIntent = \"DONE\") /\\ (releaseIntent = \"DONE\") /\\ (releaseReceipt = \"Accepted\") /\\ (releaseOperationId = releaseKey) /\\ (reason = \"confirmation_rejected\") /\\ (refundReceipt = \"Accepted\") /\\ (refundIntent = \"DONE\") /\\ (Len(business.charges) = 1) /\\ (Len(business.refunds) = 1) /\\ (business.refunded = amount)))"
+    }
+  ],
+  "tlc": {
+    "status": "witness",
+    "reports": {
+      "Unreachable_Compensated": 1
+    },
+    "exitCode": 12,
+    "exhaustive": false,
+    "generated": 40,
+    "distinct": 40,
+    "queued": 0,
+    "tlcElapsed": "09s",
+    "tlc": "TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)",
+    "seconds": 9.484,
+    "args": [
+      "-workers",
+      "1",
+      "-fp",
+      "0",
+      "-seed",
+      "1",
+      "-noGenerateSpecTE",
+      "-config",
+      "V8Compensate.cfg",
+      "-inv",
+      "Unreachable_Compensated",
+      "-dumpTrace",
+      "json",
+      "trace.json",
+      "GeneratedNoFault.tla"
+    ],
+    "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+    "configSha256": "3995af08a471102c4b5c8561413e346e2d478c13264f2511377daab6cb442a22",
+    "trace": "formal/V8Compensate.search.trace.json",
+    "traceSha256": "1cf1ed865d90f51952182c42ad6a7a02427c0d60a9b2539a4ad70f757931a701",
+    "module": "order/GeneratedNoFault.tla",
+    "config": "order/V8Compensate.cfg"
+  },
+  "trace": {
+    "initialState": {
+      "number": 1,
+      "values": {
+        "phase": "new",
+        "charges": [],
+        "reserveExchange": {
+          "operationId": "",
+          "attempt": 0,
+          "generation": 0
+        },
+        "request": {
+          "operationId": "",
+          "attempt": 0,
+          "generation": 0
+        },
+        "stock": 10,
+        "reserveOutcome": "None",
+        "raw": {
+          "exchange": {
+            "operationId": "",
+            "attempt": 0,
+            "generation": 0
+          },
+          "outcome": "None"
+        },
+        "refundOutcome": "None",
+        "chargeOutcome": "None",
+        "reserveReceipt": "None",
+        "refunds": [],
+        "paymentPc": "idle",
+        "response": {
+          "exchange": {
+            "operationId": "",
+            "attempt": 0,
+            "generation": 0
+          },
+          "outcome": "None"
+        },
+        "reservation": {
+          "quantity": 0,
+          "operationId": "",
+          "sku": ""
+        },
+        "dispatches": 0,
+        "suppressedExchange": {
+          "operationId": "",
+          "attempt": 0,
+          "generation": 0
+        },
+        "refundReceipt": "None",
+        "chargeReceipt": "None",
+        "releaseOutcome": "None",
+        "refundExchange": {
+          "operationId": "",
+          "attempt": 0,
+          "generation": 0
+        },
+        "refundIntent": "ABSENT",
+        "releaseOperationId": "",
+        "reserveIntent": "ABSENT",
+        "inventoryPc": "idle",
+        "releaseIntent": "ABSENT",
+        "chargeExchange": {
+          "operationId": "",
+          "attempt": 0,
+          "generation": 0
+        },
+        "releaseReceipt": "None",
+        "releaseExchange": {
+          "operationId": "",
+          "attempt": 0,
+          "generation": 0
+        },
+        "chargeReceiptReplayed": false,
+        "worker": "idle",
+        "chargeIntent": "ABSENT",
+        "status": "ABSENT",
+        "balance": 10000,
+        "reason": "None",
+        "attempt": {
+          "operationId": "",
+          "attempt": 0,
+          "generation": 0
+        },
+        "lossesLeft": 0,
+        "observation": "None"
+      }
+    },
+    "lastState": 40,
+    "transitions": [
+      {
+        "index": 1,
+        "fromState": 1,
+        "toState": 2,
+        "kind": "action",
+        "action": "Step_CreateOrder",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.create.commit",
+              "file": "services/order/repository.py",
+              "function": "Orders.create"
+            },
+            {
+              "action_id": "outbox.intent.persist",
+              "file": "services/order/outbox.py",
+              "function": "persist"
+            }
+          ],
+          "owner": "order",
+          "boundary": "commit",
+          "ir_action": "CreateOrder",
+          "atomic_group": "O1",
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "phase",
+            "owner": "order",
+            "storage": "durable",
+            "before": "new",
+            "after": "reserve",
+            "observation": false
+          },
+          {
+            "variable": "reserveIntent",
+            "owner": "order",
+            "storage": "durable",
+            "before": "ABSENT",
+            "after": "READY",
+            "observation": false
+          },
+          {
+            "variable": "status",
+            "owner": "order",
+            "storage": "durable",
+            "before": "ABSENT",
+            "after": "PENDING",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 123,
+          "beginColumn": 5,
+          "endLine": 128,
+          "endColumn": 472,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 2,
+        "fromState": 2,
+        "toState": 3,
+        "kind": "action",
+        "action": "Step_SelectIntent",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.recovery.resume",
+              "file": "services/order/recovery.py",
+              "function": "recover"
+            },
+            {
+              "action_id": "outbox.pending.read",
+              "file": "services/order/outbox.py",
+              "function": "pending"
+            },
+            {
+              "action_id": "order.compensation.start",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            }
+          ],
+          "owner": "order",
+          "boundary": "local",
+          "ir_action": "SelectIntent",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "attempt",
+            "owner": "order",
+            "storage": "volatile",
+            "before": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "saga-1:reserve",
+              "attempt": 1,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "idle",
+            "after": "selected",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 145,
+          "beginColumn": 5,
+          "endLine": 151,
+          "endColumn": 472,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 3,
+        "fromState": 3,
+        "toState": 4,
+        "kind": "action",
+        "action": "Step_PrepareDispatch",
+        "binding": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "order.dispatch.commit",
+              "file": "services/order/repository.py",
+              "function": "Orders.prepare_dispatch"
+            }
+          ],
+          "owner": "order",
+          "boundary": "commit",
+          "ir_action": "PrepareDispatch",
+          "atomic_group": "O2",
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "dispatches",
+            "owner": "order",
+            "storage": "durable",
+            "before": 0,
+            "after": 1,
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "selected",
+            "after": "prepared",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 162,
+          "beginColumn": 5,
+          "endLine": 169,
+          "endColumn": 424,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 4,
+        "fromState": 4,
+        "toState": 5,
+        "kind": "action",
+        "action": "Step_SendRequest",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "outbox.dispatch.send",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            },
+            {
+              "action_id": "order.inventory.send",
+              "file": "common/transport.py",
+              "function": "Transport.send_command"
+            },
+            {
+              "action_id": "order.payment.send",
+              "file": "common/transport.py",
+              "function": "Transport.send_command"
+            }
+          ],
+          "owner": "order",
+          "boundary": "send",
+          "ir_action": "SendRequest",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "request",
+            "owner": "network",
+            "storage": "channel",
+            "before": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "saga-1:reserve",
+              "attempt": 1,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "prepared",
+            "after": "waiting",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 172,
+          "beginColumn": 5,
+          "endLine": 176,
+          "endColumn": 485,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 5,
+        "fromState": 5,
+        "toState": 6,
+        "kind": "action",
+        "action": "Step_ReceiveReserve",
+        "binding": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "inventory.reserve.receive",
+              "file": "common/receiver.py",
+              "function": "add_remote_routes.command"
+            }
+          ],
+          "owner": "inventory",
+          "boundary": "receive",
+          "ir_action": "ReceiveReserve",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "inventoryPc",
+            "owner": "inventory",
+            "storage": "volatile",
+            "before": "idle",
+            "after": "received",
+            "observation": false
+          },
+          {
+            "variable": "request",
+            "owner": "network",
+            "storage": "channel",
+            "before": {
+              "operationId": "saga-1:reserve",
+              "attempt": 1,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "reserveExchange",
+            "owner": "inventory",
+            "storage": "volatile",
+            "before": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "saga-1:reserve",
+              "attempt": 1,
+              "generation": 0
+            },
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 179,
+          "beginColumn": 5,
+          "endLine": 184,
+          "endColumn": 463,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 6,
+        "fromState": 6,
+        "toState": 7,
+        "kind": "action",
+        "action": "Step_CommitReserve",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "inventory.reserve.commit",
+              "file": "services/inventory/repository.py",
+              "function": "Inventory.apply"
+            },
+            {
+              "action_id": "inventory.reserve.commit",
+              "file": "common/runtime.py",
+              "function": "Trial.transaction"
+            },
+            {
+              "action_id": "inventory.reserve.effect",
+              "file": "services/inventory/repository.py",
+              "function": "Inventory.reserve"
+            },
+            {
+              "action_id": "inventory.reserve.effect",
+              "file": "services/inventory/repository.py",
+              "function": "Inventory.apply"
+            }
+          ],
+          "owner": "inventory",
+          "boundary": "command_commit",
+          "ir_action": "CommitReserve",
+          "atomic_group": "I1",
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "inventoryPc",
+            "owner": "inventory",
+            "storage": "volatile",
+            "before": "received",
+            "after": "committed",
+            "observation": false
+          },
+          {
+            "variable": "reservation",
+            "owner": "inventory",
+            "storage": "durable",
+            "before": {
+              "quantity": 0,
+              "operationId": "",
+              "sku": ""
+            },
+            "after": {
+              "quantity": 2,
+              "operationId": "saga-1:reserve",
+              "sku": "book"
+            },
+            "observation": false
+          },
+          {
+            "variable": "reserveOutcome",
+            "owner": "inventory",
+            "storage": "volatile",
+            "before": "None",
+            "after": "Accepted",
+            "observation": false
+          },
+          {
+            "variable": "reserveReceipt",
+            "owner": "inventory",
+            "storage": "durable",
+            "before": "None",
+            "after": "Accepted",
+            "observation": false
+          },
+          {
+            "variable": "stock",
+            "owner": "inventory",
+            "storage": "durable",
+            "before": 10,
+            "after": 8,
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 187,
+          "beginColumn": 5,
+          "endLine": 195,
+          "endColumn": 437,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 7,
+        "fromState": 7,
+        "toState": 8,
+        "kind": "action",
+        "action": "Step_SendReserveResponse",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "inventory.reserve.before_response",
+              "file": "common/receiver.py",
+              "function": "send_outcome"
+            },
+            {
+              "action_id": "inventory.reserve.response",
+              "file": "common/receiver.py",
+              "function": "send_outcome"
+            }
+          ],
+          "owner": "inventory",
+          "boundary": "reply",
+          "ir_action": "SendReserveResponse",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "inventoryPc",
+            "owner": "inventory",
+            "storage": "volatile",
+            "before": "committed",
+            "after": "idle",
+            "observation": false
+          },
+          {
+            "variable": "reserveExchange",
+            "owner": "inventory",
+            "storage": "volatile",
+            "before": {
+              "operationId": "saga-1:reserve",
+              "attempt": 1,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "reserveOutcome",
+            "owner": "inventory",
+            "storage": "volatile",
+            "before": "Accepted",
+            "after": "None",
+            "observation": false
+          },
+          {
+            "variable": "response",
+            "owner": "network",
+            "storage": "channel",
+            "before": {
+              "exchange": {
+                "operationId": "",
+                "attempt": 0,
+                "generation": 0
+              },
+              "outcome": "None"
+            },
+            "after": {
+              "exchange": {
+                "operationId": "saga-1:reserve",
+                "attempt": 1,
+                "generation": 0
+              },
+              "outcome": "Accepted"
+            },
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 206,
+          "beginColumn": 5,
+          "endLine": 213,
+          "endColumn": 446,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 8,
+        "fromState": 8,
+        "toState": 9,
+        "kind": "action",
+        "action": "Step_DeliverResponse",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.inventory.response",
+              "file": "common/transport.py",
+              "function": "Transport.exchange"
+            },
+            {
+              "action_id": "order.payment.response",
+              "file": "common/transport.py",
+              "function": "Transport.exchange"
+            }
+          ],
+          "owner": "order",
+          "boundary": "receive_response",
+          "ir_action": "DeliverResponse",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "raw",
+            "owner": "order",
+            "storage": "volatile",
+            "before": {
+              "exchange": {
+                "operationId": "",
+                "attempt": 0,
+                "generation": 0
+              },
+              "outcome": "None"
+            },
+            "after": {
+              "exchange": {
+                "operationId": "saga-1:reserve",
+                "attempt": 1,
+                "generation": 0
+              },
+              "outcome": "Accepted"
+            },
+            "observation": false
+          },
+          {
+            "variable": "response",
+            "owner": "network",
+            "storage": "channel",
+            "before": {
+              "exchange": {
+                "operationId": "saga-1:reserve",
+                "attempt": 1,
+                "generation": 0
+              },
+              "outcome": "Accepted"
+            },
+            "after": {
+              "exchange": {
+                "operationId": "",
+                "attempt": 0,
+                "generation": 0
+              },
+              "outcome": "None"
+            },
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "waiting",
+            "after": "received",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 329,
+          "beginColumn": 5,
+          "endLine": 335,
+          "endColumn": 479,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 9,
+        "fromState": 9,
+        "toState": 10,
+        "kind": "action",
+        "action": "Step_LearnResponse",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.inventory.response",
+              "file": "common/transport.py",
+              "function": "Transport.exchange"
+            },
+            {
+              "action_id": "order.payment.response",
+              "file": "common/transport.py",
+              "function": "Transport.exchange"
+            }
+          ],
+          "owner": "order",
+          "boundary": "await",
+          "ir_action": "LearnResponse",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "observation",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "None",
+            "after": "Known(Accepted)",
+            "observation": true
+          },
+          {
+            "variable": "raw",
+            "owner": "order",
+            "storage": "volatile",
+            "before": {
+              "exchange": {
+                "operationId": "saga-1:reserve",
+                "attempt": 1,
+                "generation": 0
+              },
+              "outcome": "Accepted"
+            },
+            "after": {
+              "exchange": {
+                "operationId": "",
+                "attempt": 0,
+                "generation": 0
+              },
+              "outcome": "None"
+            },
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "received",
+            "after": "known",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 338,
+          "beginColumn": 5,
+          "endLine": 344,
+          "endColumn": 476,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 10,
+        "fromState": 10,
+        "toState": 11,
+        "kind": "action",
+        "action": "Step_SettleResult",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.reserve.result.commit",
+              "file": "services/order/saga.py",
+              "function": "Saga.settle"
+            },
+            {
+              "action_id": "order.charge.result.commit",
+              "file": "services/order/saga.py",
+              "function": "Saga.settle"
+            },
+            {
+              "action_id": "outbox.dispatch.before_done",
+              "file": "services/order/outbox.py",
+              "function": "mark"
+            },
+            {
+              "action_id": "outbox.intent.persist",
+              "file": "services/order/outbox.py",
+              "function": "persist"
+            }
+          ],
+          "owner": "order",
+          "boundary": "result_commit",
+          "ir_action": "SettleResult",
+          "atomic_group": "O3",
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "attempt",
+            "owner": "order",
+            "storage": "volatile",
+            "before": {
+              "operationId": "saga-1:reserve",
+              "attempt": 1,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "chargeIntent",
+            "owner": "order",
+            "storage": "durable",
+            "before": "ABSENT",
+            "after": "READY",
+            "observation": false
+          },
+          {
+            "variable": "dispatches",
+            "owner": "order",
+            "storage": "durable",
+            "before": 1,
+            "after": 0,
+            "observation": false
+          },
+          {
+            "variable": "observation",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "Known(Accepted)",
+            "after": "None",
+            "observation": true
+          },
+          {
+            "variable": "phase",
+            "owner": "order",
+            "storage": "durable",
+            "before": "reserve",
+            "after": "charge",
+            "observation": false
+          },
+          {
+            "variable": "reserveIntent",
+            "owner": "order",
+            "storage": "durable",
+            "before": "READY",
+            "after": "DONE",
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "known",
+            "after": "idle",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 374,
+          "beginColumn": 5,
+          "endLine": 385,
+          "endColumn": 424,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 11,
+        "fromState": 11,
+        "toState": 12,
+        "kind": "action",
+        "action": "Step_SelectIntent",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.recovery.resume",
+              "file": "services/order/recovery.py",
+              "function": "recover"
+            },
+            {
+              "action_id": "outbox.pending.read",
+              "file": "services/order/outbox.py",
+              "function": "pending"
+            },
+            {
+              "action_id": "order.compensation.start",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            }
+          ],
+          "owner": "order",
+          "boundary": "local",
+          "ir_action": "SelectIntent",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "attempt",
+            "owner": "order",
+            "storage": "volatile",
+            "before": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "saga-1:charge",
+              "attempt": 1,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "idle",
+            "after": "selected",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 145,
+          "beginColumn": 5,
+          "endLine": 151,
+          "endColumn": 472,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 12,
+        "fromState": 12,
+        "toState": 13,
+        "kind": "action",
+        "action": "Step_PrepareDispatch",
+        "binding": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "order.dispatch.commit",
+              "file": "services/order/repository.py",
+              "function": "Orders.prepare_dispatch"
+            }
+          ],
+          "owner": "order",
+          "boundary": "commit",
+          "ir_action": "PrepareDispatch",
+          "atomic_group": "O2",
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "dispatches",
+            "owner": "order",
+            "storage": "durable",
+            "before": 0,
+            "after": 1,
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "selected",
+            "after": "prepared",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 162,
+          "beginColumn": 5,
+          "endLine": 169,
+          "endColumn": 424,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 13,
+        "fromState": 13,
+        "toState": 14,
+        "kind": "action",
+        "action": "Step_SendRequest",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "outbox.dispatch.send",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            },
+            {
+              "action_id": "order.inventory.send",
+              "file": "common/transport.py",
+              "function": "Transport.send_command"
+            },
+            {
+              "action_id": "order.payment.send",
+              "file": "common/transport.py",
+              "function": "Transport.send_command"
+            }
+          ],
+          "owner": "order",
+          "boundary": "send",
+          "ir_action": "SendRequest",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "request",
+            "owner": "network",
+            "storage": "channel",
+            "before": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "saga-1:charge",
+              "attempt": 1,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "prepared",
+            "after": "waiting",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 172,
+          "beginColumn": 5,
+          "endLine": 176,
+          "endColumn": 485,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 14,
+        "fromState": 14,
+        "toState": 15,
+        "kind": "action",
+        "action": "Step_ReceiveCharge",
+        "binding": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "payment.charge.receive",
+              "file": "common/receiver.py",
+              "function": "add_remote_routes.command"
+            }
+          ],
+          "owner": "payment",
+          "boundary": "receive",
+          "ir_action": "ReceiveCharge",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "chargeExchange",
+            "owner": "payment",
+            "storage": "volatile",
+            "before": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "saga-1:charge",
+              "attempt": 1,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "paymentPc",
+            "owner": "payment",
+            "storage": "volatile",
+            "before": "idle",
+            "after": "received",
+            "observation": false
+          },
+          {
+            "variable": "request",
+            "owner": "network",
+            "storage": "channel",
+            "before": {
+              "operationId": "saga-1:charge",
+              "attempt": 1,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 216,
+          "beginColumn": 5,
+          "endLine": 221,
+          "endColumn": 466,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 15,
+        "fromState": 15,
+        "toState": 16,
+        "kind": "action",
+        "action": "Step_CommitCharge",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "payment.charge.commit",
+              "file": "services/payment/repository.py",
+              "function": "Payment.apply"
+            },
+            {
+              "action_id": "payment.charge.commit",
+              "file": "common/runtime.py",
+              "function": "Trial.transaction"
+            },
+            {
+              "action_id": "payment.charge.effect",
+              "file": "services/payment/repository.py",
+              "function": "Payment.charge"
+            },
+            {
+              "action_id": "payment.charge.effect",
+              "file": "services/payment/repository.py",
+              "function": "Payment.apply"
+            }
+          ],
+          "owner": "payment",
+          "boundary": "command_commit",
+          "ir_action": "CommitCharge",
+          "atomic_group": "P1",
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "balance",
+            "owner": "payment",
+            "storage": "durable",
+            "before": 10000,
+            "after": 9000,
+            "observation": false
+          },
+          {
+            "variable": "chargeOutcome",
+            "owner": "payment",
+            "storage": "volatile",
+            "before": "None",
+            "after": "Accepted",
+            "observation": false
+          },
+          {
+            "variable": "chargeReceipt",
+            "owner": "payment",
+            "storage": "durable",
+            "before": "None",
+            "after": "Accepted",
+            "observation": false
+          },
+          {
+            "variable": "charges",
+            "owner": "payment",
+            "storage": "durable",
+            "before": [],
+            "after": [
+              {
+                "amount": 1000,
+                "operationId": "saga-1:charge",
+                "effectId": 1,
+                "account": "alice"
+              }
+            ],
+            "observation": false
+          },
+          {
+            "variable": "paymentPc",
+            "owner": "payment",
+            "storage": "volatile",
+            "before": "received",
+            "after": "committed",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 224,
+          "beginColumn": 5,
+          "endLine": 232,
+          "endColumn": 443,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 16,
+        "fromState": 16,
+        "toState": 17,
+        "kind": "action",
+        "action": "Step_SendChargeResponse",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "payment.charge.before_response",
+              "file": "common/receiver.py",
+              "function": "send_outcome"
+            },
+            {
+              "action_id": "payment.charge.response",
+              "file": "common/receiver.py",
+              "function": "send_outcome"
+            }
+          ],
+          "owner": "payment",
+          "boundary": "reply",
+          "ir_action": "SendChargeResponse",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "chargeExchange",
+            "owner": "payment",
+            "storage": "volatile",
+            "before": {
+              "operationId": "saga-1:charge",
+              "attempt": 1,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "chargeOutcome",
+            "owner": "payment",
+            "storage": "volatile",
+            "before": "Accepted",
+            "after": "None",
+            "observation": false
+          },
+          {
+            "variable": "paymentPc",
+            "owner": "payment",
+            "storage": "volatile",
+            "before": "committed",
+            "after": "idle",
+            "observation": false
+          },
+          {
+            "variable": "response",
+            "owner": "network",
+            "storage": "channel",
+            "before": {
+              "exchange": {
+                "operationId": "",
+                "attempt": 0,
+                "generation": 0
+              },
+              "outcome": "None"
+            },
+            "after": {
+              "exchange": {
+                "operationId": "saga-1:charge",
+                "attempt": 1,
+                "generation": 0
+              },
+              "outcome": "Accepted"
+            },
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 245,
+          "beginColumn": 5,
+          "endLine": 252,
+          "endColumn": 450,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 17,
+        "fromState": 17,
+        "toState": 18,
+        "kind": "action",
+        "action": "Step_DeliverResponse",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.inventory.response",
+              "file": "common/transport.py",
+              "function": "Transport.exchange"
+            },
+            {
+              "action_id": "order.payment.response",
+              "file": "common/transport.py",
+              "function": "Transport.exchange"
+            }
+          ],
+          "owner": "order",
+          "boundary": "receive_response",
+          "ir_action": "DeliverResponse",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "raw",
+            "owner": "order",
+            "storage": "volatile",
+            "before": {
+              "exchange": {
+                "operationId": "",
+                "attempt": 0,
+                "generation": 0
+              },
+              "outcome": "None"
+            },
+            "after": {
+              "exchange": {
+                "operationId": "saga-1:charge",
+                "attempt": 1,
+                "generation": 0
+              },
+              "outcome": "Accepted"
+            },
+            "observation": false
+          },
+          {
+            "variable": "response",
+            "owner": "network",
+            "storage": "channel",
+            "before": {
+              "exchange": {
+                "operationId": "saga-1:charge",
+                "attempt": 1,
+                "generation": 0
+              },
+              "outcome": "Accepted"
+            },
+            "after": {
+              "exchange": {
+                "operationId": "",
+                "attempt": 0,
+                "generation": 0
+              },
+              "outcome": "None"
+            },
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "waiting",
+            "after": "received",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 329,
+          "beginColumn": 5,
+          "endLine": 335,
+          "endColumn": 479,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 18,
+        "fromState": 18,
+        "toState": 19,
+        "kind": "action",
+        "action": "Step_LearnResponse",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.inventory.response",
+              "file": "common/transport.py",
+              "function": "Transport.exchange"
+            },
+            {
+              "action_id": "order.payment.response",
+              "file": "common/transport.py",
+              "function": "Transport.exchange"
+            }
+          ],
+          "owner": "order",
+          "boundary": "await",
+          "ir_action": "LearnResponse",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "observation",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "None",
+            "after": "Known(Accepted)",
+            "observation": true
+          },
+          {
+            "variable": "raw",
+            "owner": "order",
+            "storage": "volatile",
+            "before": {
+              "exchange": {
+                "operationId": "saga-1:charge",
+                "attempt": 1,
+                "generation": 0
+              },
+              "outcome": "Accepted"
+            },
+            "after": {
+              "exchange": {
+                "operationId": "",
+                "attempt": 0,
+                "generation": 0
+              },
+              "outcome": "None"
+            },
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "received",
+            "after": "known",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 338,
+          "beginColumn": 5,
+          "endLine": 344,
+          "endColumn": 476,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 19,
+        "fromState": 19,
+        "toState": 20,
+        "kind": "action",
+        "action": "Step_SettleResult",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.reserve.result.commit",
+              "file": "services/order/saga.py",
+              "function": "Saga.settle"
+            },
+            {
+              "action_id": "order.charge.result.commit",
+              "file": "services/order/saga.py",
+              "function": "Saga.settle"
+            },
+            {
+              "action_id": "outbox.dispatch.before_done",
+              "file": "services/order/outbox.py",
+              "function": "mark"
+            },
+            {
+              "action_id": "outbox.intent.persist",
+              "file": "services/order/outbox.py",
+              "function": "persist"
+            }
+          ],
+          "owner": "order",
+          "boundary": "result_commit",
+          "ir_action": "SettleResult",
+          "atomic_group": "O3",
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "attempt",
+            "owner": "order",
+            "storage": "volatile",
+            "before": {
+              "operationId": "saga-1:charge",
+              "attempt": 1,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "chargeIntent",
+            "owner": "order",
+            "storage": "durable",
+            "before": "READY",
+            "after": "DONE",
+            "observation": false
+          },
+          {
+            "variable": "dispatches",
+            "owner": "order",
+            "storage": "durable",
+            "before": 1,
+            "after": 0,
+            "observation": false
+          },
+          {
+            "variable": "observation",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "Known(Accepted)",
+            "after": "None",
+            "observation": true
+          },
+          {
+            "variable": "phase",
+            "owner": "order",
+            "storage": "durable",
+            "before": "charge",
+            "after": "confirm",
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "known",
+            "after": "idle",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 374,
+          "beginColumn": 5,
+          "endLine": 385,
+          "endColumn": 424,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 20,
+        "fromState": 20,
+        "toState": 21,
+        "kind": "action",
+        "action": "Step_RejectConfirmation",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.confirm.reject.commit",
+              "file": "services/order/saga.py",
+              "function": "Saga.confirm"
+            },
+            {
+              "action_id": "order.confirm.reject.commit",
+              "file": "services/order/repository.py",
+              "function": "Orders.transition"
+            },
+            {
+              "action_id": "outbox.intent.persist",
+              "file": "services/order/outbox.py",
+              "function": "persist"
+            }
+          ],
+          "owner": "order",
+          "boundary": "commit",
+          "ir_action": "RejectConfirmation",
+          "atomic_group": "O4",
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "phase",
+            "owner": "order",
+            "storage": "durable",
+            "before": "confirm",
+            "after": "refund",
+            "observation": false
+          },
+          {
+            "variable": "reason",
+            "owner": "order",
+            "storage": "durable",
+            "before": "None",
+            "after": "confirmation_rejected",
+            "observation": false
+          },
+          {
+            "variable": "refundIntent",
+            "owner": "order",
+            "storage": "durable",
+            "before": "ABSENT",
+            "after": "READY",
+            "observation": false
+          },
+          {
+            "variable": "status",
+            "owner": "order",
+            "storage": "durable",
+            "before": "PENDING",
+            "after": "COMPENSATING",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 427,
+          "beginColumn": 5,
+          "endLine": 435,
+          "endColumn": 450,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 21,
+        "fromState": 21,
+        "toState": 22,
+        "kind": "action",
+        "action": "Step_SelectIntent",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.recovery.resume",
+              "file": "services/order/recovery.py",
+              "function": "recover"
+            },
+            {
+              "action_id": "outbox.pending.read",
+              "file": "services/order/outbox.py",
+              "function": "pending"
+            },
+            {
+              "action_id": "order.compensation.start",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            }
+          ],
+          "owner": "order",
+          "boundary": "local",
+          "ir_action": "SelectIntent",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "attempt",
+            "owner": "order",
+            "storage": "volatile",
+            "before": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "saga-1:refund",
+              "attempt": 1,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "idle",
+            "after": "selected",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 145,
+          "beginColumn": 5,
+          "endLine": 151,
+          "endColumn": 472,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 22,
+        "fromState": 22,
+        "toState": 23,
+        "kind": "action",
+        "action": "Step_PrepareDispatch",
+        "binding": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "order.dispatch.commit",
+              "file": "services/order/repository.py",
+              "function": "Orders.prepare_dispatch"
+            }
+          ],
+          "owner": "order",
+          "boundary": "commit",
+          "ir_action": "PrepareDispatch",
+          "atomic_group": "O2",
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "dispatches",
+            "owner": "order",
+            "storage": "durable",
+            "before": 0,
+            "after": 1,
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "selected",
+            "after": "prepared",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 162,
+          "beginColumn": 5,
+          "endLine": 169,
+          "endColumn": 424,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 23,
+        "fromState": 23,
+        "toState": 24,
+        "kind": "action",
+        "action": "Step_SendRequest",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "outbox.dispatch.send",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            },
+            {
+              "action_id": "order.inventory.send",
+              "file": "common/transport.py",
+              "function": "Transport.send_command"
+            },
+            {
+              "action_id": "order.payment.send",
+              "file": "common/transport.py",
+              "function": "Transport.send_command"
+            }
+          ],
+          "owner": "order",
+          "boundary": "send",
+          "ir_action": "SendRequest",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "request",
+            "owner": "network",
+            "storage": "channel",
+            "before": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "saga-1:refund",
+              "attempt": 1,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "prepared",
+            "after": "waiting",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 172,
+          "beginColumn": 5,
+          "endLine": 176,
+          "endColumn": 485,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 24,
+        "fromState": 24,
+        "toState": 25,
+        "kind": "action",
+        "action": "Step_ReceiveRefund",
+        "binding": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "payment.refund.receive",
+              "file": "common/receiver.py",
+              "function": "add_remote_routes.command"
+            }
+          ],
+          "owner": "payment",
+          "boundary": "receive",
+          "ir_action": "ReceiveRefund",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "paymentPc",
+            "owner": "payment",
+            "storage": "volatile",
+            "before": "idle",
+            "after": "received",
+            "observation": false
+          },
+          {
+            "variable": "refundExchange",
+            "owner": "payment",
+            "storage": "volatile",
+            "before": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "saga-1:refund",
+              "attempt": 1,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "request",
+            "owner": "network",
+            "storage": "channel",
+            "before": {
+              "operationId": "saga-1:refund",
+              "attempt": 1,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 255,
+          "beginColumn": 5,
+          "endLine": 260,
+          "endColumn": 466,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 25,
+        "fromState": 25,
+        "toState": 26,
+        "kind": "action",
+        "action": "Step_CommitRefund",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "payment.refund.commit",
+              "file": "services/payment/repository.py",
+              "function": "Payment.apply"
+            },
+            {
+              "action_id": "payment.refund.commit",
+              "file": "common/runtime.py",
+              "function": "Trial.transaction"
+            },
+            {
+              "action_id": "payment.refund.effect",
+              "file": "services/payment/repository.py",
+              "function": "Payment.refund"
+            },
+            {
+              "action_id": "payment.refund.effect",
+              "file": "services/payment/repository.py",
+              "function": "Payment.apply"
+            }
+          ],
+          "owner": "payment",
+          "boundary": "command_commit",
+          "ir_action": "CommitRefund",
+          "atomic_group": "P2",
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "balance",
+            "owner": "payment",
+            "storage": "durable",
+            "before": 9000,
+            "after": 10000,
+            "observation": false
+          },
+          {
+            "variable": "paymentPc",
+            "owner": "payment",
+            "storage": "volatile",
+            "before": "received",
+            "after": "refundCommitted",
+            "observation": false
+          },
+          {
+            "variable": "refundOutcome",
+            "owner": "payment",
+            "storage": "volatile",
+            "before": "None",
+            "after": "Accepted",
+            "observation": false
+          },
+          {
+            "variable": "refundReceipt",
+            "owner": "payment",
+            "storage": "durable",
+            "before": "None",
+            "after": "Accepted",
+            "observation": false
+          },
+          {
+            "variable": "refunds",
+            "owner": "payment",
+            "storage": "durable",
+            "before": [],
+            "after": [
+              {
+                "amount": 1000,
+                "operationId": "saga-1:refund",
+                "effectId": 1,
+                "account": "alice",
+                "chargeEffectId": 1
+              }
+            ],
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 263,
+          "beginColumn": 5,
+          "endLine": 271,
+          "endColumn": 443,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 26,
+        "fromState": 26,
+        "toState": 27,
+        "kind": "action",
+        "action": "Step_SendRefundResponse",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "payment.refund.before_response",
+              "file": "common/receiver.py",
+              "function": "send_outcome"
+            },
+            {
+              "action_id": "payment.refund.response",
+              "file": "common/receiver.py",
+              "function": "send_outcome"
+            }
+          ],
+          "owner": "payment",
+          "boundary": "reply",
+          "ir_action": "SendRefundResponse",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "paymentPc",
+            "owner": "payment",
+            "storage": "volatile",
+            "before": "refundCommitted",
+            "after": "idle",
+            "observation": false
+          },
+          {
+            "variable": "refundExchange",
+            "owner": "payment",
+            "storage": "volatile",
+            "before": {
+              "operationId": "saga-1:refund",
+              "attempt": 1,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "refundOutcome",
+            "owner": "payment",
+            "storage": "volatile",
+            "before": "Accepted",
+            "after": "None",
+            "observation": false
+          },
+          {
+            "variable": "response",
+            "owner": "network",
+            "storage": "channel",
+            "before": {
+              "exchange": {
+                "operationId": "",
+                "attempt": 0,
+                "generation": 0
+              },
+              "outcome": "None"
+            },
+            "after": {
+              "exchange": {
+                "operationId": "saga-1:refund",
+                "attempt": 1,
+                "generation": 0
+              },
+              "outcome": "Accepted"
+            },
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 282,
+          "beginColumn": 5,
+          "endLine": 289,
+          "endColumn": 450,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 27,
+        "fromState": 27,
+        "toState": 28,
+        "kind": "action",
+        "action": "Step_DeliverResponse",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.inventory.response",
+              "file": "common/transport.py",
+              "function": "Transport.exchange"
+            },
+            {
+              "action_id": "order.payment.response",
+              "file": "common/transport.py",
+              "function": "Transport.exchange"
+            }
+          ],
+          "owner": "order",
+          "boundary": "receive_response",
+          "ir_action": "DeliverResponse",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "raw",
+            "owner": "order",
+            "storage": "volatile",
+            "before": {
+              "exchange": {
+                "operationId": "",
+                "attempt": 0,
+                "generation": 0
+              },
+              "outcome": "None"
+            },
+            "after": {
+              "exchange": {
+                "operationId": "saga-1:refund",
+                "attempt": 1,
+                "generation": 0
+              },
+              "outcome": "Accepted"
+            },
+            "observation": false
+          },
+          {
+            "variable": "response",
+            "owner": "network",
+            "storage": "channel",
+            "before": {
+              "exchange": {
+                "operationId": "saga-1:refund",
+                "attempt": 1,
+                "generation": 0
+              },
+              "outcome": "Accepted"
+            },
+            "after": {
+              "exchange": {
+                "operationId": "",
+                "attempt": 0,
+                "generation": 0
+              },
+              "outcome": "None"
+            },
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "waiting",
+            "after": "received",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 329,
+          "beginColumn": 5,
+          "endLine": 335,
+          "endColumn": 479,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 28,
+        "fromState": 28,
+        "toState": 29,
+        "kind": "action",
+        "action": "Step_LearnResponse",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.inventory.response",
+              "file": "common/transport.py",
+              "function": "Transport.exchange"
+            },
+            {
+              "action_id": "order.payment.response",
+              "file": "common/transport.py",
+              "function": "Transport.exchange"
+            }
+          ],
+          "owner": "order",
+          "boundary": "await",
+          "ir_action": "LearnResponse",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "observation",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "None",
+            "after": "Known(Accepted)",
+            "observation": true
+          },
+          {
+            "variable": "raw",
+            "owner": "order",
+            "storage": "volatile",
+            "before": {
+              "exchange": {
+                "operationId": "saga-1:refund",
+                "attempt": 1,
+                "generation": 0
+              },
+              "outcome": "Accepted"
+            },
+            "after": {
+              "exchange": {
+                "operationId": "",
+                "attempt": 0,
+                "generation": 0
+              },
+              "outcome": "None"
+            },
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "received",
+            "after": "known",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 338,
+          "beginColumn": 5,
+          "endLine": 344,
+          "endColumn": 476,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 29,
+        "fromState": 29,
+        "toState": 30,
+        "kind": "action",
+        "action": "Step_SettleRefund",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.refund.result.commit",
+              "file": "services/order/saga.py",
+              "function": "Saga.settle"
+            },
+            {
+              "action_id": "order.refund.result.commit",
+              "file": "services/order/repository.py",
+              "function": "Orders.transition"
+            },
+            {
+              "action_id": "outbox.dispatch.before_done",
+              "file": "services/order/outbox.py",
+              "function": "mark"
+            },
+            {
+              "action_id": "outbox.intent.persist",
+              "file": "services/order/outbox.py",
+              "function": "persist"
+            }
+          ],
+          "owner": "order",
+          "boundary": "result_commit",
+          "ir_action": "SettleRefund",
+          "atomic_group": "O3",
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "attempt",
+            "owner": "order",
+            "storage": "volatile",
+            "before": {
+              "operationId": "saga-1:refund",
+              "attempt": 1,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "dispatches",
+            "owner": "order",
+            "storage": "durable",
+            "before": 1,
+            "after": 0,
+            "observation": false
+          },
+          {
+            "variable": "observation",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "Known(Accepted)",
+            "after": "None",
+            "observation": true
+          },
+          {
+            "variable": "phase",
+            "owner": "order",
+            "storage": "durable",
+            "before": "refund",
+            "after": "release",
+            "observation": false
+          },
+          {
+            "variable": "refundIntent",
+            "owner": "order",
+            "storage": "durable",
+            "before": "READY",
+            "after": "DONE",
+            "observation": false
+          },
+          {
+            "variable": "releaseIntent",
+            "owner": "order",
+            "storage": "durable",
+            "before": "ABSENT",
+            "after": "READY",
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "known",
+            "after": "idle",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 438,
+          "beginColumn": 5,
+          "endLine": 450,
+          "endColumn": 424,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 30,
+        "fromState": 30,
+        "toState": 31,
+        "kind": "action",
+        "action": "Step_SelectIntent",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.recovery.resume",
+              "file": "services/order/recovery.py",
+              "function": "recover"
+            },
+            {
+              "action_id": "outbox.pending.read",
+              "file": "services/order/outbox.py",
+              "function": "pending"
+            },
+            {
+              "action_id": "order.compensation.start",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            }
+          ],
+          "owner": "order",
+          "boundary": "local",
+          "ir_action": "SelectIntent",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "attempt",
+            "owner": "order",
+            "storage": "volatile",
+            "before": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "saga-1:release",
+              "attempt": 1,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "idle",
+            "after": "selected",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 145,
+          "beginColumn": 5,
+          "endLine": 151,
+          "endColumn": 472,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 31,
+        "fromState": 31,
+        "toState": 32,
+        "kind": "action",
+        "action": "Step_PrepareDispatch",
+        "binding": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "order.dispatch.commit",
+              "file": "services/order/repository.py",
+              "function": "Orders.prepare_dispatch"
+            }
+          ],
+          "owner": "order",
+          "boundary": "commit",
+          "ir_action": "PrepareDispatch",
+          "atomic_group": "O2",
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "dispatches",
+            "owner": "order",
+            "storage": "durable",
+            "before": 0,
+            "after": 1,
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "selected",
+            "after": "prepared",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 162,
+          "beginColumn": 5,
+          "endLine": 169,
+          "endColumn": 424,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 32,
+        "fromState": 32,
+        "toState": 33,
+        "kind": "action",
+        "action": "Step_SendRequest",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "outbox.dispatch.send",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            },
+            {
+              "action_id": "order.inventory.send",
+              "file": "common/transport.py",
+              "function": "Transport.send_command"
+            },
+            {
+              "action_id": "order.payment.send",
+              "file": "common/transport.py",
+              "function": "Transport.send_command"
+            }
+          ],
+          "owner": "order",
+          "boundary": "send",
+          "ir_action": "SendRequest",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "request",
+            "owner": "network",
+            "storage": "channel",
+            "before": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "saga-1:release",
+              "attempt": 1,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "prepared",
+            "after": "waiting",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 172,
+          "beginColumn": 5,
+          "endLine": 176,
+          "endColumn": 485,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 33,
+        "fromState": 33,
+        "toState": 34,
+        "kind": "action",
+        "action": "Step_ReceiveRelease",
+        "binding": {
+          "status": "mapped",
+          "sources": [
+            {
+              "action_id": "inventory.release.receive",
+              "file": "common/receiver.py",
+              "function": "add_remote_routes.command"
+            }
+          ],
+          "owner": "inventory",
+          "boundary": "receive",
+          "ir_action": "ReceiveRelease",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "inventoryPc",
+            "owner": "inventory",
+            "storage": "volatile",
+            "before": "idle",
+            "after": "received",
+            "observation": false
+          },
+          {
+            "variable": "releaseExchange",
+            "owner": "inventory",
+            "storage": "volatile",
+            "before": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "saga-1:release",
+              "attempt": 1,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "request",
+            "owner": "network",
+            "storage": "channel",
+            "before": {
+              "operationId": "saga-1:release",
+              "attempt": 1,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 292,
+          "beginColumn": 5,
+          "endLine": 297,
+          "endColumn": 463,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 34,
+        "fromState": 34,
+        "toState": 35,
+        "kind": "action",
+        "action": "Step_CommitRelease",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "inventory.release.commit",
+              "file": "services/inventory/repository.py",
+              "function": "Inventory.apply"
+            },
+            {
+              "action_id": "inventory.release.commit",
+              "file": "common/runtime.py",
+              "function": "Trial.transaction"
+            },
+            {
+              "action_id": "inventory.release.effect",
+              "file": "services/inventory/repository.py",
+              "function": "Inventory.release"
+            },
+            {
+              "action_id": "inventory.release.effect",
+              "file": "services/inventory/repository.py",
+              "function": "Inventory.apply"
+            }
+          ],
+          "owner": "inventory",
+          "boundary": "command_commit",
+          "ir_action": "CommitRelease",
+          "atomic_group": "I2",
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "inventoryPc",
+            "owner": "inventory",
+            "storage": "volatile",
+            "before": "received",
+            "after": "releaseCommitted",
+            "observation": false
+          },
+          {
+            "variable": "releaseOperationId",
+            "owner": "inventory",
+            "storage": "durable",
+            "before": "",
+            "after": "saga-1:release",
+            "observation": false
+          },
+          {
+            "variable": "releaseOutcome",
+            "owner": "inventory",
+            "storage": "volatile",
+            "before": "None",
+            "after": "Accepted",
+            "observation": false
+          },
+          {
+            "variable": "releaseReceipt",
+            "owner": "inventory",
+            "storage": "durable",
+            "before": "None",
+            "after": "Accepted",
+            "observation": false
+          },
+          {
+            "variable": "stock",
+            "owner": "inventory",
+            "storage": "durable",
+            "before": 8,
+            "after": 10,
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 300,
+          "beginColumn": 5,
+          "endLine": 308,
+          "endColumn": 430,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 35,
+        "fromState": 35,
+        "toState": 36,
+        "kind": "action",
+        "action": "Step_SendReleaseResponse",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "inventory.release.before_response",
+              "file": "common/receiver.py",
+              "function": "send_outcome"
+            },
+            {
+              "action_id": "inventory.release.response",
+              "file": "common/receiver.py",
+              "function": "send_outcome"
+            }
+          ],
+          "owner": "inventory",
+          "boundary": "reply",
+          "ir_action": "SendReleaseResponse",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "inventoryPc",
+            "owner": "inventory",
+            "storage": "volatile",
+            "before": "releaseCommitted",
+            "after": "idle",
+            "observation": false
+          },
+          {
+            "variable": "releaseExchange",
+            "owner": "inventory",
+            "storage": "volatile",
+            "before": {
+              "operationId": "saga-1:release",
+              "attempt": 1,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "releaseOutcome",
+            "owner": "inventory",
+            "storage": "volatile",
+            "before": "Accepted",
+            "after": "None",
+            "observation": false
+          },
+          {
+            "variable": "response",
+            "owner": "network",
+            "storage": "channel",
+            "before": {
+              "exchange": {
+                "operationId": "",
+                "attempt": 0,
+                "generation": 0
+              },
+              "outcome": "None"
+            },
+            "after": {
+              "exchange": {
+                "operationId": "saga-1:release",
+                "attempt": 1,
+                "generation": 0
+              },
+              "outcome": "Accepted"
+            },
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 319,
+          "beginColumn": 5,
+          "endLine": 326,
+          "endColumn": 446,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 36,
+        "fromState": 36,
+        "toState": 37,
+        "kind": "action",
+        "action": "Step_DeliverResponse",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.inventory.response",
+              "file": "common/transport.py",
+              "function": "Transport.exchange"
+            },
+            {
+              "action_id": "order.payment.response",
+              "file": "common/transport.py",
+              "function": "Transport.exchange"
+            }
+          ],
+          "owner": "order",
+          "boundary": "receive_response",
+          "ir_action": "DeliverResponse",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "raw",
+            "owner": "order",
+            "storage": "volatile",
+            "before": {
+              "exchange": {
+                "operationId": "",
+                "attempt": 0,
+                "generation": 0
+              },
+              "outcome": "None"
+            },
+            "after": {
+              "exchange": {
+                "operationId": "saga-1:release",
+                "attempt": 1,
+                "generation": 0
+              },
+              "outcome": "Accepted"
+            },
+            "observation": false
+          },
+          {
+            "variable": "response",
+            "owner": "network",
+            "storage": "channel",
+            "before": {
+              "exchange": {
+                "operationId": "saga-1:release",
+                "attempt": 1,
+                "generation": 0
+              },
+              "outcome": "Accepted"
+            },
+            "after": {
+              "exchange": {
+                "operationId": "",
+                "attempt": 0,
+                "generation": 0
+              },
+              "outcome": "None"
+            },
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "waiting",
+            "after": "received",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 329,
+          "beginColumn": 5,
+          "endLine": 335,
+          "endColumn": 479,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 37,
+        "fromState": 37,
+        "toState": 38,
+        "kind": "action",
+        "action": "Step_LearnResponse",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.inventory.response",
+              "file": "common/transport.py",
+              "function": "Transport.exchange"
+            },
+            {
+              "action_id": "order.payment.response",
+              "file": "common/transport.py",
+              "function": "Transport.exchange"
+            }
+          ],
+          "owner": "order",
+          "boundary": "await",
+          "ir_action": "LearnResponse",
+          "atomic_group": null,
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "observation",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "None",
+            "after": "Known(Accepted)",
+            "observation": true
+          },
+          {
+            "variable": "raw",
+            "owner": "order",
+            "storage": "volatile",
+            "before": {
+              "exchange": {
+                "operationId": "saga-1:release",
+                "attempt": 1,
+                "generation": 0
+              },
+              "outcome": "Accepted"
+            },
+            "after": {
+              "exchange": {
+                "operationId": "",
+                "attempt": 0,
+                "generation": 0
+              },
+              "outcome": "None"
+            },
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "received",
+            "after": "known",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 338,
+          "beginColumn": 5,
+          "endLine": 344,
+          "endColumn": 476,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 38,
+        "fromState": 38,
+        "toState": 39,
+        "kind": "action",
+        "action": "Step_SettleRelease",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.release.result.commit",
+              "file": "services/order/saga.py",
+              "function": "Saga.settle"
+            },
+            {
+              "action_id": "order.release.result.commit",
+              "file": "services/order/repository.py",
+              "function": "Orders.transition"
+            },
+            {
+              "action_id": "outbox.dispatch.before_done",
+              "file": "services/order/outbox.py",
+              "function": "mark"
+            }
+          ],
+          "owner": "order",
+          "boundary": "result_commit",
+          "ir_action": "SettleRelease",
+          "atomic_group": "O3",
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "attempt",
+            "owner": "order",
+            "storage": "volatile",
+            "before": {
+              "operationId": "saga-1:release",
+              "attempt": 1,
+              "generation": 0
+            },
+            "after": {
+              "operationId": "",
+              "attempt": 0,
+              "generation": 0
+            },
+            "observation": false
+          },
+          {
+            "variable": "dispatches",
+            "owner": "order",
+            "storage": "durable",
+            "before": 1,
+            "after": 0,
+            "observation": false
+          },
+          {
+            "variable": "observation",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "Known(Accepted)",
+            "after": "None",
+            "observation": true
+          },
+          {
+            "variable": "phase",
+            "owner": "order",
+            "storage": "durable",
+            "before": "release",
+            "after": "cancel",
+            "observation": false
+          },
+          {
+            "variable": "releaseIntent",
+            "owner": "order",
+            "storage": "durable",
+            "before": "READY",
+            "after": "DONE",
+            "observation": false
+          },
+          {
+            "variable": "worker",
+            "owner": "order",
+            "storage": "volatile",
+            "before": "known",
+            "after": "idle",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 453,
+          "beginColumn": 5,
+          "endLine": 464,
+          "endColumn": 438,
+          "module": "GeneratedNoFault"
+        }
+      },
+      {
+        "index": 39,
+        "fromState": 39,
+        "toState": 40,
+        "kind": "action",
+        "action": "Step_CancelOrder",
+        "binding": {
+          "status": "ambiguous",
+          "sources": [
+            {
+              "action_id": "order.cancel.commit",
+              "file": "services/order/saga.py",
+              "function": "Saga.advance"
+            },
+            {
+              "action_id": "order.cancel.commit",
+              "file": "services/order/repository.py",
+              "function": "Orders.transition"
+            }
+          ],
+          "owner": "order",
+          "boundary": "commit",
+          "ir_action": "CancelOrder",
+          "atomic_group": "O5",
+          "abstract": false
+        },
+        "changes": [
+          {
+            "variable": "phase",
+            "owner": "order",
+            "storage": "durable",
+            "before": "cancel",
+            "after": "done",
+            "observation": false
+          },
+          {
+            "variable": "status",
+            "owner": "order",
+            "storage": "durable",
+            "before": "COMPENSATING",
+            "after": "CANCELLED",
+            "observation": false
+          }
+        ],
+        "tlaLocation": {
+          "beginLine": 467,
+          "beginColumn": 5,
+          "endLine": 471,
+          "endColumn": 487,
+          "module": "GeneratedNoFault"
+        }
+      }
+    ],
+    "lastDurableValues": [
+      {
+        "variable": "balance",
+        "owner": "payment",
+        "value": 10000
+      },
+      {
+        "variable": "chargeIntent",
+        "owner": "order",
+        "value": "DONE"
+      },
+      {
+        "variable": "chargeReceipt",
+        "owner": "payment",
+        "value": "Accepted"
+      },
+      {
+        "variable": "charges",
+        "owner": "payment",
+        "value": [
+          {
+            "amount": 1000,
+            "operationId": "saga-1:charge",
+            "effectId": 1,
+            "account": "alice"
+          }
+        ]
+      },
+      {
+        "variable": "dispatches",
+        "owner": "order",
+        "value": 0
+      },
+      {
+        "variable": "phase",
+        "owner": "order",
+        "value": "done"
+      },
+      {
+        "variable": "reason",
+        "owner": "order",
+        "value": "confirmation_rejected"
+      },
+      {
+        "variable": "refundIntent",
+        "owner": "order",
+        "value": "DONE"
+      },
+      {
+        "variable": "refundReceipt",
+        "owner": "payment",
+        "value": "Accepted"
+      },
+      {
+        "variable": "refunds",
+        "owner": "payment",
+        "value": [
+          {
+            "amount": 1000,
+            "operationId": "saga-1:refund",
+            "effectId": 1,
+            "account": "alice",
+            "chargeEffectId": 1
+          }
+        ]
+      },
+      {
+        "variable": "releaseIntent",
+        "owner": "order",
+        "value": "DONE"
+      },
+      {
+        "variable": "releaseOperationId",
+        "owner": "inventory",
+        "value": "saga-1:release"
+      },
+      {
+        "variable": "releaseReceipt",
+        "owner": "inventory",
+        "value": "Accepted"
+      },
+      {
+        "variable": "reservation",
+        "owner": "inventory",
+        "value": {
+          "quantity": 2,
+          "operationId": "saga-1:reserve",
+          "sku": "book"
+        }
+      },
+      {
+        "variable": "reserveIntent",
+        "owner": "order",
+        "value": "DONE"
+      },
+      {
+        "variable": "reserveReceipt",
+        "owner": "inventory",
+        "value": "Accepted"
+      },
+      {
+        "variable": "status",
+        "owner": "order",
+        "value": "CANCELLED"
+      },
+      {
+        "variable": "stock",
+        "owner": "inventory",
+        "value": 10
+      }
+    ]
+  },
+  "firstInvariantFailure": null,
+  "issues": []
+}

@@ -1,0 +1,11 @@
+{
+  "scenario": "v8-response-crash",
+  "variant": "V8",
+  "faults": [
+    {
+      "action": "order.payment.response",
+      "type": "crash",
+      "occurrence": 1
+    }
+  ]
+}

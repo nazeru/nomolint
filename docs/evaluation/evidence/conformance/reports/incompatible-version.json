@@ -1,0 +1,46 @@
+{
+  "verdict": "INCONCLUSIVE",
+  "model": {
+    "case": "V8NoFault",
+    "variant": "V8",
+    "plan": "NoFault",
+    "inputs": {
+      "initialStock": 10,
+      "initialBalance": 10000,
+      "rejectConfirmation": false
+    },
+    "policies": {
+      "idempotentCharge": true,
+      "assumeTimeoutFailed": false,
+      "refundOnRejection": true,
+      "atomicCreation": true,
+      "claimOnce": false
+    },
+    "module": "GeneratedNoFault",
+    "moduleSha256": "58b38557c3070522c074369bff6fe0bf5ff38ce27b29f7f003f0aa2d71df9467",
+    "faultRules": []
+  },
+  "run": {},
+  "issues": [
+    "unsupported order capture version"
+  ],
+  "contradictions": [],
+  "ambiguities": [],
+  "observations": [],
+  "path": [],
+  "conflict": null,
+  "business": {
+    "observed": {
+      "status": "unavailable"
+    },
+    "witness": {
+      "status": "unavailable"
+    }
+  },
+  "search": {
+    "seconds": 0,
+    "timeoutSeconds": 90,
+    "maxObservations": 300,
+    "runs": []
+  }
+}
